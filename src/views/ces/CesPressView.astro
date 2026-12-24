@@ -72,23 +72,33 @@ const photos = [
     </div>
   </section>
 
+  <section class="section section--white" aria-labelledby="bp-h">
+    <div class="container ces-split ces-split--top">
+      <div class="stack">
+        <h2 id="bp-h" class="h3">{p.boilerTitle}</h2>
+        <p class="mono bp__k">{p.boilerShortLabel}</p>
+        <p class="bp__t">{p.boilerShort}</p>
+        <p class="mono bp__k">{p.boilerLongLabel}</p>
+        <p class="bp__t">{p.boilerLong}</p>
+      </div>
+      <div class="stack">
+        <h2 class="h3">{p.techTitle}</h2>
+        <ul class="ces-deliver" role="list">{p.tech.map((s) => <li><strong>{s.t}</strong><span>{s.d}</span></li>)}</ul>
+        <p><a class="link-arrow" href={ROUTES.cesScience[lang]}>{c.nav.science}<Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--dark" aria-labelledby="dl-h">
     <div class="container">
-      <div class="ces-head"><h2 id="dl-h">{p.downloadsTitle}</h2></div>
       <ul class="dl" role="list">
         <li class="dl__item dl__item--ok">
-          <div><p class="dl__t">{p.logoPack.t}</p><p class="dl__d">{p.logoPack.d}</p></div>
+          <div><h2 id="dl-h" class="dl__t">{p.logoPack.t}</h2><p class="dl__d">{p.logoPack.d}</p></div>
           <div class="dl__actions">
             <a class="btn btn--mint" href="/brand/logo-on-dark.svg" download="responsive-utility-logo-on-dark.svg">{p.logoPack.dark}</a>
             <a class="btn btn--ghost-light" href="/brand/logo-on-light.svg" download="responsive-utility-logo-on-light.svg">{p.logoPack.light}</a>
           </div>
         </li>
-        {p.downloads.map((d) => (
-          <li class="dl__item">
-            <div><p class="dl__t">{d.t} <span class="mono dl__f">{d.f}</span></p><p class="dl__d">{d.d}</p></div>
-            <span class="dl__soon mono">{p.soon}</span>
-          </li>
-        ))}
       </ul>
     </div>
   </section>
@@ -127,18 +137,16 @@ const photos = [
   .press-facts dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); }
   .press-facts dd { font-weight: 600; }
   .founder__h { margin-block: 18px 10px; font-size: var(--fs-h1); }
-  .portrait { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; max-inline-size: 440px; background: linear-gradient(160deg, var(--navy-850), var(--navy-950)); color: var(--mint-400); }
-  .portrait__mark { font-family: var(--font-display); font-weight: 750; font-size: 5rem; letter-spacing: -0.04em; opacity: 0.85; }
-  .portrait__note { position: absolute; inset-block-end: 16px; inset-inline: 16px; color: var(--steel-300); font-size: 0.66rem; text-align: center; }
   .founder__role { color: var(--teal-700); }
   .founder__q { margin: 0; padding-inline-start: 18px; border-inline-start: 3px solid var(--teal-600); font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; line-height: 1.45; }
+  .bp__k { color: var(--teal-700); margin-block-start: 8px; }
+  .bp__t { padding: 16px 18px; background: var(--paper); border-inline-start: 3px solid var(--teal-600); color: var(--ink); }
   .dl { display: grid; border-block-start: 1px solid var(--line-dark); }
   .dl__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 22px; border-block-end: 1px solid var(--line-dark); }
   .dl__t { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
   .dl__f { margin-inline-start: 8px; color: var(--steel-400); font-size: 0.64rem; }
   .dl__d { color: var(--steel-300); font-size: 0.94rem; }
   .dl__actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .dl__soon { padding: 8px 12px; border: 1px dashed var(--line-dark-strong); color: var(--steel-400); }
   .press-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .press-photos figure { margin: 0; }
   .press-photos :global(.photo) { aspect-ratio: 4 / 3; }

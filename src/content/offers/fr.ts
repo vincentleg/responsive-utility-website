@@ -27,6 +27,7 @@ export const offersFr: OffersContent = {
     title: 'Stress test énergétique et thermique des hôpitaux',
     lead: 'Quels services surchauffent en premier pendant une canicule, combien de temps, et que se passe-t-il si le courant est coupé ? PE4A® Healthcare répond à ces questions avant la crise, avec des jumeaux numériques calibrés de vos bâtiments et de leurs installations techniques.',
     tech: ['Jumeaux numériques', 'IA prédictive', 'Modélisation physique'],
+    audience: 'Pour les directions d’hôpitaux et d’EHPAD, les responsables techniques et des infrastructures, les responsables énergie et les investisseurs du secteur de la santé.',
     cta: 'Évaluer la résilience de votre hôpital',
     ctaSecondary: 'Essayer Heat Check, la démonstration interactive',
     distinctTitle: 'Trois noms, trois choses différentes',
@@ -77,7 +78,7 @@ export const offersFr: OffersContent = {
       { t: 'Délai de réaction', d: 'Le temps disponible avant que les conditions ne deviennent critiques, selon les hypothèses du modèle.' },
     ],
     wardsTitle: 'Services et installations étudiés',
-    wards: ['Maternités', 'Dialyse', 'Chambres des patients', 'Radiologie', 'IRM', 'Laboratoires médicaux', 'Blocs opératoires', 'Installations électriques', 'Groupes électrogènes', 'Systèmes de refroidissement'],
+    wards: ['Réanimation et soins critiques', 'Maternités', 'Dialyse', 'Chambres des patients', 'Radiologie', 'IRM', 'Laboratoires médicaux', 'Blocs opératoires', 'Installations électriques', 'Groupes électrogènes', 'Systèmes de refroidissement', 'Locaux techniques et informatiques'],
     methodTitle: 'Un modèle de l’hôpital comme système',
     method: [
       'Représenter les dépendances entre chaque service et les équipements qui le refroidissent.',
@@ -95,7 +96,7 @@ export const offersFr: OffersContent = {
     scienceTitle: 'Ancré dans la mesure',
     science: 'Les modèles sont calibrés sur des mesures réalisées sur le site, par des méthodes bayésiennes qui conservent la trace de l’incertitude. Les résultats sont donnés sous forme d’intervalles et les limites des données disponibles sont indiquées. L’étude ne garantit pas la continuité des soins : elle aide les équipes hospitalières à décider quoi protéger en premier.',
     scienceLink: 'Science et équipe',
-    photoAlt: 'Quatre personnes dans le local électrique d’un hôpital ; l’une d’elles explique l’installation',
+    photoAlt: 'Quatre personnes dans un local électrique ; l’une d’elles explique l’installation',
     finalTitle: 'Savoir ce qui lâche en premier, avant la prochaine canicule.',
   },
 

@@ -362,7 +362,7 @@ export const fr = {
         how: 'Un jumeau numérique fondé sur la physique de chaque bâtiment et de ses installations, calibré sur les données de comptage et des mesures ciblées, est soumis à des scénarios de canicule et de coupure, aujourd’hui, en 2030 et en 2050.',
         benefits: ['Savoir quels services protéger en premier', 'Dimensionner le froid et le secours sur des faits', 'Classer les investissements par risque réduit et par coût'],
         image: 'generator',
-        imageAlt: 'Membres de l’équipe Responsive Utility visitant un groupe électrogène dans un local technique hospitalier',
+        imageAlt: 'Membres de l’équipe Responsive Utility visitant un groupe électrogène dans un local technique',
         offer: 'pe4aHealthcare',
         link: true,
       },

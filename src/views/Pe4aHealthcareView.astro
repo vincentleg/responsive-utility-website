@@ -37,6 +37,7 @@ const service = {
 ---
 <Base lang={lang} routeKey="pe4aHealthcare" title={p.meta.title} description={p.meta.description} breadcrumbs={crumbs} jsonLd={[service]}>
   <PageHero lang={lang} eyebrow={p.eyebrow} title={p.title} lead={p.lead} crumbs={crumbs} seed={11}>
+    <p class="aud" data-reveal>{p.audience}</p>
     <ul class="tech" role="list" aria-label={o.common.techLabel} data-reveal>{p.tech.map((x) => <li>{x}</li>)}</ul>
     <div class="btn-row" data-reveal>
       <a class="btn btn--mint" href={ctaHref}>{p.cta}<Icon name="arrow" /></a>
@@ -121,7 +122,7 @@ const service = {
     <div class="container ces-split">
       <figure class="sci__fig">
         <Photo src={IMAGES.switchgear} alt={p.photoAlt} sizes="(min-width: 1000px) 50vw, 100vw" widths={[480, 768, 1200]} reveal />
-        <figcaption class="caption">{lang === 'fr' ? 'Visite du local électrique d’un hôpital partenaire, dans le cadre de PE4A Santé.' : 'Visiting the electrical switchgear room of a partner hospital, as part of PE4A Santé.'}</figcaption>
+        <figcaption class="caption">{lang === 'fr' ? 'Visite de terrain dans un local électrique. Photo : Responsive Utility.' : 'Field visit to an electrical switchgear room. Photo: Responsive Utility.'}</figcaption>
       </figure>
       <div class="stack">
         <h2 id="sci-h">{p.scienceTitle}</h2>
@@ -138,6 +139,7 @@ const service = {
   <CtaBand lang={lang} title={p.finalTitle} text={p.lead} button={p.cta} href={ctaHref} />
 </Base>
 <style>
+  .aud { margin-block-start: 14px; max-inline-size: 62ch; font-size: 0.95rem; color: var(--steel-300); }
   .tech { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 28px !important; }
   .tech li { padding: 6px 12px; border: 1px solid var(--line-dark-strong); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mint-300); }
   .dist__h { margin-block-end: 24px; }

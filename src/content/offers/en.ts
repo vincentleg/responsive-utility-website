@@ -25,6 +25,7 @@ export const offersEn = {
     title: 'Energy and thermal stress test for hospitals',
     lead: 'Which wards overheat first in a heat wave, for how long, and what happens if the power goes out? PE4A® Healthcare answers these questions before a crisis, with calibrated digital twins of your buildings and their technical systems.',
     tech: ['Digital twins', 'Predictive AI', 'Physics-based modeling'],
+    audience: 'For hospital and care-home directors, technical and facility managers, energy managers and healthcare infrastructure investors.',
     cta: 'Assess your hospital’s resilience',
     ctaSecondary: 'Try Heat Check, the interactive demo',
     distinctTitle: 'Three names, three different things',
@@ -75,7 +76,7 @@ export const offersEn = {
       { t: 'Response time', d: 'How much time is left before conditions become critical, according to the model’s assumptions.' },
     ],
     wardsTitle: 'Services and installations covered',
-    wards: ['Maternity wards', 'Dialysis', 'Patient rooms', 'Radiology', 'MRI', 'Medical laboratories', 'Operating rooms', 'Electrical installations', 'Backup generators', 'Cooling systems'],
+    wards: ['Intensive and critical care', 'Maternity wards', 'Dialysis', 'Patient rooms', 'Radiology', 'MRI', 'Medical laboratories', 'Operating rooms', 'Electrical installations', 'Backup generators', 'Cooling systems', 'Technical and server rooms'],
     methodTitle: 'A model of the hospital as a system',
     method: [
       'Map the dependencies between each service and the equipment that cools it.',
@@ -93,7 +94,7 @@ export const offersEn = {
     scienceTitle: 'Grounded in measurement',
     science: 'Models are calibrated on measurements from the site, with Bayesian methods that keep track of uncertainty. Results are given as ranges, and the limits of the available data are stated. The study does not guarantee continuity of care: it helps hospital teams decide what to protect first.',
     scienceLink: 'Science and team',
-    photoAlt: 'Four people in a hospital electrical switchgear room, one of them explaining the installation',
+    photoAlt: 'Four people in an electrical switchgear room, one of them explaining the installation',
     finalTitle: 'Know what fails first, before the next heat wave.',
   },
 

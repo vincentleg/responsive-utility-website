@@ -361,7 +361,7 @@ export const en: Content = {
         how: 'A physics-based digital twin of each building and its technical systems, calibrated on meter data and targeted measurements, is run through heat-wave and power-cut scenarios for today, 2030 and 2050.',
         benefits: ['Know which wards to protect first', 'Size cooling and backup power on evidence', 'Rank investments by risk reduced and by cost'],
         image: 'generator',
-        imageAlt: 'Responsive Utility team members visiting a standby generator in a hospital technical room',
+        imageAlt: 'Responsive Utility team members visiting a standby generator in a technical room',
         offer: 'pe4aHealthcare',
         link: true,
       },
