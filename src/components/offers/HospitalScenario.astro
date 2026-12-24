@@ -1,0 +1,248 @@
+---
+/**
+ * Architectural cross-section of a hospital facing a five-day heat wave followed by a power cut
+ * (scenario of the PE4A® Healthcare brochure). The timeline is a native range input; zone states are
+ * qualitative and illustrative. Autoplay is offered as a button and never starts on its own when
+ * the visitor prefers reduced motion.
+ */
+import type { OffersContent } from '../../content/offers/en';
+interface Props { s: OffersContent['pe4a']['scenario']; common: OffersContent['common'] }
+const { s, common } = Astro.props;
+const Z: Record<string, { x: number; y: number; w: number; h: number }> = {
+  rooms: { x: 190, y: 140, w: 330, h: 92 },
+  maternity: { x: 520, y: 140, w: 290, h: 92 },
+  or: { x: 190, y: 232, w: 300, h: 92 },
+  dialysis: { x: 490, y: 232, w: 320, h: 92 },
+  imaging: { x: 190, y: 324, w: 330, h: 92 },
+  lab: { x: 520, y: 324, w: 290, h: 92 },
+  chillers: { x: 560, y: 84, w: 210, h: 56 },
+  switchgear: { x: 190, y: 432, w: 290, h: 88 },
+  generators: { x: 480, y: 432, w: 330, h: 88 },
+};
+const first = s.phases[0];
+---
+<figure class="hs" data-hs data-phase="0" data-phases={JSON.stringify(s.phases)} data-zones={JSON.stringify(s.zones.map((z) => z.levels))} data-states={JSON.stringify(s.states)}>
+  <div class="hs__stage">
+    <svg viewBox="0 0 1000 560" role="img" aria-labelledby="hs-title" class="hs__svg">
+      <title id="hs-title">{s.title}. {s.caption}</title>
+      <defs>
+        <pattern id="hs-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(151,216,196,0.12)" stroke-width="2" /></pattern>
+        <radialGradient id="hs-sun"><stop offset="0" stop-color="#ffd27a" /><stop offset="0.6" stop-color="#ff8a5c" stop-opacity="0.55" /><stop offset="1" stop-color="#ff7a59" stop-opacity="0" /></radialGradient>
+      </defs>
+      <!-- sky and sun -->
+      <circle cx="900" cy="70" r="90" fill="url(#hs-sun)" class="hs__sun" />
+      <text x="900" y="76" text-anchor="middle" class="hs__temp" data-hs-temp>{first.t} °C</text>
+      <text x="900" y="98" text-anchor="middle" class="hs__templabel">{s.outdoor}</text>
+      <!-- ground -->
+      <rect x="0" y="424" width="1000" height="136" fill="url(#hs-hatch)" />
+      <line x1="0" x2="1000" y1="424" y2="424" class="hs__ground" />
+      <!-- grid pylon -->
+      <g class="hs__pylon">
+        <path d="M70 424 L92 250 L114 424 M80 340 h24 M76 380 h32 M86 290 h12 M60 270 h64" />
+        <text x="92" y="236" text-anchor="middle" class="hs__small">{s.grid}</text>
+      </g>
+      <path d="M92 262 C 140 262, 150 476, 190 476" class="hs__flow hs__flow--grid" />
+      <!-- building shell -->
+      <rect x="180" y="132" width="640" height="292" class="hs__shell" />
+      <rect x="180" y="424" width="640" height="104" class="hs__shell hs__shell--base" />
+      <!-- zones -->
+      {s.zones.map((z, i) => {
+        const r = Z[z.id];
+        return (
+          <g class="hs__zone" data-zone={i} data-level={z.levels[0]}>
+            <rect x={r.x + 3} y={r.y + 3} width={r.w - 6} height={r.h - 6} rx="2" />
+            <circle cx={r.x + 22} cy={r.y + 22} r="12" class="hs__pin" />
+            <text x={r.x + 22} y={r.y + 27} text-anchor="middle" class="hs__pinn">{i + 1}</text>
+            <text x={r.x + 42} y={r.y + 27} class="hs__zl">{z.label}</text>
+          </g>
+        );
+      })}
+      <!-- risers: power (left) and cooling (right) -->
+      <path d="M190 476 H160 V112 H560" class="hs__flow hs__flow--power" />
+      <path d="M160 186 H190 M160 278 H190 M160 370 H190" class="hs__flow hs__flow--power" />
+      <path d="M770 112 H840 V370 H810 M840 186 H810 M840 278 H810" class="hs__flow hs__flow--cool" />
+      <path d="M560 476 H480" class="hs__flow hs__flow--backup" />
+      <text x="850" y="250" class="hs__small hs__vert">{s.cooling}</text>
+      <text x="548" y="548" text-anchor="middle" class="hs__small hs__backupl">{s.backup}</text>
+      <!-- outage marker -->
+      <g class="hs__cut" aria-hidden="true"><path d="M118 290 l24 24 M142 290 l-24 24" /></g>
+    </svg>
+  </div>
+
+  <div class="hs__controls">
+    <div class="hs__timeline">
+      <input type="range" min="0" max={s.phases.length - 1} step="1" value="0" aria-label={s.sliderLabel} aria-valuetext={`${first.k}, ${first.h}`} data-hs-range />
+      <ol class="hs__ticks" role="list" aria-hidden="true">
+        {s.phases.map((p, i) => <li class:list={{ 'is-cut': (p as { outage?: boolean }).outage }} data-tick={i}>{p.k}</li>)}
+      </ol>
+    </div>
+    <div class="hs__btns">
+      <button type="button" class="btn btn--mint hs__play" data-hs-play data-label-play={common.play} data-label-pause={common.pause}>{common.play}</button>
+      <button type="button" class="btn btn--ghost-light" data-hs-reset>{common.reset}</button>
+    </div>
+  </div>
+
+  <div class="hs__panel" aria-live="polite">
+    <p class="hs__phase mono" data-hs-k>{first.k} · {first.t} °C</p>
+    <p class="hs__h" data-hs-h>{first.h}</p>
+    <p class="hs__d" data-hs-d>{first.d}</p>
+  </div>
+
+  <div class="hs__legend">
+    <p class="mono hs__lt">{s.legendTitle}</p>
+    <ol class="hs__list" role="list">
+      {s.zones.map((z, i) => (
+        <li data-li={i} data-level={z.levels[0]}><span class="hs__ln">{i + 1}</span><span class="hs__lname">{z.label}</span><span class="hs__state" data-state>{s.states[z.levels[0]]}</span></li>
+      ))}
+    </ol>
+    <ul class="hs__keys" role="list" aria-hidden="true">
+      {s.states.map((st, i) => <li data-level={i}><span></span>{st}</li>)}
+    </ul>
+  </div>
+  <figcaption class="hs__cap">{s.caption}</figcaption>
+</figure>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-hs]').forEach((fig) => {
+    const phases = JSON.parse(fig.dataset.phases || '[]') as { k: string; t: number; h: string; d: string; outage?: boolean }[];
+    const zones = JSON.parse(fig.dataset.zones || '[]') as number[][];
+    const states = JSON.parse(fig.dataset.states || '[]') as string[];
+    const range = fig.querySelector<HTMLInputElement>('[data-hs-range]')!;
+    const play = fig.querySelector<HTMLButtonElement>('[data-hs-play]')!;
+    const reset = fig.querySelector<HTMLButtonElement>('[data-hs-reset]')!;
+    const temp = fig.querySelector<SVGTextElement>('[data-hs-temp]')!;
+    const k = fig.querySelector<HTMLElement>('[data-hs-k]')!;
+    const h = fig.querySelector<HTMLElement>('[data-hs-h]')!;
+    const d = fig.querySelector<HTMLElement>('[data-hs-d]')!;
+    let timer = 0;
+
+    function set(i: number) {
+      const p = phases[i];
+      fig.dataset.phase = String(i);
+      fig.toggleAttribute('data-outage', Boolean(p.outage));
+      range.value = String(i);
+      range.setAttribute('aria-valuetext', `${p.k}, ${p.h}`);
+      temp.textContent = `${p.t} °C`;
+      k.textContent = `${p.k} · ${p.t} °C`;
+      h.textContent = p.h;
+      d.textContent = p.d;
+      zones.forEach((lv, zi) => {
+        fig.querySelector(`[data-zone="${zi}"]`)?.setAttribute('data-level', String(lv[i]));
+        const li = fig.querySelector<HTMLElement>(`[data-li="${zi}"]`);
+        if (li) { li.dataset.level = String(lv[i]); li.querySelector('[data-state]')!.textContent = states[lv[i]]; }
+      });
+      fig.querySelectorAll<HTMLElement>('[data-tick]').forEach((t) => t.classList.toggle('is-on', Number(t.dataset.tick) <= i));
+    }
+    function stop() {
+      clearInterval(timer); timer = 0;
+      play.textContent = play.dataset.labelPlay || '';
+      play.setAttribute('aria-pressed', 'false');
+    }
+    function start() {
+      if (Number(range.value) >= phases.length - 1) set(0);
+      play.textContent = play.dataset.labelPause || '';
+      play.setAttribute('aria-pressed', 'true');
+      timer = window.setInterval(() => {
+        const n = Number(range.value) + 1;
+        if (n >= phases.length) { stop(); return; }
+        set(n);
+      }, reduce ? 3200 : 2200);
+    }
+    range.addEventListener('input', () => { stop(); set(Number(range.value)); });
+    play.addEventListener('click', () => (timer ? stop() : start()));
+    reset.addEventListener('click', () => { stop(); set(0); });
+    play.setAttribute('aria-pressed', 'false');
+    set(0);
+  });
+</script>
+
+<style>
+  .hs { margin: 0; display: grid; gap: 20px; color: var(--off-white); }
+  .hs__stage { background: linear-gradient(180deg, #0b2c3d 0%, var(--navy-900) 70%); border: 1px solid var(--line-dark-strong); overflow: hidden; }
+  .hs__svg { inline-size: 100%; block-size: auto; }
+  .hs__ground { stroke: var(--mint-400); stroke-width: 1.5; opacity: 0.7; }
+  .hs__shell { fill: rgba(3, 24, 32, 0.5); stroke: var(--mint-300); stroke-width: 2; }
+  .hs__shell--base { fill: rgba(3, 24, 32, 0.75); stroke-dasharray: 6 4; }
+  .hs__pylon path { fill: none; stroke: var(--steel-300); stroke-width: 2; }
+  .hs__small { fill: var(--steel-300); font: 13px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+  .hs__vert { writing-mode: vertical-rl; }
+  .hs__temp { fill: var(--white); font: 750 30px var(--font-display); }
+  .hs__templabel { fill: rgba(255, 255, 255, 0.85); font: 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+  .hs__sun { transform-box: fill-box; transform-origin: center; transition: transform 1s var(--ease-out); }
+  .hs[data-phase='1'] .hs__sun { transform: scale(1.08); }
+  .hs[data-phase='2'] .hs__sun { transform: scale(1.16); }
+  .hs[data-phase='3'] .hs__sun, .hs[data-phase='4'] .hs__sun, .hs[data-phase='5'] .hs__sun { transform: scale(1.26); }
+
+  .hs__zone rect { fill: #1b5a7a; stroke: rgba(3, 24, 32, 0.8); stroke-width: 2; transition: fill 0.9s var(--ease-out); }
+  .hs__zone[data-level='1'] rect { fill: #c9a443; }
+  .hs__zone[data-level='2'] rect { fill: #e7743f; }
+  .hs__zone[data-level='3'] rect { fill: #c92f45; }
+  html.motion .hs__zone[data-level='3'] rect { animation: hs-pulse 1.6s ease-in-out infinite; }
+  @keyframes hs-pulse { 50% { fill: #a8213a; } }
+  .hs__pin { fill: rgba(3, 24, 32, 0.85); }
+  .hs__pinn { fill: var(--white); font: 700 13px var(--font-display); }
+  .hs__zl { fill: var(--white); font: 600 15px var(--font-body); display: none; }
+
+  .hs__flow { fill: none; stroke-width: 3; stroke-linecap: round; transition: stroke 0.6s, opacity 0.6s; }
+  .hs__flow--grid, .hs__flow--power { stroke: var(--amber-400); stroke-dasharray: 8 8; }
+  .hs__flow--cool { stroke: #6cc7ef; stroke-dasharray: 8 8; }
+  .hs__flow--backup { stroke: var(--amber-400); stroke-dasharray: 8 8; opacity: 0.15; }
+  html.motion .hs__flow { animation: hs-flow 1.2s linear infinite; }
+  @keyframes hs-flow { to { stroke-dashoffset: -32; } }
+  .hs__backupl { opacity: 0.4; transition: opacity 0.6s; }
+  .hs__cut { opacity: 0; transition: opacity 0.4s; }
+  .hs__cut path { stroke: #ff5a5f; stroke-width: 5; stroke-linecap: round; }
+  .hs[data-outage] .hs__flow--grid { opacity: 0.12; animation: none; }
+  .hs[data-outage] .hs__flow--power { stroke-dasharray: 2 10; opacity: 0.55; }
+  .hs[data-outage] .hs__flow--cool { opacity: 0.1; animation: none; }
+  .hs[data-outage] .hs__flow--backup { opacity: 1; }
+  .hs[data-outage] .hs__backupl { opacity: 1; fill: var(--amber-400); }
+  .hs[data-outage] .hs__cut { opacity: 1; }
+
+  .hs__controls { display: grid; gap: 16px; align-items: center; }
+  .hs__timeline { display: grid; gap: 8px; }
+  .hs__timeline input { inline-size: 100%; accent-color: var(--mint-400); block-size: 44px; cursor: pointer; }
+  .hs__ticks { display: grid; grid-template-columns: repeat(6, 1fr); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--steel-400); }
+  .hs__ticks li { text-align: center; }
+  .hs__ticks li:first-child { text-align: start; }
+  .hs__ticks li:last-child { text-align: end; }
+  .hs__ticks li.is-on { color: var(--mint-300); }
+  .hs__ticks li.is-cut.is-on { color: #ff8a8d; }
+  .hs__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hs__btns .btn { min-block-size: 46px; padding-block: 0.6rem; }
+
+  .hs__panel { min-block-size: 132px; padding: 18px 20px; border-inline-start: 3px solid var(--mint-400); background: rgba(7, 36, 51, 0.7); }
+  .hs[data-outage] .hs__panel { border-color: #ff5a5f; }
+  .hs__phase { color: var(--mint-300); }
+  .hs__h { margin-block: 6px; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; }
+  .hs__d { color: var(--steel-300); }
+
+  .hs__lt { color: var(--steel-400); margin-block-end: 10px; }
+  .hs__list { display: grid; gap: 6px 24px; }
+  .hs__list li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding-block: 6px; border-block-end: 1px solid var(--line-dark); font-size: 0.9rem; }
+  .hs__ln { display: inline-grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 50%; font: 700 0.74rem var(--font-display); background: #1b5a7a; transition: background-color 0.9s; }
+  .hs__list li[data-level='1'] .hs__ln { background: #c9a443; color: var(--navy-950); }
+  .hs__list li[data-level='2'] .hs__ln { background: #e7743f; }
+  .hs__list li[data-level='3'] .hs__ln { background: #c92f45; }
+  .hs__state { font-size: 0.78rem; color: var(--steel-400); text-align: end; }
+  .hs__list li[data-level='2'] .hs__state, .hs__list li[data-level='3'] .hs__state { color: #ffb59b; }
+  .hs__keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-block-start: 14px; font-size: 0.78rem; color: var(--steel-300); }
+  .hs__keys li { display: inline-flex; align-items: center; gap: 6px; }
+  .hs__keys span { inline-size: 12px; block-size: 12px; background: #1b5a7a; }
+  .hs__keys li[data-level='1'] span { background: #c9a443; }
+  .hs__keys li[data-level='2'] span { background: #e7743f; }
+  .hs__keys li[data-level='3'] span { background: #c92f45; }
+  .hs__cap { font-size: 0.82rem; color: var(--steel-400); }
+  .hs__cap .mono { color: var(--mint-300); }
+
+  @media (min-width: 640px) { .hs__list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) {
+    .hs__zl { display: inline; }
+    .hs__controls { grid-template-columns: 1fr auto; gap: 24px; }
+    .hs { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 32px; }
+    .hs__stage, .hs__controls, .hs__cap { grid-column: 1 / -1; }
+    .hs__panel { align-self: start; }
+    .hs__list { grid-template-columns: 1fr; }
+  }
+</style>

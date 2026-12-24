@@ -1,0 +1,150 @@
+---
+import '../styles/ces.css';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import SplitTitle from '../components/SplitTitle.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FlexTerritory from '../components/offers/FlexTerritory.astro';
+import FlexChart from '../components/offers/FlexChart.astro';
+import { getOffers } from '../content/offers';
+import { t } from '../i18n/ui';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { CES, SITE_URL } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const o = getOffers(lang);
+const f = o.flex;
+const ui = t(lang);
+const ctaHref = CES.mode === 'off' ? ROUTES.contact[lang] : `${ROUTES.cesContact[lang]}?as=owner#team`;
+const crumbs = [{ name: ui.nav.solutions, key: 'solutions' as const }, { name: 'FlexinGrid®', key: 'flexingrid' as const }];
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'FlexinGrid®',
+  alternateName: f.title,
+  description: f.meta.description,
+  serviceType: lang === 'fr' ? 'Stress test de flexibilité énergétique et de capacité réseau' : 'Energy flexibility and grid capacity stress testing',
+  provider: { '@id': `${SITE_URL}/#organization` },
+  url: SITE_URL + ROUTES.flexingrid[lang],
+  audience: { '@type': 'Audience', audienceType: f.beneficiaries.join(', ') },
+};
+const mechGlyph = [
+  'M6 40 C 20 40, 24 14, 40 14 S 60 30, 74 18',
+  'M6 18 H24 L30 34 H50 L56 18 H74',
+  'M6 34 C 18 34, 22 18, 34 18 M46 18 C 58 18, 62 34, 74 34 M30 30 l4 -12 l8 4',
+];
+---
+<Base lang={lang} routeKey="flexingrid" title={f.meta.title} description={f.meta.description} breadcrumbs={crumbs} jsonLd={[service]}>
+  <PageHero lang={lang} eyebrow={f.eyebrow} title={f.title} lead={f.lead} crumbs={crumbs} seed={17}>
+    <ul class="tech" role="list" aria-label={o.common.techLabel} data-reveal>{f.tech.map((x) => <li>{x}</li>)}</ul>
+    <div class="btn-row" data-reveal><a class="btn btn--mint" href={ctaHref}>{f.cta}<Icon name="arrow" /></a></div>
+  </PageHero>
+
+  <section class="section section--tight section--white">
+    <div class="container container--narrow"><p class="status" data-reveal>{f.status}</p></div>
+  </section>
+
+  <section class="section section--deep" aria-labelledby="terr-h">
+    <div class="container">
+      <div class="ces-head ces-head--split">
+        <div>
+          <p class="eyebrow">{f.territory.eyebrow}</p>
+          <SplitTitle text={f.territory.title} id="terr-h" />
+        </div>
+        <p class="lead" data-reveal>{f.territory.text}</p>
+      </div>
+      <div data-reveal><FlexTerritory t={f.territory} /></div>
+      <p class="caption">{o.common.notReal}</p>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="mech-h">
+    <div class="container">
+      <div class="ces-head"><p class="eyebrow">{f.mechEyebrow}</p><h2 id="mech-h" class="visually-hidden">{f.mechEyebrow}</h2></div>
+      <ol class="mech" role="list">
+        {f.mechanisms.map((m, i) => (
+          <li data-reveal style={`--delay:${i * 0.1}s`}>
+            <svg viewBox="0 0 80 48" aria-hidden="true" class="mech__g"><path d={mechGlyph[i]} /></svg>
+            <h3 class="mech__t">{m.t}</h3>
+            <p>{m.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="chart-h">
+    <div class="container ces-split ces-split--wide-right">
+      <div>
+        <h2 id="chart-h" class="chart__h">{f.chart.title}</h2>
+        <p class="lead" data-reveal>{f.chart.text}</p>
+        <div class="loads">
+          <h3 class="mono loads__h">{f.loadsTitle}</h3>
+          <ul role="list">{f.loads.map((l) => <li>{l}</li>)}</ul>
+        </div>
+      </div>
+      <div data-reveal><FlexChart c={f.chart} lang={lang} /></div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="fdims-h">
+    <div class="container">
+      <div class="ces-head"><p class="eyebrow">{f.dimsEyebrow}</p><SplitTitle text={f.dimsTitle} id="fdims-h" /></div>
+      <div class="ces-features ces-features--4">{f.dims.map((d, i) => <div data-reveal style={`--delay:${i * 0.08}s`}><h3>{d.t}</h3><p>{d.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="fdel-h">
+    <div class="container ces-split ces-split--top">
+      <div>
+        <p class="eyebrow">{o.common.deliverEyebrow}</p>
+        <SplitTitle text={f.deliverTitle} id="fdel-h" />
+        <div class="for">
+          <h3 class="mono for__h">{f.forTitle}</h3>
+          <ul role="list">{f.beneficiaries.map((b) => <li>{b}</li>)}</ul>
+        </div>
+      </div>
+      <ul class="ces-deliver" role="list">{f.deliverables.map((d) => <li data-reveal><strong>{d.t}</strong><span>{d.d}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--tight section--paper" aria-labelledby="rd-h">
+    <div class="container rd">
+      <div class="stack">
+        <h2 id="rd-h" class="h3">{f.rdTitle}</h2>
+        <p class="muted">{f.rd}</p>
+      </div>
+      <p class="rd__links">
+        <a class="link-arrow" href={ROUTES.energyBank[lang]}>{f.rdLinks.energyBank}<Icon name="arrow" /></a>
+        <a class="link-arrow" href={ROUTES.research[lang]}>{f.rdLinks.research}<Icon name="arrow" /></a>
+      </p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={f.finalTitle} text={f.lead} button={f.cta} href={ctaHref} />
+</Base>
+<style>
+  .tech { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 28px !important; }
+  .tech li { padding: 6px 12px; border: 1px solid var(--line-dark-strong); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mint-300); }
+  .status { padding-inline-start: 18px; border-inline-start: 3px solid var(--teal-600); color: var(--ink-soft); }
+  .mech { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .mech li { display: grid; gap: 12px; align-content: start; padding: clamp(24px, 3vw, 44px); background: var(--paper); }
+  .mech__g { inline-size: 96px; block-size: 58px; }
+  .mech__g path { fill: none; stroke: var(--teal-600); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .mech li:hover .mech__g path { stroke: var(--heat-500); transition: stroke 0.3s; }
+  .mech__t { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); letter-spacing: -0.03em; }
+  .mech p { color: var(--ink-soft); }
+  @media (min-width: 900px) { .mech { grid-template-columns: repeat(3, 1fr); } }
+  .chart__h { margin-block-end: 20px; max-inline-size: 18ch; }
+  .loads { margin-block-start: 28px; }
+  .loads__h, .for__h { color: var(--mint-400); margin-block-end: 12px; }
+  .for__h { color: var(--teal-700); }
+  .loads ul, .for ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .loads li { padding: 6px 12px; border: 1px solid var(--line-dark-strong); font-size: 0.88rem; color: var(--steel-300); }
+  .for { margin-block-start: 32px; }
+  .for li { padding: 6px 12px; border: 1px solid var(--line-strong); background: var(--white); font-size: 0.9rem; }
+  .rd { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+  .rd .stack { max-inline-size: 70ch; }
+  .rd__links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+</style>
