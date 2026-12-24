@@ -1,7 +1,7 @@
 // End-to-end QA on the built site.
 // Usage: serve the static build on :4321 (see README), then `npm run test:e2e`.
 // Env: QA_BASE (default http://localhost:4321), CHROME_PATH (optional), QA_WIDTHS, QA_SHOTS=1 to save screenshots.
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = process.env.QA_BASE || 'http://localhost:4321';
@@ -11,7 +11,9 @@ if (SHOTS) mkdirSync('qa/screenshots', { recursive: true });
 
 const sitemap = await (await fetch(BASE + '/sitemap.xml')).text();
 const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+const engine = process.env.QA_BROWSER || 'chromium';
+const browser = engine === 'firefox' ? await firefox.launch() : engine === 'webkit' ? await webkit.launch() : await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+console.log(`QA engine: ${engine}`);
 const results = [];
 const linkSet = new Set();
 let failures = 0;
