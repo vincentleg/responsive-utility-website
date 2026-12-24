@@ -1,0 +1,537 @@
+{
+  "summary": {
+    "base": "http://localhost:4321",
+    "pages": 26,
+    "widths": [
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "checks": 104,
+    "failures": 0,
+    "date": "2026-12-24T16:20:12.187Z"
+  },
+  "results": [
+    {
+      "path": "/fr/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/solutions/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/solutions/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/secteurs/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/sectors/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/secteurs/sante-infrastructures-critiques/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/sectors/healthcare-critical-infrastructure/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/pe4a/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/pe4a/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/banque-de-l-energie/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/energy-bank/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/a-propos/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/about/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/actualites/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/news/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/ces-2027/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/ces-2027/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/contact/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/contact/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/mentions-legales/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/legal-notice/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/confidentialite/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/en/privacy/",
+      "width": 768,
+      "problems": []
+    },
+    {
+      "path": "/fr/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/solutions/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/solutions/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/secteurs/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/sectors/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/secteurs/sante-infrastructures-critiques/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/sectors/healthcare-critical-infrastructure/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/pe4a/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/pe4a/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/banque-de-l-energie/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/energy-bank/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/a-propos/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/about/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/actualites/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/news/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/ces-2027/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/ces-2027/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/contact/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/contact/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/mentions-legales/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/legal-notice/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/confidentialite/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/en/privacy/",
+      "width": 1024,
+      "problems": []
+    },
+    {
+      "path": "/fr/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/solutions/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/solutions/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/secteurs/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/sectors/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/secteurs/sante-infrastructures-critiques/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/sectors/healthcare-critical-infrastructure/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/pe4a/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/pe4a/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/banque-de-l-energie/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/energy-bank/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/a-propos/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/about/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/actualites/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/news/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/ces-2027/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/ces-2027/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/contact/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/contact/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/mentions-legales/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/legal-notice/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/confidentialite/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/en/privacy/",
+      "width": 1440,
+      "problems": []
+    },
+    {
+      "path": "/fr/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/solutions/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/solutions/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/secteurs/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/sectors/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/secteurs/sante-infrastructures-critiques/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/sectors/healthcare-critical-infrastructure/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/pe4a/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/pe4a/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/recherche-innovation/banque-de-l-energie/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/research-innovation/energy-bank/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/a-propos/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/about/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/actualites/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/news/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/ces-2027/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/ces-2027/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/contact/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/contact/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/mentions-legales/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/legal-notice/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/fr/confidentialite/",
+      "width": 1920,
+      "problems": []
+    },
+    {
+      "path": "/en/privacy/",
+      "width": 1920,
+      "problems": []
+    }
+  ]
+}
