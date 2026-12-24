@@ -1,3 +1,41 @@
+# Rapport de tests, v2 : microsite CES, Heat Check, offres (24 décembre 2026)
+
+## Résumé phase 2
+
+| Contrôle | Résultat |
+| --- | --- |
+| Build de production | OK : 44 pages HTML (institutionnel FR/EN, 16 pages CES, 4 pages d'offres) + sitemap, robots, 404, fonctions `/api/contact` et `/api/lead` |
+| TypeScript (`astro check`, 131 fichiers) | 0 erreur, 0 avertissement |
+| Lint éditorial | OK |
+| QA Playwright locale : 44 pages × 10 largeurs (320, 375, 390, 430, 768, **820**, 1024, **1180**, 1440, 1920 ; 820 et 1180 = tablettes portrait/paysage) | **440/440 OK** (débordement à 320 px sur le microsite détecté puis corrigé) |
+| Menus mobiles institutionnel et CES (ouverture, Échap) | OK à toutes les largeurs < 1200 px |
+| Sélecteur de langue (y compris microsite) | Page équivalente sur les 44 pages |
+| Liens internes | Aucun lien cassé (`/ces/demo/` vérifié en ligne) |
+| Questionnaire CES en 4 étapes (390 px) | Erreurs affichées à chaque étape vide, progression 1 → 4, récapitulatif, code source `?src=` transmis ; réponses 503 → message « non relié » + email ; 200 → succès ; hors ligne → avertissement, rien n'est envoyé |
+| QA Playwright sur la prévisualisation Vercel (390 et 1440 px) | **88/88 OK** |
+| Heat Check sous `/ces/demo/` (tablette 1180×820 et 820×1180) | Chargé, service worker enregistré sur `/ces/demo/`, aucune erreur JS ; seul 404 : script HUD propre à Netlify (`/.netlify/scripts/hud`), sans effet |
+| En-têtes | `X-Robots-Tag: noindex` sur `*.vercel.app` et `/ces/demo/*` |
+| Redirections en ligne | `/ces` → `/ces/` ; `/en/ces-2027/` → `/ces/` ; `/fr/ces-2027/` et `/fr/ces/` → `/ces/fr/` ; anciennes URL du site historique inchangées |
+| `/api/lead` en ligne | 503 `not_configured` sur une demande valide, 400 `invalid` / `spam` sinon |
+
+Non testé : vrais appareils iOS/Android, Safari, fonctionnement hors ligne de Heat Check sur la tablette du stand (à faire sur place, voir VALIDATION.md).
+
+### Lighthouse 13.8.0, phase 2 (mesuré)
+
+| Page | Profil | Perf. | Access. | Bonnes pratiques | SEO* |
+| --- | --- | --- | --- | --- | --- |
+| /ces/ (Vercel) | mobile | 100 | 100 | 100 | 69 |
+| /en/solutions/pe4a-healthcare/ (Vercel) | mobile | 100 | 100 | 100 | 69 |
+| /ces/ (local) | mobile / desktop | 98 / 100 | 100 / 100 | 100 / 100 | 69 |
+| /ces/fr/health/ (local) | mobile / desktop | 98 / 100 | 100 / 100 | 100 / 100 | 69 |
+| /en/solutions/pe4a-healthcare/ (local) | mobile / desktop | 97 / 100 | 100 / 100 | 100 / 100 | 69 |
+| /fr/solutions/flexingrid/ (local) | mobile / desktop | 97 / 100 | 100 / 100 | 100 / 100 | 66 |
+| /ces/science-team/ (local) | mobile / desktop | 99 / 100 | 100 / 100 | 100 / 100 | 69 |
+
+\* Seul audit SEO en échec : `noindex` volontaire de la prévisualisation. Un défaut de contraste pendant l'animation des pastilles d'années (Heat Check) a été corrigé (accessibilité 97 → 100).
+
+---
+
 # Rapport de tests, v1 (24 décembre 2026)
 
 Build testé : sortie statique `.vercel/output/static` servie en local (serveur Python, **sans compression ni HTTP/2** : les scores de performance en production sur Vercel devraient être égaux ou meilleurs).
