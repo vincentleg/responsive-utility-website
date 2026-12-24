@@ -9,7 +9,7 @@ import { IMAGES } from '../lib/images';
 import { ROUTES, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getContent } from '../content';
-import { CES } from '../config/site';
+import { CES, heatCheckHref } from '../config/site';
 import { getCes } from '../content/ces';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -43,7 +43,7 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
           <tbody>
             {r.map.map((m) => (
               <tr>
-                <th scope="row">{m.k ? <a href={m.k === 'ces' ? CES.heatCheckPath : ROUTES[m.k as 'pe4a' | 'pe4aHealthcare' | 'flexingrid' | 'energyBank'][lang]}>{m.n}</a> : m.n}</th>
+                <th scope="row">{m.k ? <a href={m.k === 'ces' ? heatCheckHref(lang) : ROUTES[m.k as 'pe4a' | 'pe4aHealthcare' | 'flexingrid' | 'energyBank'][lang]}>{m.n}</a> : m.n}</th>
                 <td>{m.w}</td><td class="map__s">{m.s}</td><td>{m.u}</td>
               </tr>
             ))}

@@ -13,7 +13,7 @@ import { getOffers } from '../content/offers';
 import { getCes } from '../content/ces';
 import { t } from '../i18n/ui';
 import { ROUTES, type Lang } from '../i18n/routes';
-import { CES, SITE_URL } from '../config/site';
+import { CES, SITE_URL, heatCheckHref } from '../config/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const o = getOffers(lang);
@@ -41,7 +41,7 @@ const service = {
     <ul class="tech" role="list" aria-label={o.common.techLabel} data-reveal>{p.tech.map((x) => <li>{x}</li>)}</ul>
     <div class="btn-row" data-reveal>
       <a class="btn btn--mint" href={ctaHref}>{p.cta}<Icon name="arrow" /></a>
-      {CES.mode !== 'past' && <a class="btn btn--ghost-light" href={CES.heatCheckPath}>{p.ctaSecondary}</a>}
+      {CES.mode !== 'past' && <a class="btn btn--ghost-light" href={heatCheckHref(lang)}>{p.ctaSecondary}</a>}
     </div>
   </PageHero>
 

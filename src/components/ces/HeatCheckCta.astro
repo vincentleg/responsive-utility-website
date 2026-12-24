@@ -3,7 +3,7 @@ import Photo from '../Photo.astro';
 import Icon from '../Icon.astro';
 import { IMAGES } from '../../lib/images';
 import { getCes } from '../../content/ces';
-import { CES } from '../../config/site';
+import { CES, heatCheckHref } from '../../config/site';
 import type { Lang } from '../../i18n/routes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -21,7 +21,7 @@ const years = lang === 'fr' ? ['Aujourd’hui', '2030', '2050', '2100'] : ['Toda
         <p class="lead">{h.text}</p>
         <ul class="hc__years" role="list" aria-hidden="true">{years.map((y, i) => <li style={`--i:${i}`}>{y}</li>)}</ul>
         <div class="btn-row">
-          <a class="btn btn--mint" href={CES.heatCheckPath}>{h.cta}<Icon name="arrow" /></a>
+          <a class="btn btn--mint" href={heatCheckHref(lang)}>{h.cta}<Icon name="arrow" /></a>
         </div>
         <p class="hc__small">{h.tablet} {lang === 'fr' ? h.english : ''}</p>
         <p class="hc__small">{h.note}</p>

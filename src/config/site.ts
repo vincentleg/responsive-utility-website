@@ -44,7 +44,13 @@ export const CES = {
   shortPath: '/ces',
   /** Booking link used on the CES microsite. To be confirmed by Flavie (VALIDATION.md). Set to null to fall back to the contact form. */
   bookingUrl: 'https://calendly.com/flavielorre/rendez-vous-avec-flavie' as string | null,
-  /** Heat Check demo: served under this path through a Vercel rewrite to the team's Netlify deployment (vercel.json). */
+  /** Heat Check demo. /ces/demo/ (EN) and /ces/demo/fr/ (FR) are our navigation wrappers (src/pages/ces/demo);
+   *  the app itself is served under heatCheckAppPath through a Vercel rewrite to the team's Netlify deployment (vercel.json). */
   heatCheckPath: '/ces/demo/',
+  heatCheckPathFr: '/ces/demo/fr/',
+  heatCheckAppPath: '/ces/demo/app/',
   heatCheckOrigin: 'https://ru-heat-check.netlify.app/',
 };
+
+/** Heat Check wrapper in the visitor's language. */
+export const heatCheckHref = (lang: 'fr' | 'en') => (lang === 'fr' ? CES.heatCheckPathFr : CES.heatCheckPath);

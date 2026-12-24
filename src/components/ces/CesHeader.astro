@@ -3,7 +3,7 @@ import Logo from '../Logo.astro';
 import Icon from '../Icon.astro';
 import { ROUTES, otherLang, type Lang, type RouteKey } from '../../i18n/routes';
 import { getCes } from '../../content/ces';
-import { CES } from '../../config/site';
+import { CES, heatCheckHref } from '../../config/site';
 
 interface Props { lang: Lang; routeKey?: RouteKey }
 const { lang, routeKey } = Astro.props;
@@ -46,7 +46,7 @@ const archived = CES.mode === 'past';
         <span class="lang-switch__sep" aria-hidden="true">/</span>
         <span class="lang-switch__alt" aria-hidden="true">{alt.toUpperCase()}</span>
       </a>
-      {!archived && <a class="btn btn--ghost-light ces-header__hc" href={CES.heatCheckPath}>{c.nav.heatCheck}</a>}
+      {!archived && <a class="btn btn--ghost-light ces-header__hc" href={heatCheckHref(lang)}>{c.nav.heatCheck}</a>}
       <a class="btn btn--mint site-header__cta" href={ROUTES.cesContact[lang]} aria-current={routeKey === 'cesContact' ? 'page' : undefined}>{c.nav.talk}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="ces-menu" data-menu-toggle>
         <span class="menu-toggle__label" data-label-open={c.nav.menu} data-label-close={c.nav.close}>{c.nav.menu}</span>
@@ -62,7 +62,7 @@ const archived = CES.mode === 'past';
         <li><a href={ROUTES.cesContact[lang]} aria-current={routeKey === 'cesContact' ? 'page' : undefined}>{c.nav.talk}</a></li>
       </ul>
       {!archived && (
-        <a class="mobile-menu__ces" href={CES.heatCheckPath}>
+        <a class="mobile-menu__ces" href={heatCheckHref(lang)}>
           <span class="mono">{c.heatCheck.eyebrow}</span>
           <span>{c.heatCheck.cta}</span>
           <Icon name="arrow" />

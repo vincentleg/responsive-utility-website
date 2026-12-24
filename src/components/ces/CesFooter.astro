@@ -3,7 +3,7 @@ import Logo from '../Logo.astro';
 import Icon from '../Icon.astro';
 import { ROUTES, type Lang } from '../../i18n/routes';
 import { getCes } from '../../content/ces';
-import { COMPANY, CES } from '../../config/site';
+import { COMPANY, CES, heatCheckHref } from '../../config/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = getCes(lang);
@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
         <li><a href={ROUTES.cesScience[lang]}>{c.nav.science}</a></li>
         <li><a href={ROUTES.cesPress[lang]}>{c.nav.press}</a></li>
         <li><a href={ROUTES.cesContact[lang]}>{c.nav.talk}</a></li>
-        {CES.mode !== 'past' && <li><a href={CES.heatCheckPath}>{c.nav.heatCheck}</a></li>}
+        {CES.mode !== 'past' && <li><a href={heatCheckHref(lang)}>{c.nav.heatCheck}</a></li>}
       </ul>
     </nav>
     <div class="ces-footer__contact">

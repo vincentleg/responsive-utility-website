@@ -65,6 +65,16 @@
       "permanent": false
     },
     {
+      "source": "/ces/fr/demo",
+      "destination": "/ces/demo/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/ces/fr/demo/",
+      "destination": "/ces/demo/fr/",
+      "permanent": false
+    },
+    {
       "source": "/about",
       "destination": "/fr/a-propos/",
       "permanent": true
@@ -198,15 +208,28 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/ces/demo/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/ces/demo/"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/ces/demo/",
+      "source": "/ces/demo/app/",
       "destination": "https://ru-heat-check.netlify.app/"
     },
     {
-      "source": "/ces/demo/:path*",
+      "source": "/ces/demo/app/:path*",
       "destination": "https://ru-heat-check.netlify.app/:path*"
     }
   ]
