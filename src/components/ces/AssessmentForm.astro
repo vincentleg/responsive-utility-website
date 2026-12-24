@@ -1,0 +1,118 @@
+---
+import { ROUTES, type Lang } from '../../i18n/routes';
+import { getCes } from '../../content/ces';
+import { cesEn } from '../../content/ces/en';
+import { COMPANY } from '../../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getCes(lang);
+const a = c.form.assess;
+const m = c.form.msg;
+const countries = c.form.countries.map((label, i) => ({ label, value: cesEn.form.countries[i] }));
+const sorted = lang === 'fr' ? [countries[0], ...countries.slice(1).sort((x, y) => x.label.localeCompare(y.label, 'fr'))] : [countries[0], countries[1], ...countries.slice(2).sort((x, y) => x.label.localeCompare(y.label, 'en'))];
+const group = (name: string, q: string, opts: string[], type: 'checkbox' | 'radio', hint: string, extra?: { otherName?: string; max?: number; exclusive?: number[] }) => ({ name, q, opts, type, hint, ...extra });
+const step2 = [group('q1', a.q1, a.q1o, 'checkbox', a.selectAll, { otherName: 'q1_other' }), group('q2', a.q2, a.q2o, 'radio', a.selectOne)];
+const step3 = [
+  group('q3', a.q3, a.q3o, 'checkbox', a.selectTwo, { otherName: 'q3_other', max: 2 }),
+  group('q4', a.q4, a.q4o, 'checkbox', a.selectAll, { exclusive: [5, 6] }),
+  group('q5', a.q5, a.q5o, 'checkbox', a.selectAll, { exclusive: [6] }),
+  group('q6', a.q6, a.q6o, 'radio', a.selectOne),
+];
+const msg = { ...m, steps: a.steps, stepOf: [1, 2, 3, 4].map((n) => a.stepOf(n)), none: a.none, next: a.next, submit: a.submit };
+---
+<form class="lead lead--assess" action="/api/lead/" method="post" novalidate data-lead-form="assessment" data-email={COMPANY.genericEmail} data-msg={JSON.stringify(msg)}>
+  <input type="hidden" name="form_type" value="assessment" />
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="ts" value="" data-ts />
+  <input type="hidden" name="source" value="" data-source />
+  <input type="hidden" name="page" value="" data-page />
+  <div class="lead__hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <noscript><p class="lead__status" data-kind="warn">{lang === 'fr' ? 'Ce questionnaire nécessite JavaScript. Vous pouvez aussi nous écrire : ' : 'This questionnaire needs JavaScript. You can also write to us: '}<a class="text-link" href={`mailto:${COMPANY.genericEmail}`}>{COMPANY.genericEmail}</a></p></noscript>
+
+  <div class="lead__progress" data-progressbar>
+    <p class="lead__stepof mono" aria-live="polite" data-stepof>{a.stepOf(1)} · {a.steps[0]}</p>
+    <div class="lead__bar" aria-hidden="true"><span data-bar style="--p:0.25"></span></div>
+    <ol class="lead__stepnames" role="list" aria-hidden="true">
+      {a.steps.map((s, i) => <li data-stepname={i + 1}>{s}</li>)}
+    </ol>
+  </div>
+
+  <div class="lead__errsum" role="alert" data-errsum hidden></div>
+
+  <fieldset class="lead__step" data-step="1">
+    <legend class="lead__legend">{a.steps[0]}</legend>
+    <p class="lead__note">{a.requiredNote}</p>
+    <div class="lead__grid">
+      <div class="field"><label for="as-fn">{a.firstName} <span class="req" aria-hidden="true">*</span></label><input id="as-fn" name="first_name" autocomplete="given-name" required maxlength="80" /><p class="field__err" data-err-for="first_name"></p></div>
+      <div class="field"><label for="as-ln">{a.lastName} <span class="req" aria-hidden="true">*</span></label><input id="as-ln" name="last_name" autocomplete="family-name" required maxlength="80" /><p class="field__err" data-err-for="last_name"></p></div>
+      <div class="field field--full"><label for="as-em">{a.email} <span class="req" aria-hidden="true">*</span></label><input id="as-em" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200" aria-describedby="as-em-h" /><p class="field__hint" id="as-em-h">{a.emailHint}</p><p class="field__err" data-err-for="email"></p></div>
+      <div class="field"><label for="as-org">{a.organization} <span class="req" aria-hidden="true">*</span></label><input id="as-org" name="organization" autocomplete="organization" required maxlength="160" /><p class="field__err" data-err-for="organization"></p></div>
+      <div class="field"><label for="as-job">{a.jobTitle} <span class="req" aria-hidden="true">*</span></label><input id="as-job" name="job_title" autocomplete="organization-title" required maxlength="120" /><p class="field__err" data-err-for="job_title"></p></div>
+      <div class="field"><label for="as-co">{a.country} <span class="req" aria-hidden="true">*</span></label>
+        <select id="as-co" name="country" required autocomplete="country-name">
+          <option value="">{a.countryPlaceholder}</option>
+          {sorted.map((o) => <option value={o.value}>{o.label}</option>)}
+          <option value={cesEn.form.otherCountry}>{c.form.otherCountry}</option>
+        </select><p class="field__err" data-err-for="country"></p></div>
+      <div class="field"><label for="as-ph">{a.phone} <span class="opt">{a.optional}</span></label><input id="as-ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" /><p class="field__err" data-err-for="phone"></p></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step="2" hidden>
+    <legend class="lead__legend">{a.steps[1]}</legend>
+    {step2.map((g) => (
+      <fieldset class="lead__q" data-group={g.name} data-type={g.type} data-max={g.max} data-exclusive={g.exclusive?.join(',')}>
+        <legend>{g.q} <span class="req" aria-hidden="true">*</span><span class="lead__hint">{g.hint}</span></legend>
+        <div class="lead__opts">
+          {g.opts.map((o, i) => <label class="opt-chip"><input type={g.type} name={g.name} value={i} /><span>{o}</span></label>)}
+        </div>
+        {g.otherName && <div class="field lead__other"><label for={`as-${g.otherName}`}>{a.other}</label><input id={`as-${g.otherName}`} name={g.otherName} maxlength="200" /></div>}
+        <p class="field__err" data-err-for={g.name}></p>
+        {g.otherName && <p class="field__err" data-err-for={g.otherName}></p>}
+      </fieldset>
+    ))}
+    <div class="field"><label for="as-loc">{a.location} <span class="opt">{a.optional}</span></label><input id="as-loc" name="location" maxlength="200" aria-describedby="as-loc-h" /><p class="field__hint" id="as-loc-h">{a.locationHint}</p></div>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step="3" hidden>
+    <legend class="lead__legend">{a.steps[2]}</legend>
+    {step3.map((g) => (
+      <fieldset class="lead__q" data-group={g.name} data-type={g.type} data-max={g.max} data-exclusive={g.exclusive?.join(',')}>
+        <legend>{g.q} <span class="req" aria-hidden="true">*</span><span class="lead__hint">{g.hint}</span></legend>
+        <div class="lead__opts">
+          {g.opts.map((o, i) => <label class="opt-chip"><input type={g.type} name={g.name} value={i} /><span>{o}</span></label>)}
+        </div>
+        {g.otherName && <div class="field lead__other"><label for={`as-${g.otherName}`}>{a.other}</label><input id={`as-${g.otherName}`} name={g.otherName} maxlength="200" /></div>}
+        <p class="field__err" data-err-for={g.name}></p>
+        {g.otherName && <p class="field__err" data-err-for={g.otherName}></p>}
+      </fieldset>
+    ))}
+    <div class="field"><label for="as-com">{a.comments} <span class="opt">{a.optional}</span></label><textarea id="as-com" name="comments" rows="4" maxlength="2000"></textarea></div>
+  </fieldset>
+
+  <fieldset class="lead__step" data-step="4" hidden>
+    <legend class="lead__legend">{a.steps[3]}</legend>
+    <h3 class="lead__h">{a.review}</h3>
+    <dl class="lead__review" data-review></dl>
+    <div class="lead__data">
+      <h3 class="lead__h">{a.dataTitle}</h3>
+      <ul>{a.data.map((d) => <li>{d}</li>)}</ul>
+      <p>{a.privacyLead} <a class="text-link" href={ROUTES.cesPrivacy[lang]}>{a.privacyLink}</a>.</p>
+    </div>
+    <fieldset class="lead__q">
+      <legend>{a.prefs}</legend>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required /><span>{a.consent}</span></label>
+      <p class="field__err" data-err-for="consent"></p>
+      <label class="check"><input type="checkbox" name="call" value="yes" /><span>{a.call}</span></label>
+      <label class="check"><input type="checkbox" name="news" value="yes" /><span>{a.news}</span></label>
+    </fieldset>
+    <p class="lead__disclaimer">{a.disclaimer}</p>
+  </fieldset>
+
+  <div class="lead__nav">
+    <button type="button" class="btn btn--ghost" data-prev hidden>{a.back}</button>
+    <button type="button" class="btn" data-next>{a.next}</button>
+    <button type="submit" class="btn btn--mint" data-submit hidden>{a.submit}</button>
+  </div>
+  <div class="lead__status" role="status" aria-live="polite" tabindex="-1" data-status hidden></div>
+</form>

@@ -18,6 +18,8 @@ export const COMPANY = {
   email: 'flavielorre@responsiveutility.com',
   linkedin: 'https://www.linkedin.com/company/responsive-utility/',
   founderLinkedin: 'https://www.linkedin.com/in/flavielorre/',
+  /** Generic address used on the CES microsite. To be confirmed (VALIDATION.md). */
+  genericEmail: 'info@responsiveutility.com',
 } as const;
 
 /**
@@ -38,8 +40,11 @@ export const CES = {
   floorplanUrl: 'https://exhibitors.ces.tech/8_0/floorplan/index.cfm?hallID=D&level=1&st=exhibitor',
   officialUrl: 'https://www.ces.tech/',
   businessFranceUrl: 'https://event.businessfrance.fr/ces-en/',
-  /** Short path used for the QR code (redirect defined in vercel.json). */
+  /** Short path used for the QR code: /ces/ is the microsite itself. */
   shortPath: '/ces',
-  /** Paste the real booking link (Calendly, Microsoft Bookings…) here when Flavie confirms it. */
-  bookingUrl: null as string | null,
+  /** Booking link used on the CES microsite. To be confirmed by Flavie (VALIDATION.md). Set to null to fall back to the contact form. */
+  bookingUrl: 'https://calendly.com/flavielorre/rendez-vous-avec-flavie' as string | null,
+  /** Heat Check demo: served under this path through a Vercel rewrite to the team's Netlify deployment (vercel.json). */
+  heatCheckPath: '/ces/demo/',
+  heatCheckOrigin: 'https://ru-heat-check.netlify.app/',
 };

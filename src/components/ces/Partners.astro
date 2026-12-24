@@ -1,0 +1,19 @@
+---
+import { getCes } from '../../content/ces';
+import type { Lang } from '../../i18n/routes';
+interface Props { lang: Lang; note?: string }
+const { lang, note } = Astro.props;
+const c = getCes(lang);
+---
+<section class="section section--tight section--white" aria-labelledby={`pt-${lang}`}>
+  <div class="container">
+    <h2 id={`pt-${lang}`} class="pt__h">{c.partners.title}</h2>
+    <ul class="ces-partners" role="list">
+      {c.partners.items.map((p) => <li><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>)}
+    </ul>
+    {note && <p class="ces-partners__note">{note}</p>}
+  </div>
+</section>
+<style>
+  .pt__h { font-size: 1rem; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; color: var(--ink-soft); margin-block-end: 36px; }
+</style>

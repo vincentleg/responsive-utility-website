@@ -1,0 +1,33 @@
+---
+import '../../styles/ces.css';
+import Base from '../../layouts/Base.astro';
+import { getCes } from '../../content/ces';
+import { type Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getCes(lang);
+const p = c.privacy;
+---
+<Base lang={lang} routeKey="cesPrivacy" variant="ces" title={c.meta.privacy.title} description={c.meta.privacy.description} darkHero={false}
+  breadcrumbs={[{ name: 'CES 2027', key: 'ces' }, { name: p.title, key: 'cesPrivacy' }]}>
+  <section class="section section--paper priv">
+    <div class="container container--narrow stack">
+      <p class="eyebrow">{p.eyebrow}</p>
+      <h1>{p.title}</h1>
+      <p class="mono muted">{p.updated}</p>
+      <p class="lead">{p.intro}</p>
+      {p.sections.map((s) => (
+        <section class="priv__s">
+          <h2 class="h3">{s.h}</h2>
+          {s.p.map((x) => <p>{x}</p>)}
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .priv { padding-block-start: calc(var(--header-h) + 64px); }
+  .priv h1 { font-size: var(--fs-h2); }
+  .priv__s { display: grid; gap: 12px; padding-block-start: 24px; border-block-start: 1px solid var(--line); }
+  .priv__s p { color: var(--ink-soft); }
+</style>

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { FORM_CONFIG, isMailConfigured } from '../../config/form';
+import { EMAIL_RE, json, clean, escapeHtml, looksLikeSpam, tooManyLinks, sendNotification } from '../../lib/mailer';
 import { UI } from '../../i18n/ui';
 import { COMPANY } from '../../config/site';
 
@@ -8,22 +8,13 @@ import { COMPANY } from '../../config/site';
  *
  * - Server-side validation of every field
  * - Anti-spam: honeypot field + minimum fill time + link count limit
- * - Sends through Resend's HTTP API only when RESEND_API_KEY and CONTACT_TO_EMAIL are set.
+ * - Sends through the shared mailer (src/lib/mailer.ts) only when RESEND_API_KEY and CONTACT_TO_EMAIL are set.
  *   Otherwise it answers 503 `not_configured` and NEVER pretends the message was sent.
  */
 export const prerender = false;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SECTORS = ['health', 'industry', 'public', 'realEstate', 'research', 'other'];
 const SUBJECTS = ['project', 'resilience', 'research', 'ces', 'press', 'other'];
-
-const json = (status: number, body: Record<string, unknown>) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
-
-const clean = (v: FormDataEntryValue | null, max: number) =>
-  String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
-
-const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 /** Plain HTML answer for browsers without JavaScript (the static contact page cannot read a status). */
 function htmlReply(lang: 'fr' | 'en', status: number, body: Record<string, unknown>) {
@@ -57,12 +48,7 @@ export const POST: APIRoute = async ({ request }) => {
     wantsJson ? json(status, body) : htmlReply(lang, status, body);
 
   // Anti-spam
-  const honeypot = clean(form.get('website'), 200);
-  const ts = Number(form.get('ts'));
-  const elapsed = Date.now() - ts;
-  if (honeypot || !Number.isFinite(ts) || elapsed < FORM_CONFIG.minFillMs || elapsed > FORM_CONFIG.maxFillMs) {
-    return reply(400, { ok: false, code: 'spam' });
-  }
+  if (looksLikeSpam(form)) return reply(400, { ok: false, code: 'spam' });
 
   const data = {
     name: clean(form.get('name'), 120),
@@ -84,12 +70,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (!data.consent) fields.consent = 'invalid';
   if (Object.keys(fields).length) return reply(400, { ok: false, code: 'invalid', fields });
 
-  const links = (data.message.match(/https?:\/\//gi) || []).length;
-  if (links > FORM_CONFIG.maxLinks) return reply(400, { ok: false, code: 'spam' });
-
-  if (!isMailConfigured()) {
-    return reply(503, { ok: false, code: 'not_configured' });
-  }
+  if (tooManyLinks(data.message)) return reply(400, { ok: false, code: 'spam' });
 
   const subjectLine = `[Site ${lang.toUpperCase()}] ${data.subject} · ${data.organization}`;
   const text = [
@@ -103,27 +84,8 @@ export const POST: APIRoute = async ({ request }) => {
     data.message,
   ].join('\n');
 
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${FORM_CONFIG.apiKey()}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: FORM_CONFIG.from(),
-        to: [FORM_CONFIG.to()],
-        reply_to: data.email,
-        subject: subjectLine,
-        text,
-        html: `<pre style="font-family:system-ui,sans-serif;white-space:pre-wrap">${escapeHtml(text)}</pre>`,
-      }),
-    });
-    if (!res.ok) {
-      console.error('Contact form: provider error', res.status);
-      return reply(502, { ok: false, code: 'provider_error' });
-    }
-  } catch (err) {
-    console.error('Contact form: network error', err);
-    return reply(502, { ok: false, code: 'provider_error' });
-  }
+  const sent = await sendNotification({ subject: subjectLine, text, replyTo: data.email });
+  if (!sent.ok) return reply(sent.code === 'not_configured' ? 503 : 502, { ok: false, code: sent.code });
 
   return reply(200, { ok: true, code: 'sent' });
 };

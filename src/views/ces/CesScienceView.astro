@@ -1,0 +1,208 @@
+---
+import '../../styles/ces.css';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import SplitTitle from '../../components/SplitTitle.astro';
+import Partners from '../../components/ces/Partners.astro';
+import { IMAGES, type ImageKey } from '../../lib/images';
+import { getCes } from '../../content/ces';
+import { ROUTES, type Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getCes(lang);
+const st = c.scienceTeam;
+const fr = lang === 'fr';
+const keyMap: Record<string, ImageKey> = { seminar: 'seminar', switchgear: 'switchgear', generator: 'generator', meeting: 'meeting', demo: 'demo' };
+const credits = fr ? 'Photos : Responsive Utility.' : 'Photos: Responsive Utility.';
+const programLinks = [ROUTES.pe4a[lang], ROUTES.flexingrid[lang], ROUTES.energyBank[lang]];
+---
+<Base lang={lang} routeKey="cesScience" variant="ces" title={c.meta.science.title} description={c.meta.science.description}
+  breadcrumbs={[{ name: 'CES 2027', key: 'ces' }, { name: c.nav.science, key: 'cesScience' }]}>
+  <section class="sci-hero on-dark" data-hero>
+    <div class="sci-hero__media">
+      <Photo src={IMAGES.teamLab} alt={c.science.photoAlt} priority widths={[768, 1200]} sizes="100vw" position="center 40%" />
+    </div>
+    <div class="container sci-hero__copy">
+      <p class="eyebrow" data-reveal style="--delay:0.1s">{st.eyebrow}</p>
+      <SplitTitle as="h1" text={st.title} />
+      <p class="lead" data-reveal>{st.lead}</p>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="disc-h">
+    <div class="container">
+      <div class="ces-head">
+        <p class="eyebrow">{st.disciplinesEyebrow}</p>
+        <SplitTitle text={st.disciplinesTitle} id="disc-h" />
+      </div>
+      <ol class="disc" role="list">
+        {st.disciplines.map((d, i) => (
+          <li data-reveal style={`--delay:${i * 0.08}s`}>
+            <span class="disc__n mono">0{i + 1}</span>
+            <h3>{d.t}</h3>
+            <p>{d.d}</p>
+            {i < st.disciplines.length - 1 && <span class="disc__arrow" aria-hidden="true"></span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="model-h">
+    <div class="container">
+      <div class="ces-head ces-head--split">
+        <div>
+          <p class="eyebrow">{st.modelEyebrow}</p>
+          <h2 id="model-h">{c.science.title[0]} <span class="accent">{c.science.title[1]}</span></h2>
+        </div>
+        <p class="lead" data-reveal>{st.modelIntro}</p>
+      </div>
+      <div class="ces-features ces-features--4">
+        {st.pillars.map((p, i) => <div data-reveal style={`--delay:${i * 0.08}s`}><h3>{p.t}</h3><p>{p.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="pe4a-h">
+    <div class="container">
+      <div class="ces-split ces-split--top">
+        <div>
+          <p class="eyebrow">{st.teamEyebrow}</p>
+          <SplitTitle text={st.teamTitle} id="pe4a-h" class="pe4a__h" />
+          <p class="mono pe4a__sub">{st.teamSub}</p>
+        </div>
+        <div class="stack" data-reveal>
+          <h3>{st.ambitionTitle}</h3>
+          {st.ambition.map((p) => <p class="muted">{p}</p>)}
+          <p><a class="link-arrow" href={ROUTES.pe4a[lang]}>{fr ? 'Le projet PE4A sur notre site' : 'The PE4A project on our website'}<Icon name="arrow" /></a></p>
+        </div>
+      </div>
+      <div class="ces-gallery gal">
+        {st.gallery.map((g, i) => (
+          <figure data-reveal style={`--delay:${i * 0.06}s`}>
+            <Photo src={IMAGES[keyMap[g.key]]} alt={g.alt} sizes={i === 0 ? '(min-width: 1000px) 50vw, 100vw' : '(min-width: 1000px) 25vw, 50vw'} widths={[480, 768, 1200]} />
+          </figure>
+        ))}
+      </div>
+      <p class="caption">{credits}</p>
+      <div class="chu" data-reveal>
+        <p><strong>{st.chu.lead}</strong> {st.chu.text}</p>
+        <a class="link-arrow" href={st.chu.href} target="_blank" rel="noopener">{st.chu.link}<span class="visually-hidden"> {c.common.newTab}</span><Icon name="external" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep quote" aria-label={st.quoteBy}>
+    <div class="container container--narrow">
+      <blockquote>
+        <p class="quote__t" data-reveal>“{st.quote}”</p>
+        <footer class="quote__by" data-reveal><strong>{st.quoteBy}</strong> · {st.quoteRole}, Responsive Utility</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="prog-h">
+    <div class="container">
+      <div class="ces-head">
+        <p class="eyebrow">{st.programsEyebrow}</p>
+        <SplitTitle text={st.programsTitle} id="prog-h" />
+      </div>
+      <ul class="prog" role="list">
+        {st.programs.map((p, i) => (
+          <li data-reveal style={`--delay:${i * 0.08}s`}>
+            <p class="prog__name">{p.name}</p>
+            <p class="prog__sub mono">{p.sub}</p>
+            {p.meta && <p class="prog__meta">{p.meta}</p>}
+            <p class="prog__d">{p.d}</p>
+            <a class="link-arrow" href={programLinks[i]}>{fr ? 'En savoir plus' : 'Learn more'}<span class="visually-hidden"> : {p.name}</span><Icon name="arrow" /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--deep" id="under-the-hood" aria-labelledby="eng-h">
+    <div class="container container--narrow">
+      <p class="eyebrow">{c.engineers.eyebrow}</p>
+      <h2 id="eng-h" class="eng__h">{c.engineers.title}</h2>
+      <p class="lead">{c.engineers.lead}</p>
+      <div class="ces-eng eng">
+        {st.method.map((m, i) => (
+          <details open={i === 0}>
+            <summary>{m.h}</summary>
+            <div class="ces-eng__body">{m.p.map((p) => <p>{p}</p>)}</div>
+          </details>
+        ))}
+        {(['health', 'city', 'industry'] as const).map((k) => (
+          <details>
+            <summary>{c.sectors[k].engineersSub}</summary>
+            <div class="ces-eng__body">{c.sectors[k].engineers.map((p) => <p>{p}</p>)}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Partners lang={lang} note={fr ? 'Rôles : UPJV, partenaire académique du LabCom PE4A ; CHU Amiens-Picardie, partenaire de PE4A Santé ; Région Hauts-de-France et Union européenne (FEDER), financeurs ; Gazelec, partenaire de R&D de FlexinGrid®.' : 'Roles: UPJV, academic partner of LabCom PE4A; CHU Amiens-Picardie, partner of PE4A Santé; Hauts-de-France Region and European Union (ERDF), funders; Gazelec, R&D partner of FlexinGrid®.'} />
+
+  <section class="section section--tight section--white">
+    <div class="container inv">
+      <div>
+        <p class="eyebrow">{c.investors.eyebrow}</p>
+        <h2 class="h3">{c.investors.title}</h2>
+        <p class="muted">{c.investors.p[2]}</p>
+      </div>
+      <a class="btn" href={`${ROUTES.cesContact[lang]}?as=investor#team`}>{c.investors.cta}<Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sci-hero { position: relative; min-block-size: min(88vh, 860px); display: grid; align-items: end; background: var(--navy-950); overflow: hidden; }
+  .sci-hero__media { position: absolute; inset: 0; }
+  .sci-hero__media :global(.photo) { block-size: 100%; }
+  .sci-hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 24, 32, 0.55) 0%, rgba(3, 24, 32, 0.35) 35%, rgba(3, 24, 32, 0.95) 100%); }
+  .sci-hero__copy { position: relative; padding-block: calc(var(--header-h) + 120px) clamp(48px, 7vw, 96px); }
+  .sci-hero__copy :global(h1) { margin-block: 18px; max-inline-size: 18ch; }
+  .sci-hero__copy .lead { max-inline-size: 60ch; }
+
+  .disc { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .disc li { position: relative; display: grid; gap: 10px; align-content: start; padding: clamp(22px, 3vw, 34px); background: var(--paper); }
+  .disc__n { color: var(--teal-700); }
+  .disc h3 { font-size: 1.2rem; }
+  .disc p { color: var(--ink-soft); }
+  .disc li:last-child { background: var(--navy-900); color: var(--off-white); }
+  .disc li:last-child p { color: var(--steel-300); }
+  .disc li:last-child .disc__n { color: var(--mint-400); }
+  @media (min-width: 720px) { .disc { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) {
+    .disc { grid-template-columns: repeat(4, 1fr); }
+    .disc__arrow { position: absolute; inset-block-start: 50%; inset-inline-end: -12px; z-index: 1; inline-size: 24px; block-size: 24px; border-radius: 50%; background: var(--teal-600); }
+    .disc__arrow::after { content: ''; position: absolute; inset: 8px 9px 8px 7px; border: solid var(--white); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  }
+
+  :global(.pe4a__h) { margin-block: 18px 12px; }
+  .pe4a__sub { color: var(--teal-700); }
+  .gal { margin-block-start: clamp(40px, 5vw, 72px); }
+  .chu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-block-start: 40px; padding: 24px 28px; background: var(--off-white); border-inline-start: 3px solid var(--teal-600); }
+  .chu p { max-inline-size: 70ch; }
+
+  .quote__t { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.6rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+  .quote__by { margin-block-start: 28px; color: var(--steel-300); }
+  .quote__by strong { color: var(--mint-400); }
+
+  .prog { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .prog li { display: grid; gap: 10px; align-content: start; padding: clamp(24px, 3vw, 40px); background: var(--paper); }
+  .prog__name { font-family: var(--font-display); font-weight: 750; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.02em; }
+  .prog__sub { color: var(--teal-700); }
+  .prog__meta { font-size: 0.86rem; color: var(--ink-soft); font-style: italic; }
+  .prog__d { color: var(--ink-soft); }
+  .prog .link-arrow { justify-self: start; margin-block-start: 8px; }
+  @media (min-width: 1000px) { .prog { grid-template-columns: repeat(3, 1fr); } }
+
+  .eng__h { margin-block: 18px; }
+  .eng { margin-block-start: 40px; }
+  .inv { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+  .inv > div { display: grid; gap: 10px; max-inline-size: 70ch; }
+</style>

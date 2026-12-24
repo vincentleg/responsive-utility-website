@@ -1,0 +1,62 @@
+---
+import Logo from '../Logo.astro';
+import Icon from '../Icon.astro';
+import { ROUTES, type Lang } from '../../i18n/routes';
+import { getCes } from '../../content/ces';
+import { COMPANY, CES } from '../../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getCes(lang);
+const year = new Date().getFullYear();
+---
+<footer class="ces-footer section--deep on-dark">
+  <div class="container ces-footer__inner">
+    <div>
+      <a href={ROUTES.ces[lang]} aria-label={c.nav.home}><Logo tone="light" /></a>
+      <p class="ces-footer__tag">{c.common.tagline.join(' ')}</p>
+      <p class="mono ces-footer__event">{c.eventBar.join(' · ')}</p>
+    </div>
+    <nav aria-label={c.nav.label}>
+      <ul role="list" class="ces-footer__links">
+        <li><a href={ROUTES.cesHealth[lang]}>{c.nav.health}</a></li>
+        <li><a href={ROUTES.cesCity[lang]}>{c.nav.city}</a></li>
+        <li><a href={ROUTES.cesIndustry[lang]}>{c.nav.industry}</a></li>
+        <li><a href={ROUTES.cesScience[lang]}>{c.nav.science}</a></li>
+        <li><a href={ROUTES.cesPress[lang]}>{c.nav.press}</a></li>
+        <li><a href={ROUTES.cesContact[lang]}>{c.nav.talk}</a></li>
+        {CES.mode !== 'past' && <li><a href={CES.heatCheckPath}>{c.nav.heatCheck}</a></li>}
+      </ul>
+    </nav>
+    <div class="ces-footer__contact">
+      <a href={`mailto:${COMPANY.genericEmail}`} class="with-icon"><Icon name="mail" />{COMPANY.genericEmail}</a>
+      <a href={COMPANY.linkedin} class="with-icon" rel="noopener" target="_blank"><Icon name="linkedin" />LinkedIn</a>
+      <a href={ROUTES.home[lang]} class="link-arrow">{c.nav.backLong}<Icon name="arrow" /></a>
+    </div>
+  </div>
+  <div class="container ces-footer__bottom">
+    <p>© {year} Responsive Utility</p>
+    <ul role="list">
+      <li><a href={ROUTES.cesPrivacy[lang]}>{c.privacy.title}</a></li>
+      <li><a href={ROUTES.legal[lang]}>{lang === 'fr' ? 'Mentions légales' : 'Legal notice'}</a></li>
+    </ul>
+  </div>
+</footer>
+<style>
+  .ces-footer { padding-block: clamp(56px, 7vw, 96px) 28px; }
+  .ces-footer__inner { display: grid; gap: 40px; }
+  .ces-footer__inner :global(.logo) { font-size: 0.9rem; }
+  .ces-footer__tag { margin-block-start: 18px; font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; max-inline-size: 22ch; }
+  .ces-footer__event { margin-block-start: 14px; color: var(--steel-400); font-size: 0.64rem; line-height: 1.8; max-inline-size: 46ch; }
+  .ces-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+  .ces-footer__links a, .ces-footer__bottom a { color: var(--steel-300); text-decoration: none; }
+  .ces-footer__links a:hover, .ces-footer__bottom a:hover { color: var(--mint-400); }
+  .ces-footer__links a { display: inline-block; padding-block: 4px; }
+  .ces-footer__contact { display: grid; gap: 12px; align-content: start; justify-items: start; }
+  .with-icon { display: inline-flex; align-items: center; gap: 10px; color: var(--steel-300); text-decoration: none; overflow-wrap: anywhere; }
+  .with-icon :global(svg) { inline-size: 18px; block-size: 18px; flex: none; }
+  .with-icon:hover { color: var(--mint-400); }
+  .ces-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-block-start: 48px; padding-block-start: 20px; font-size: 0.84rem; color: var(--steel-400); position: relative; }
+  .ces-footer__bottom::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: var(--gutter); border-block-start: 1px solid var(--line-dark); }
+  .ces-footer__bottom ul { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  @media (min-width: 900px) { .ces-footer__inner { grid-template-columns: 1.3fr 1fr 1fr; } }
+</style>

@@ -1,0 +1,35 @@
+---
+/** Line drawing of a building type for the sector tiles; the hot zone warms on hover. */
+interface Props { kind: 'health' | 'city' | 'industry' }
+const { kind } = Astro.props;
+---
+<svg class="sglyph" viewBox="0 0 240 140" aria-hidden="true">
+  <line x1="6" x2="234" y1="128" y2="128" class="sg-ground" />
+  {kind === 'health' && (
+    <g>
+      <rect x="30" y="58" width="70" height="70" class="sg-hot" /><rect x="100" y="28" width="80" height="100" /><rect x="180" y="70" width="40" height="58" />
+      <path d="M140 46v20M130 56h20" class="sg-cross" />
+      <path d="M40 72h50M40 88h50M40 104h50M110 84h60M110 100h60" class="sg-win" />
+    </g>
+  )}
+  {kind === 'city' && (
+    <g>
+      <rect x="24" y="60" width="74" height="68" class="sg-hot" /><path d="M110 128V74l44-26 44 26v54z" /><rect x="198" y="84" width="24" height="44" />
+      <path d="M34 76h54M34 92h54M34 108h54M126 128v-28h24v28" class="sg-win" />
+    </g>
+  )}
+  {kind === 'industry' && (
+    <g>
+      <path d="M20 128V70l36 -22v22l36-22v22l36-22v22h56v58z" /><path d="M20 70h164v58H20z" class="sg-hot" /><rect x="196" y="30" width="14" height="98" />
+      <path d="M34 128v-30h30v30" class="sg-win" />
+    </g>
+  )}
+</svg>
+<style>
+  .sglyph { inline-size: 100%; block-size: auto; overflow: visible; }
+  .sglyph * { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .sglyph .sg-ground { opacity: 0.5; }
+  .sglyph .sg-win { opacity: 0.45; }
+  .sglyph .sg-hot { fill: rgba(255, 122, 89, 0); transition: fill 0.6s var(--ease-out); }
+  .sglyph .sg-cross { stroke: var(--heat-500); stroke-width: 2.5; }
+</style>
