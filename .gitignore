@@ -167,3 +167,5 @@ qa/screenshots/
 # Private working documents must never be committed
 private/
 qa/qa-results.json
+.vercel
+.env*

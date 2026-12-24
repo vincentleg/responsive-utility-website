@@ -1,5 +1,11 @@
 # Déploiement et migration
 
+## État actuel
+
+- Projet Vercel : `responsive-utility-website` (compte vincentleg, offre Hobby), créé le 24/12/2026 et déployé depuis la ligne de commande.
+- URL : https://responsive-utility-website.vercel.app (non indexée, aucun domaine personnalisé, aucune variable d'environnement).
+- Le dépôt GitHub n'est pas encore relié au projet : pour des déploiements automatiques à chaque commit, Vercel → Project → Settings → Git → Connect `vincentleg/responsive-utility-website`.
+
 ## 1. Prévisualisation Vercel (sans domaine)
 
 1. Créer un **nouveau projet Vercel** relié au dépôt `vincentleg/responsive-utility-website`, branche `main`. Ne réutiliser aucun projet existant.

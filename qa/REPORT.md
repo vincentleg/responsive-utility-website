@@ -37,6 +37,25 @@ Chaque contrôle de page vérifie : absence de débordement horizontal, d'erreur
 
 Performance mobile de l'accueil : le premier passage donnait 59 (Total Blocking Time 3,1 s). Cause : l'animation des motifs topographiques SVG repeignait tout le SVG à chaque image. Corrigé (animation déplacée sur une couche composée, désactivée sous 768 px) : TBT 10 ms. L'écart entre /fr/ (92) et /en/ (84) relève de la variance du LCP sur serveur local non compressé ; à remesurer sur Vercel.
 
+## Mesures sur Vercel (prévisualisation en ligne, Lighthouse 13.8.0)
+
+URL : https://responsive-utility-website.vercel.app
+
+| Page | Profil | Perf. | Access. | Bonnes pratiques | SEO* | LCP |
+| --- | --- | --- | --- | --- | --- | --- |
+| /fr/ | mobile | 100 | 100 | 100 | 69 | 1,5 s |
+| /fr/ | desktop | 100 | 100 | 100 | 69 | 0,5 s |
+| /en/ | mobile | 99 | 100 | 100 | 69 | 2,0 s |
+| /en/ | desktop | 100 | 100 | 100 | 69 | 0,5 s |
+| /fr/secteurs/sante-infrastructures-critiques/ | mobile | 99 | 100 | 100 | 69 | 2,1 s |
+| /fr/secteurs/sante-infrastructures-critiques/ | desktop | 100 | 100 | 100 | 69 | 0,4 s |
+| /en/ces-2027/ | mobile | 100 | 100 | 100 | 66 | 1,1 s |
+| /en/ces-2027/ | desktop | 100 | 100 | 100 | 66 | 0,3 s |
+
+\* Seul audit SEO en échec : l'exclusion volontaire de l'indexation.
+
+QA Playwright sur le site en ligne (390 et 1440 px, 26 pages) : 52/52 OK. Vérifiés en ligne : redirections (`/` selon la langue du navigateur, `/ces` → `/en/ces-2027/`, anciennes URL en 308), en-tête `X-Robots-Tag: noindex`, `robots.txt` bloquant, 404, API contact (503 `not_configured`).
+
 ## API de contact (serveur de développement)
 
 | Cas | Réponse |
