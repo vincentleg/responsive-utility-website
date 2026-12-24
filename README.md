@@ -1,4 +1,4 @@
-# Responsive Utility, site officiel (v1)
+# Responsive Utility, site officiel (v2 : site institutionnel, microsite CES 2027, Heat Check)
 
 Site bilingue FR/EN de Responsive Utility : intelligence énergétique, IA prédictive, jumeaux numériques et résilience des infrastructures.
 
@@ -47,15 +47,19 @@ src/
   config/       site.ts (société, CES, indexation), form.ts (formulaire)
   i18n/         routes.ts (toutes les URL FR/EN, hreflang, sélecteur), ui.ts (libellés d'interface)
   content/      fr.ts, en.ts (tous les textes éditoriaux), credits.ts
-  components/   composants communs (Header, Footer, DigitalTwin, ApproachDiagram, Photo…)
-  views/        une vue par page, partagée par les deux langues
-  pages/        routes FR et EN (fichiers minces), api/contact.ts, sitemap.xml, robots.txt
+    ces/        en.ts, fr.ts : textes du microsite CES (type CesContent commun)
+    offers/     en.ts, fr.ts : pages PE4A® Healthcare et FlexinGrid® (type OffersContent)
+  components/   composants communs (Header, Footer, DigitalTwin, ApproachDiagram, Photo, OffersBand…)
+    ces/        en-tête/pied CES, balayage thermique, graphiques, méthode, formulaires CES
+    offers/     coupe d'hôpital (scénario), territoire et graphique FlexinGrid®
+  views/        une vue par page, partagée par les deux langues ; views/ces/ pour le microsite
+  pages/        routes FR et EN (fichiers minces), ces/ et ces/fr/, api/contact.ts, api/lead.ts, sitemap.xml, robots.txt
   layouts/      Base.astro (SEO, hreflang, Open Graph, JSON-LD)
-  scripts/      main.ts (header, menu, animations)
-  styles/       global.css (tokens de design, typographie, mouvements)
-  lib/          images.ts, isolines.ts (motif topographique généré au build)
-  assets/       photos (optimisées au build en AVIF/WebP), image OG
-public/         favicons, logo, QR codes
+  scripts/      main.ts (header, menu, animations), ces-forms.ts (questionnaire en 4 étapes)
+  styles/       global.css (tokens), header.css, ces.css
+  lib/          images.ts, isolines.ts, mailer.ts (validation, anti-spam et envoi communs aux deux API)
+  assets/       photos (dont photos/ru/ : photos authentiques), brand/ (logo officiel SVG), image OG
+public/         favicons, logo, logos partenaires, QR codes
 scripts/        QA, lint, QR, génération des assets de marque
 ```
 
@@ -71,11 +75,14 @@ scripts/        QA, lint, QR, génération des assets de marque
 
 Dans `src/config/site.ts`, `CES.mode` vaut :
 
-- `'upcoming'` : bandeau en haut de page, lien dans la navigation, section sur l'accueil ;
-- `'past'` : la page CES devient un retour d'expérience, le bandeau disparaît ;
-- `'off'` : toutes les mises en avant CES sont masquées (la page reste accessible).
+- `'upcoming'` : bandeau en haut du site institutionnel, lien dans la navigation, section sur l'accueil ; microsite complet avec rendez-vous et Heat Check ;
+- `'past'` : le bandeau disparaît, le microsite devient une archive (sans rendez-vous ni Heat Check) ;
+- `'off'` : toutes les mises en avant CES sont masquées sur le site institutionnel (le microsite reste accessible, non lié).
 
-`CES.bookingUrl` : si Flavie utilise un outil de prise de rendez-vous (Calendly, Cal.com, Microsoft Bookings…), renseigner son URL publique ; les boutons « Prendre rendez-vous » y pointeront. Sinon ils mènent au formulaire de contact avec le sujet « CES » présélectionné.
+`CES.bookingUrl` : lien Calendly de Flavie (à confirmer). Mettre `null` pour que les boutons mènent au formulaire de contact.
+`CES.heatCheckOrigin` : adresse du déploiement Heat Check servi sous `/ces/demo/` (à répercuter dans `vercel.json`).
+
+Microsite : textes dans `src/content/ces/{en,fr}.ts`, URL dans `src/i18n/routes.ts` (clés `ces*`), menu propre dans `components/ces/CesHeader.astro`. Le menu institutionnel n'est pas modifié.
 
 ## Variables d'environnement
 

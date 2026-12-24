@@ -5,12 +5,12 @@ import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = process.env.QA_BASE || 'http://localhost:4321';
-const WIDTHS = (process.env.QA_WIDTHS || '320,375,390,430,768,1024,1440,1920').split(',').map(Number);
+const WIDTHS = (process.env.QA_WIDTHS || '320,375,390,430,768,820,1024,1180,1440,1920').split(',').map(Number);
 const SHOTS = process.env.QA_SHOTS === '1';
 if (SHOTS) mkdirSync('qa/screenshots', { recursive: true });
 
 const sitemap = await (await fetch(BASE + '/sitemap.xml')).text();
-const paths = [...sitemap.matchAll(/<loc>[^<]*?(\/(?:fr|en)\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 const results = [];
 const linkSet = new Set();
@@ -55,7 +55,7 @@ for (const width of WIDTHS) {
     if (info.brokenImgs.length) problems.push(`broken img: ${info.brokenImgs.join(', ')}`);
     if (info.h1 !== 1) problems.push(`h1 count ${info.h1}`);
     if (info.alt) problems.push(`${info.alt} img without alt`);
-    if (!info.switcher || !paths.includes(info.switcher) || info.switcher.slice(0, 4) === path.slice(0, 4)) problems.push(`lang switch -> ${info.switcher}`);
+    if (!info.switcher || !paths.includes(info.switcher) || info.switcher === path) problems.push(`lang switch -> ${info.switcher}`);
     if (errors.length) problems.push(...errors);
     if (problems.length) failures++;
     results.push({ path, width, problems });
@@ -68,16 +68,18 @@ for (const width of WIDTHS) {
   }
   // mobile menu check
   if (width < 1200) {
-    const page = await ctx.newPage();
-    await page.goto(BASE + '/fr/');
-    await page.click('[aria-controls="mobile-menu"]');
-    await page.waitForTimeout(500);
-    const open = await page.evaluate(() => document.querySelector('#mobile-menu')?.checkVisibility?.() ?? false);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(400);
-    const closed = await page.evaluate(() => !(document.querySelector('#mobile-menu')?.checkVisibility?.() ?? false));
-    if (!open || !closed) { failures++; console.log(`FAIL ${width} mobile menu open=${open} closed=${closed}`); }
-    await page.close();
+    for (const [url, id] of [['/fr/', 'mobile-menu'], ['/ces/', 'ces-menu']]) {
+      const page = await ctx.newPage();
+      await page.goto(BASE + url);
+      await page.click(`[aria-controls="${id}"]`);
+      await page.waitForTimeout(500);
+      const open = await page.evaluate((i) => document.getElementById(i)?.checkVisibility?.() ?? false, id);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(400);
+      const closed = await page.evaluate((i) => !(document.getElementById(i)?.checkVisibility?.() ?? false), id);
+      if (!open || !closed) { failures++; console.log(`FAIL ${width} ${url} menu open=${open} closed=${closed}`); }
+      await page.close();
+    }
   }
   await ctx.close();
 }
@@ -85,7 +87,8 @@ for (const width of WIDTHS) {
 // internal links
 const internal = [...linkSet].filter((l) => l.startsWith('/') && !l.startsWith('//')).map((l) => l.split('#')[0].split('?')[0]);
 for (const l of new Set(internal)) {
-  if (!l || l.startsWith('/api/')) continue;
+  // /ces/demo/ is a Vercel rewrite to the Heat Check deployment: checked on the live preview, not on the static server
+  if (!l || l.startsWith('/api/') || l.startsWith('/ces/demo')) continue;
   const r = await fetch(BASE + l);
   if (r.status >= 400) { failures++; console.log(`FAIL broken link ${l} -> ${r.status}`); }
 }

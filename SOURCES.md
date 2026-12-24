@@ -56,10 +56,42 @@ Formulation retenue sur le site : FlexInGrid, PowerLost et la Banque de l'énerg
 | --- | --- | --- |
 | Citation reproduite sur l'accueil | Publié par RU | Publication LinkedIn publique de Flavie Lorre, mai 2025 |
 | Rôles de co-directrice du LabCom PE4A et ambassadrice SHE Changes Climate | À valider | Publication LinkedIn ; non repris sur le site |
-| Parcours antérieur (finance d'entreprise, gouvernance) cité par des agrégateurs | À valider | Non repris sur le site |
+| Biographie : environ vingt ans chez Sanofi (finance, contrôle de gestion, audit interne), administratrice indépendante de LNA Santé depuis 2017, présidente d'Audencia Alumni 2018–2025, diplômée d'Audencia, études à Polytechnique | Publié par RU | Microsite CES, page presse (biographie fournie par l'entreprise) ; relecture finale par Flavie à prévoir |
+
+## Phase 2 : ressources transmises par Responsive Utility
+
+| Ressource | Usage | Remarque |
+| --- | --- | --- |
+| Microsite CES (https://ru-ces-sketch-48de29.netlify.app/ces/ et pages health, city, industry, science-team, press, contact, privacy, versions FR) | Textes, structure, questionnaire, logo, photos, logos partenaires | Pages publiques ; code source privé non consulté |
+| Heat Check (https://ru-heat-check.netlify.app/) | Servi tel quel sous `/ces/demo/` (proxy Vercel) | Aucun code copié ; moteur et seuils non modifiés |
+| Brochure PE4A® Healthcare | Offre « Energy and Thermal Stress Test for Hospitals » : 5 dimensions, services couverts, 3 livrables, méthode, scénario 5 jours à 38–45 °C puis coupure | Information seulement, PDF non publié |
+| Brochure FlexinGrid® | Offre « Energy Flexibility and Capacity Stress Test » : Forecast / Reduce Peaks / Shift Demand, 4 dimensions, 3 livrables, bénéficiaires, collaboration R&D Responsive Utility / Gazelec / UPJV avec soutien FEDER | Information seulement, PDF non publié |
+
+### Affirmations du microsite reprises telles que publiées par Responsive Utility
+
+Ces éléments figurent sur le microsite CES et sont repris sous la responsabilité de l'entreprise. Leurs sources primaires restent à joindre (VALIDATION.md, point 31) :
+
+- Hôpital de Beauvais (Oise), perte des groupes froids pendant plus de 24 h en juin 2026 ; incidents de groupes froids et perte des IRM dans un groupement hospitalier anglais la même semaine.
+- 35–37 °C atteints dans certains services d'hôpitaux parisiens pendant la canicule 2026.
+- Fédération hospitalière de France, juillet 2026 : demande d'un diagnostic de vulnérabilité à la chaleur et d'un plan d'adaptation par établissement.
+- Fermetures d'écoles pendant les canicules (chiffres 2 200 et 845), décret n° 2025-482, décret tertiaire, décret BACS, EduRénov, Fonds vert, seuils d'audit énergétique, Banque de France, Renovation Wave (85–95 % du parc), TRACC.
+
+### Statut des offres et plateformes (phase 2)
+
+| Élément | Nature présentée sur le site |
+| --- | --- |
+| PE4A® Healthcare | Offre de stress test énergétique et thermique pour hôpitaux (prestation d'étude) |
+| PE4A | Laboratoire commun (LabCom) et programme de recherche Responsive Utility / UPJV |
+| PE4A Santé | Travaux de recherche hospitaliers, avec le CHU Amiens-Picardie (partenaire de recherche, non client) |
+| Heat Check | Démonstration interactive, scénarios illustratifs, pas une simulation d'un bâtiment réel |
+| FlexinGrid® | Programme de R&D cofinancé par l'UE et offre de stress test de flexibilité (maturité commerciale à confirmer) |
+| Banque de l'énergie® | Plateforme de recherche (émulation d'un réseau basse tension) |
+| GridFlow | Plateforme d'orchestration production / demande / stockage construite autour de la Banque de l'énergie, telle que décrite sur le microsite |
+| PowerLost | Projet de recherche |
 
 ## Restrictions respectées
 
 - LinkedIn : seules les pages publiques et les résultats de recherche ont été consultés, sans contourner l'authentification.
 - Unsplash : protection anti-robot rencontrée, non contournée.
 - Aucune information issue de documents internes ou confidentiels.
+- Dépôts GitHub `cagudeloFR/ru-ces-demo` et `cagudeloFR/ru-heat-check` : privés et inaccessibles, non contournés ; aucun dépôt d'origine modifié.

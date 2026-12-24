@@ -42,16 +42,46 @@ Les images NASA ne sont pas soumises au droit d'auteur aux États-Unis ([NASA Me
 - Favicons, icônes d'application et image Open Graph : `scripts/make-brand-assets.mjs`.
 - QR codes : `scripts/make-qr.mjs` (bibliothèque `qrcode`, MIT).
 
-## Logo
+## Logo (phase 2 : fichiers officiels)
 
-- `public/brand/responsive-utility-logo.png` : logo officiel récupéré sur le site actuel de Responsive Utility (propriété de l'entreprise).
-- `src/components/Logo.astro` : reconstruction vectorielle approximative du symbole pour un rendu net à toutes les tailles. **À remplacer par les fichiers vectoriels officiels** (voir `VALIDATION.md`).
+- `src/assets/brand/logo-on-dark.svg` et `logo-on-light.svg` (copies dans `public/brand/`) : **logo vectoriel officiel** repris du microsite CES de Responsive Utility (ru-ces-sketch, Netlify), propriété de l'entreprise. Il remplace la reconstruction approximative de la phase 1 dans `src/components/Logo.astro`.
+- `public/brand/logo-on-light.png` : conversion PNG 1200 px du SVG officiel, pour les données structurées (Organization.logo).
+- `public/brand/responsive-utility-logo.png` : ancien logo PNG du site historique, conservé pour référence.
+- Téléchargeables depuis le kit presse (SVG uniquement). Un pack complet (EPS, PNG, charte) reste à fournir.
+
+## Photographies authentiques de Responsive Utility (phase 2)
+
+Source : microsite CES de Responsive Utility (https://ru-ces-sketch-48de29.netlify.app/ces/), ressources transmises par l'entreprise pour être réutilisées sur son site. Propriété de Responsive Utility. Recompressées en JPEG 2000 px max, puis AVIF/WebP au build.
+
+| Fichier (`src/assets/photos/ru/`) | Sujet | Usages | Statut |
+| --- | --- | --- | --- |
+| team-lab.jpg | Équipe de recherche dans le laboratoire (banc d'essai, Flavie Lorre au premier plan) | Hero Science & équipe CES, accueil (recherche), Recherche (PE4A), CES accueil | Consentement à l'image des personnes à confirmer |
+| seminar-hospital-estate.jpg | Présentation « Préparer le patrimoine du CHU Amiens-Picardie » au laboratoire | Galerie Science & équipe, Recherche (PE4A) | Idem ; accord du CHU sur la diapositive visible à confirmer |
+| chu-switchgear-visit.jpg | Visite d'un local électrique (TGBT) | Galerie Science & équipe, À propos | Lieu à confirmer, accord de l'établissement à confirmer |
+| generator-room.jpg | Visite d'un groupe électrogène | Galerie Science & équipe, Recherche, page PE4A® Healthcare | Idem |
+| team-meeting.jpg | Réunion d'équipe | Galerie Science & équipe, À propos | Consentement à confirmer |
+| heat-check-demo.jpg | Démonstration de Heat Check devant un public | Bloc Heat Check (CES, institutionnel), À propos | Consentement à confirmer |
+
+Aucune photo n'a été extraite de LinkedIn (accès restreint, non contourné). Aucun portrait officiel de Flavie Lorre n'était disponible en fichier autorisé : le kit presse ne publie pas de portrait.
+
+## Logos des partenaires (phase 2)
+
+Repris du microsite CES de Responsive Utility (`public/partners/`) : UPJV, CHU Amiens-Picardie, Région Hauts-de-France, Gazelec, « Cofinancé par l'Union européenne ». Affichés avec la mention « leur présence n'implique pas une relation client ». **Autorisation d'usage à confirmer auprès de chaque institution** (VALIDATION.md). Le logo UE suit l'obligation d'affichage liée au FEDER.
+
+## Brochures PE4A® Healthcare et FlexinGrid®
+
+Utilisées **uniquement comme sources d'information**. Aucun PDF, aucune image de page et aucun téléchargement ne sont publiés.
+
+## Visualisations originales (phase 2)
+
+Créées dans ce dépôt, en SVG/CSS animé, sans code issu des applications Responsive Utility : balayage thermique avec comparateur (`components/ces/ThermalScan.astro`), courbes de charge et de température (`PlatformChart`), livrables sectoriels (`DeliverableVisual`), méthode en quatre étapes (`MethodSteps`), coupe d'hôpital pendant le scénario canicule et coupure (`components/offers/HospitalScenario.astro`), territoire énergétique (`FlexTerritory`) et graphique production/demande (`FlexChart`). Toutes signalées comme illustratives, sans données réelles.
 
 ## Non utilisés volontairement
 
 - Visuels du site actuel générés par IA (Midjourney) : non réutilisés.
-- Logos de l'UPJV, de la Région, du FEDER, de Business France, du CES : non affichés tant que leur usage n'est pas autorisé ; les partenaires sont cités en texte.
-- Aucune photo de Flavie Lorre : un portrait autorisé est à fournir.
+- Logos de Business France et du CES : non affichés.
+- Aucun portrait de Flavie Lorre : un portrait officiel autorisé est à fournir.
+- Code et captures de Heat Check : l'application n'est pas copiée (voir DEPLOYMENT.md, proxy).
 
 ## Polices
 

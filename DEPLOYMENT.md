@@ -6,6 +6,24 @@
 - URL : https://responsive-utility-website.vercel.app (non indexée, aucun domaine personnalisé, aucune variable d'environnement).
 - Le dépôt GitHub n'est pas encore relié au projet : pour des déploiements automatiques à chaque commit, Vercel → Project → Settings → Git → Connect `vincentleg/responsive-utility-website`.
 
+## Architecture phase 2 : trois expériences, un seul domaine
+
+| Expérience | Chemins | Technique |
+| --- | --- | --- |
+| Site institutionnel | `/fr/…`, `/en/…` | Astro (ce dépôt) |
+| Microsite CES 2027 | `/ces/` (EN), `/ces/fr/` (FR), `/ces/health/`, `/ces/city/`, `/ces/industry/`, `/ces/science-team/`, `/ces/press/`, `/ces/contact/`, `/ces/privacy/` et équivalents `/ces/fr/…` | Astro (ce dépôt), en-tête et pied de page propres (`variant="ces"`) |
+| Heat Check | `/ces/demo/` | **Réécriture Vercel** vers `https://ru-heat-check.netlify.app/` (voir `vercel.json`) : l'application reste hébergée sur Netlify, son code n'entre pas dans ce dépôt public |
+
+Choix : les dépôts sources étant privés et l'application Heat Check fonctionnelle, elle n'est ni reconstruite ni copiée. La réécriture fonctionne parce que l'application utilise des chemins relatifs. Dépendance : si le déploiement Netlify change d'adresse ou s'arrête, mettre à jour `CES.heatCheckOrigin` (`src/config/site.ts`) et les deux règles `rewrites` de `vercel.json`. `/ces/demo/*` reçoit un en-tête `X-Robots-Tag: noindex`.
+
+Alternatives étudiées : sous-domaine `demo.responsiveutility.com` pointant sur Netlify (nécessite un enregistrement DNS, donc une validation) ; intégration du build statique de Heat Check dans `public/ces/demo/` (nécessite l'autorisation de publier le code dans un dépôt public, ou un dépôt privé distinct).
+
+Redirections phase 2 (permanentes) : `/en/ces-2027/` → `/ces/`, `/fr/ces-2027/` → `/ces/fr/`, `/en/ces/` → `/ces/`, `/fr/ces/` → `/ces/fr/`. `/ces` sert désormais directement le microsite (URL du QR code).
+
+Formulaires : `/api/contact` (site) et `/api/lead` (questionnaire CES en 4 étapes et formulaire investisseurs/partenaires) partagent `src/lib/mailer.ts` : même validation, même anti-spam (pot de miel, délai minimal, limite de liens), même fournisseur. Variables : `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (domaine vérifié). Sans elles, l'API répond 503 et l'interface propose un email prérempli, sans prétendre à un envoi. Aucune donnée n'est stockée côté serveur (pas de base de données) : les prospects arrivent uniquement par email.
+
+Hébergement : l'offre Vercel Hobby est réservée à un usage non commercial. Pour le site officiel d'une entreprise, prévoir le passage à Vercel Pro (payant, à décider par vous) ou un hébergement statique compatible (le site est statique, à l'exception des deux fonctions de formulaire). Rien n'a été souscrit. OVH (registrar évoqué) : aucune modification DNS ni MX n'a été faite.
+
 ## 1. Prévisualisation Vercel (sans domaine)
 
 1. Créer un **nouveau projet Vercel** relié au dépôt `vincentleg/responsive-utility-website`, branche `main`. Ne réutiliser aucun projet existant.
@@ -81,7 +99,7 @@ Avant la bascule : exporter la liste complète des URL indexées de l'ancien sit
 
 ## 5. Après le CES
 
-Dans `src/config/site.ts`, passer `CES.mode` à `'past'` (retour d'expérience) ou `'off'`, puis ajouter une actualité dans `src/content/fr.ts` et `en.ts`. Rediriger `/ces` vers l'actualité si besoin.
+Dans `src/config/site.ts`, passer `CES.mode` à `'past'` : le bandeau institutionnel disparaît, le microsite passe en mode archive (barre d'événement « archive », plus de prise de rendez-vous ni de lien Heat Check). `'off'` retire en plus toute mention CES du site institutionnel ; les pages `/ces/` restent en ligne comme archive non liée. Ajouter ensuite une actualité dans `src/content/fr.ts` et `en.ts`.
 
 ## 6. Retour arrière
 
