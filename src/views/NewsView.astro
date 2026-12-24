@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import NewsList from '../components/NewsList.astro';
+import Photo from '../components/Photo.astro';
+import { IMAGES } from '../lib/images';
+import { SITE_URL, CES } from '../config/site';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { type Lang } from '../i18n/routes';
+import { ROUTES, type Lang, type RouteKey } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getContent } from '../content';
 interface Props { lang: Lang }
@@ -13,14 +15,54 @@ const C = getContent(lang);
 const n = C.news;
 const ui = t(lang);
 const crumbs = [{ name: ui.nav.news, key: 'news' as const }];
+const items = n.items.filter((i) => !(i.link === 'ces' && CES.mode === 'off'));
+const pageUrl = SITE_URL + ROUTES.news[lang];
+const jsonLd = items.map((i) => ({
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  '@id': `${pageUrl}#${i.id}`,
+  headline: i.title,
+  description: i.text,
+  articleBody: i.body,
+  datePublished: i.published,
+  inLanguage: lang === 'fr' ? 'fr-FR' : 'en',
+  url: `${pageUrl}#${i.id}`,
+  mainEntityOfPage: pageUrl,
+  ...(i.image ? { image: SITE_URL + IMAGES[i.image as keyof typeof IMAGES].src } : {}),
+  author: { '@id': `${SITE_URL}/#organization` },
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  isBasedOn: i.source.href,
+}));
 ---
-<Base lang={lang} routeKey="news" title={C.meta.news.title} description={C.meta.news.description} breadcrumbs={crumbs}>
+<Base lang={lang} routeKey="news" title={C.meta.news.title} description={C.meta.news.description} breadcrumbs={crumbs} jsonLd={jsonLd}>
   <PageHero lang={lang} eyebrow={n.hero.eyebrow} title={n.hero.title} lead={n.hero.lead} crumbs={crumbs} seed={37} compact />
 
   <section class="section section--paper" aria-labelledby="items-t">
     <div class="container">
       <h2 id="items-t" class="news-h">{n.itemsTitle}</h2>
-      <NewsList lang={lang} />
+      <ol class="articles" role="list">
+        {items.map((i) => (
+          <li>
+            <article class="art" id={i.id} aria-labelledby={`${i.id}-t`} data-reveal>
+              <div class="art__media">
+                {i.image
+                  ? <Photo src={IMAGES[i.image as keyof typeof IMAGES]} alt={i.imageAlt} sizes="(min-width: 900px) 34vw, 100vw" widths={[480, 768, 1080]} />
+                  : <div class="art__panel" aria-hidden="true"><span class="mono">{i.tag}</span><span class="art__panel-date">{i.dateLabel}</span></div>}
+              </div>
+              <div class="art__body">
+                <p class="art__meta"><span class="mono art__tag">{i.tag}</span><time datetime={i.date}>{i.dateLabel}</time></p>
+                <h3 id={`${i.id}-t`} class="art__t">{i.title}</h3>
+                <p class="art__lead">{i.text}</p>
+                <p class="art__p">{i.body}</p>
+                <p class="art__links">
+                  <a class="link-arrow" href={ROUTES[i.link as RouteKey][lang]}>{i.linkLabel}<Icon name="arrow" /></a>
+                  <a class="text-link art__src" href={i.source.href} target="_blank" rel="noopener">{lang === 'fr' ? 'Source : ' : 'Source: '}{i.source.label}<span class="visually-hidden"> {lang === 'fr' ? '(nouvel onglet)' : '(new tab)'}</span></a>
+                </p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -49,8 +91,24 @@ const crumbs = [{ name: ui.nav.news, key: 'news' as const }];
   <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.contact} />
 </Base>
 <style>
-  .news-h { margin-block-end: clamp(32px, 4vw, 56px); }
-  .posts-wrap { display: grid; gap: 40px clamp(48px, 6vw, 96px); }
+  .news-h { margin-block-end: var(--head-gap); }
+  .articles { display: grid; }
+  .art { display: grid; gap: 20px clamp(24px, 3vw, 48px); padding-block: clamp(24px, 3vw, 36px); border-block-start: 1px solid var(--line-strong); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .articles li:last-child .art { border-block-end: 1px solid var(--line-strong); }
+  .art__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--navy-900); }
+  .art__media :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .art__panel { display: grid; align-content: space-between; block-size: 100%; padding: 22px; color: var(--mint-300); background: linear-gradient(135deg, var(--navy-900), var(--navy-800)); }
+  .art__panel-date { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); letter-spacing: -0.02em; color: var(--white); }
+  .art__body > * + * { margin-block-start: 12px; }
+  .art__meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 0.88rem; color: var(--ink-soft); }
+  .art__tag { color: var(--teal-700); }
+  .art__t { font-size: var(--fs-h3); max-inline-size: 40ch; }
+  .art__lead { font-size: 1.05rem; color: var(--ink); max-inline-size: 70ch; }
+  .art__p { color: var(--ink-soft); max-inline-size: 70ch; }
+  .art__links { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding-block-start: 4px; }
+  .art__src { font-size: 0.88rem; color: var(--ink-soft); }
+  @media (min-width: 900px) { .art { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: start; } }
+  .posts-wrap { display: grid; gap: 40px clamp(32px, 4vw, 56px); }
   .posts-head > * + * { margin-block-start: 16px; }
   .posts { border-block-start: 1px solid var(--line-strong); }
   .post { display: grid; gap: 10px; padding-block: 26px; border-block-end: 1px solid var(--line-strong); text-decoration: none; color: inherit; }
