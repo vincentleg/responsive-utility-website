@@ -18,8 +18,8 @@ export const offersEn = {
 
   pe4a: {
     meta: {
-      title: 'PE4A® Healthcare: energy and thermal stress test for hospitals',
-      description: 'Hospital thermal resilience: digital twins, predictive AI and physics-based modeling to see which wards overheat first, whether cooling and backup power hold, and which investments reduce the risk most.',
+      title: 'PE4A® Healthcare: hospital stress test',
+      description: 'Hospital energy and thermal stress test: which wards overheat first, whether cooling and backup power hold, and which investments reduce the risk most.',
     },
     eyebrow: 'PE4A® Healthcare',
     title: 'Energy and thermal stress test for hospitals',
@@ -100,8 +100,8 @@ export const offersEn = {
 
   flex: {
     meta: {
-      title: 'FlexinGrid®: energy flexibility and grid capacity stress test',
-      description: 'Energy flexibility, grid capacity and load optimization: forecast demand and local renewable production, reduce peaks and shift flexible loads, tested in a digital twin before any investment.',
+      title: 'FlexinGrid®: energy flexibility stress test',
+      description: 'Forecast demand and local renewables, reduce peaks and shift flexible loads, tested in a digital twin and compared with the cost of more grid capacity.',
     },
     eyebrow: 'FlexinGrid®',
     title: 'Energy flexibility and capacity stress test',

@@ -66,7 +66,7 @@ const { lang, eyebrow, title, lead, crumbs, image, imageAlt = '', imagePosition,
   }
 
   @media (min-width: 1000px) {
-    .page-hero--image { display: block; min-block-size: min(88vh, 860px); }
+    .page-hero--image { display: block; min-block-size: min(64vh, 600px); }
     .page-hero--image .page-hero__media {
       position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 46%; margin: 0; block-size: auto; z-index: -1;
     }
@@ -74,6 +74,6 @@ const { lang, eyebrow, title, lead, crumbs, image, imageAlt = '', imagePosition,
       background: linear-gradient(90deg, var(--navy-950) 0%, rgba(4, 17, 27, 0.35) 28%, rgba(4, 17, 27, 0) 60%);
     }
     .page-hero--image .page-hero__text { max-inline-size: 56%; }
-    .page-hero--image .page-hero__inner { min-block-size: calc(min(88vh, 860px) - var(--header-h) - 160px); align-content: space-between; }
+    .page-hero--image .page-hero__inner { min-block-size: calc(min(64vh, 600px) - var(--header-h) - 120px); align-content: space-between; }
   }
 </style>

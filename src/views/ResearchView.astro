@@ -34,6 +34,25 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
   </section>
 
   <!-- PE4A -->
+  <section class="section section--tight section--white map" aria-labelledby="map-t">
+    <div class="container">
+      <div class="map__head"><h2 id="map-t" class="h3">{r.mapTitle}</h2><p class="muted">{r.mapLead}</p></div>
+      <div class="map__scroll" tabindex="0" role="region" aria-labelledby="map-t">
+        <table class="map__table">
+          <thead><tr>{r.mapHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {r.map.map((m) => (
+              <tr>
+                <th scope="row">{m.k ? <a href={m.k === 'ces' ? CES.heatCheckPath : ROUTES[m.k as 'pe4a' | 'pe4aHealthcare' | 'flexingrid' | 'energyBank'][lang]}>{m.n}</a> : m.n}</th>
+                <td>{m.w}</td><td class="map__s">{m.s}</td><td>{m.u}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--white proj" id="pe4a" aria-labelledby="pe4a-t">
     <div class="container proj__grid">
       <div class="proj__label">
@@ -114,9 +133,46 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
     </div>
   </section>
 
+  <section class="section section--white faq" aria-labelledby="faq-t">
+    <div class="container faq__grid">
+      <h2 id="faq-t">{r.faqTitle}</h2>
+      <div class="faq__list">
+        {r.faq.map((f) => (
+          <details class="faq__item">
+            <summary><h3>{f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.discuss} href={`${ROUTES.contact[lang]}?${lang === 'fr' ? 'sujet' : 'subject'}=research`} />
 </Base>
 <style>
+  .map__head { display: grid; gap: 8px; margin-block-end: 20px; max-inline-size: 760px; }
+  .map__scroll { overflow-x: auto; border-block-start: 2px solid var(--navy-900); }
+  .map__scroll:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 4px; }
+  .map__table { inline-size: 100%; min-inline-size: 760px; border-collapse: collapse; font-size: 0.94rem; }
+  .map__table th, .map__table td { padding: 12px 14px 12px 0; text-align: start; vertical-align: top; border-block-end: 1px solid var(--line); }
+  .map__table thead th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); }
+  .map__table tbody th { font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+  .map__table tbody th a { color: inherit; text-decoration: underline; text-decoration-color: var(--teal-600); text-underline-offset: 3px; }
+  .map__table td { color: var(--ink-soft); }
+  .map__s { color: var(--ink) !important; font-weight: 500; }
+  .faq__grid { display: grid; gap: 24px clamp(32px, 4vw, 64px); }
+  .faq__list { border-block-start: 1px solid var(--line-strong); }
+  .faq__item { border-block-end: 1px solid var(--line); }
+  .faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 56px; padding-block: 14px; cursor: pointer; list-style: none; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 2px; }
+  .faq__item h3 { font-size: 1.08rem; }
+  .faq__icon { position: relative; flex: none; inline-size: 14px; block-size: 14px; }
+  .faq__icon::before, .faq__icon::after { content: ''; position: absolute; inset-block-start: 6px; inset-inline: 0; block-size: 2px; background: var(--teal-700); transition: transform 0.25s; }
+  .faq__icon::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__icon::after { transform: rotate(0); }
+  .faq__item p { padding-block-end: 18px; max-inline-size: 68ch; color: var(--ink-soft); }
+  @media (min-width: 1000px) { .faq__grid { grid-template-columns: 0.7fr 1.3fr; align-items: start; } }
   .principles__list { display: grid; gap: 28px 48px; }
   .principles__list div { display: grid; gap: 8px; padding-block-start: 20px; border-block-start: 2px solid var(--teal-600); }
   .principles__list dt { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }

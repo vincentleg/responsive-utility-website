@@ -20,8 +20,8 @@ export const offersFr: OffersContent = {
 
   pe4a: {
     meta: {
-      title: 'PE4A® Healthcare : stress test énergétique et thermique des hôpitaux',
-      description: 'Résilience thermique des hôpitaux : jumeaux numériques, IA prédictive et modélisation physique pour savoir quels services surchauffent en premier, si le froid et l’alimentation de secours tiennent, et quels investissements réduisent le plus le risque.',
+      title: 'PE4A® Healthcare : stress test des hôpitaux',
+      description: 'Stress test énergétique et thermique des hôpitaux : quels services surchauffent en premier, si le froid et le secours tiennent, quels investissements prioriser.',
     },
     eyebrow: 'PE4A® Healthcare',
     title: 'Stress test énergétique et thermique des hôpitaux',
@@ -102,8 +102,8 @@ export const offersFr: OffersContent = {
 
   flex: {
     meta: {
-      title: 'FlexinGrid® : stress test de flexibilité énergétique et de capacité réseau',
-      description: 'Flexibilité énergétique, capacité réseau et optimisation des charges : prévoir la demande et la production renouvelable locale, réduire les pics et déplacer les usages flexibles, testés dans un jumeau numérique avant d’investir.',
+      title: 'FlexinGrid® : stress test de flexibilité',
+      description: 'Prévoir la demande et les renouvelables locaux, réduire les pics et déplacer les usages flexibles, testé en jumeau numérique et comparé au coût d’un renforcement.',
     },
     eyebrow: 'FlexinGrid®',
     title: 'Stress test de flexibilité énergétique et de capacité',

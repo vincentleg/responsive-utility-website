@@ -7,13 +7,13 @@ import type { CesContent } from './en';
 
 export const cesFr: CesContent = {
   meta: {
-    home: { title: 'Responsive Utility au CES 2027 | Anticiper les risques énergétiques. Protéger l’essentiel.', description: 'IA prédictive et jumeaux numériques fondés sur la physique pour anticiper les effets de la chaleur extrême et des perturbations énergétiques sur les bâtiments et les activités critiques. Au CES 2027, à Eureka Park, sur le Pavillon France (îlot 60400).' },
-    health: { title: 'Résilience thermique des hôpitaux : ce qui lâche en premier en canicule', description: 'Carte du risque de chaleur zone par zone pour hôpitaux et EHPAD, test de résistance des installations de froid aujourd’hui et en 2050, solutions classées. Stress test énergétique et thermique par jumeaux numériques calibrés.' },
-    city: { title: 'Bâtiments publics : classez votre patrimoine face à la chaleur et au gaspillage', description: 'Écoles, bibliothèques, gymnases, mairies : une vue hiérarchisée de votre patrimoine public, des tests de résistance au climat futur et la bonne solution pour chaque bâtiment.' },
-    industry: { title: 'Bâtiments industriels : séparer la chaleur de production des pertes du bâti', description: 'Usines et entrepôts : mesurer les pertes du bâtiment, vérifier la capacité du froid en canicule et classer isolation, récupération de chaleur et pompes à chaleur.' },
-    science: { title: 'Science et équipe : jumeaux numériques physiques et calibration bayésienne', description: 'Modèles thermiques boîte grise, calibration bayésienne avec incertitude, tests de résistance au climat futur et émulation d’un réseau basse tension. LabCom PE4A avec l’Université de Picardie Jules Verne.' },
-    press: { title: 'Dossier de presse : Responsive Utility au CES 2027', description: 'L’entreprise en bref, biographie de la fondatrice, informations pratiques du CES 2027 et contact presse.' },
-    contact: { title: 'Parlons-en : évaluation de résilience gratuite', description: 'Propriétaires et gestionnaires de bâtiments : six questions pour une évaluation de résilience gratuite. Investisseurs et partenaires : contactez l’équipe.' },
+    home: { title: 'CES 2027 · Anticiper les risques énergétiques · Responsive Utility', description: 'IA prédictive et jumeaux numériques fondés sur la physique pour tester les bâtiments face à la chaleur extrême et aux coupures. Au CES 2027, Pavillon France.' },
+    health: { title: 'Stress test thermique des hôpitaux en canicule', description: 'Carte du risque de chaleur par zone pour hôpitaux et EHPAD, test des installations de froid aujourd’hui et en 2050, solutions classées, par jumeaux calibrés.' },
+    city: { title: 'Bâtiments publics : chaleur et énergie', description: 'Écoles, bibliothèques, gymnases, mairies : un patrimoine public hiérarchisé, des stress tests au climat futur et la bonne solution pour chaque bâtiment.' },
+    industry: { title: 'Bâtiments industriels : repérer les pertes', description: 'Usines et entrepôts : mesurer les pertes du bâtiment, vérifier la capacité du froid en canicule et classer isolation, récupération de chaleur et pompes à chaleur.' },
+    science: { title: 'Science : jumeaux physiques et calibration', description: 'Modèles thermiques boîte grise, calibration bayésienne avec incertitude, stress tests climatiques et émulation de réseau, issus du LabCom PE4A avec l’UPJV.' },
+    press: { title: 'Dossier de presse · Responsive Utility au CES 2027', description: 'Présentations de l’entreprise, technologies, biographie de la fondatrice, logos, photos de terrain, informations pratiques du CES 2027 et contact presse.' },
+    contact: { title: 'Évaluation de résilience gratuite', description: 'Propriétaires et gestionnaires de bâtiments : six questions pour une évaluation de résilience gratuite. Investisseurs et partenaires : contactez l’équipe.' },
     privacy: { title: 'Notice de confidentialité des formulaires CES', description: 'Ce que Responsive Utility fait des informations envoyées par le questionnaire d’évaluation de résilience et le formulaire de contact.' },
   },
 

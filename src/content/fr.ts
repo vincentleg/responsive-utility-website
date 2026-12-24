@@ -6,59 +6,59 @@
 export const fr = {
   meta: {
     home: {
-      title: 'Responsive Utility · Intelligence énergétique et résilience des infrastructures',
+      title: 'Responsive Utility · Intelligence et résilience énergétiques',
       description:
-        'Responsive Utility développe des solutions d’intelligence énergétique : IA prédictive, jumeaux numériques et supervision pour anticiper les consommations et renforcer la résilience des infrastructures critiques.',
+        'IA prédictive et jumeaux numériques fondés sur la physique pour soumettre hôpitaux, bâtiments et réseaux à des stress tests : canicule, coupure, capacité.',
     },
     solutions: {
-      title: 'Solutions d’intelligence énergétique, IA prédictive et jumeaux numériques',
+      title: 'Solutions d’intelligence énergétique',
       description:
-        'Supervision énergétique, intelligence artificielle prédictive, jumeaux numériques, flexibilité, bâtiments intelligents, mobilité électrique et accompagnement réglementaire.',
+        'Supervision énergétique, IA prédictive, jumeau numérique du bâtiment, flexibilité électrique, GTB, mobilité électrique et accompagnement réglementaire.',
     },
     sectors: {
-      title: 'Secteurs : santé, industrie, collectivités et immobilier',
+      title: 'Secteurs d’intervention',
       description:
-        'Responsive Utility accompagne les établissements de santé, les industriels, les collectivités et les gestionnaires de bâtiments dans le pilotage énergétique et la résilience de leurs infrastructures.',
+        'Résilience énergétique et climatique des hôpitaux, collectivités, sites industriels, réseaux et bâtiments : enjeux, méthodes et bénéfices attendus.',
     },
     health: {
-      title: 'Résilience thermique et énergétique des hôpitaux et infrastructures critiques',
+      title: 'Résilience thermique des hôpitaux',
       description:
-        'Vagues de chaleur, besoins de refroidissement, sollicitation des équipements : comment l’IA prédictive et les jumeaux numériques aident les établissements de santé à anticiper leurs vulnérabilités.',
+        'Canicules, besoins de froid, équipements sollicités : comment l’IA prédictive et les jumeaux numériques aident les hôpitaux à anticiper leurs fragilités.',
     },
     research: {
-      title: 'Recherche & Innovation : PE4A, FlexinGrid®, PowerLost, Banque de l’énergie®',
+      title: 'Recherche et innovation énergétique : PE4A',
       description:
-        'Projets de recherche appliquée en flexibilité énergétique, détection des pertes réseau et intelligence des données énergétiques, menés avec des partenaires académiques et industriels.',
+        'Recherche appliquée en flexibilité électrique, émulation de réseau, détection des pertes et modélisation énergétique, avec l’Université de Picardie Jules Verne.',
     },
     pe4a: {
-      title: 'PE4A, Positive Energy For All : recherche appliquée avec l’UPJV',
+      title: 'PE4A, laboratoire commun avec l’UPJV',
       description:
-        'PE4A est un projet de recherche appliquée public-privé associant Responsive Utility et l’Université de Picardie Jules Verne, dédié à l’autonomie et à la résilience énergétique des territoires.',
+        'PE4A (Positive Energy For All), laboratoire de recherche public-privé de Responsive Utility et de l’Université de Picardie Jules Verne, lancé le 13 octobre 2025.',
     },
     energyBank: {
-      title: 'Banque de l’énergie® : plateforme de données énergétiques',
+      title: 'Banque de l’énergie® : plateforme de recherche',
       description:
-        'La Banque de l’énergie® unifie les données énergétiques d’un réseau connecté, intègre renouvelables et stockage et s’appuie sur la modélisation pour anticiper les pics de consommation.',
+        'La Banque de l’énergie® émule un réseau basse tension pour tester la coordination de la production, de la demande et du stockage avant tout déploiement.',
     },
     about: {
-      title: 'À propos de Responsive Utility et de sa fondatrice Flavie Lorre',
+      title: 'À propos de Responsive Utility et de Flavie Lorre',
       description:
-        'Responsive Utility est une entreprise française deeptech fondée par Flavie Lorre, lauréate des Mariannes du Climat, spécialisée dans l’intelligence énergétique et la résilience des infrastructures.',
+        'Entreprise française de deeptech fondée par Flavie Lorre, lauréate des Mariannes du Climat, spécialisée en intelligence énergétique et infrastructures critiques.',
     },
     news: {
       title: 'Actualités et tribunes',
       description:
-        'CES 2027, Mariannes du Climat, lancement du projet PE4A : les actualités de Responsive Utility et les tribunes de sa fondatrice.',
+        'Actualités datées et sourcées de Responsive Utility : CES 2027, VivaTech 2026, lancement de PE4A, Mariannes du Climat, et tribunes de sa fondatrice.',
     },
     ces: {
-      title: 'Rencontrez Responsive Utility au CES 2027, Las Vegas',
+      title: 'Responsive Utility au CES 2027, Las Vegas',
       description:
-        'Responsive Utility expose au CES 2027 du 6 au 9 janvier, Venetian Expo, Eureka Park, Pavillon France. Résilience des hôpitaux, FlexinGrid® et intelligence énergétique.',
+        'Responsive Utility expose au CES 2027 du 6 au 9 janvier, Eureka Park, Pavillon France : stress tests hospitaliers, FlexinGrid® et démonstration Heat Check.',
     },
     contact: {
-      title: 'Contact',
+      title: 'Contacter Responsive Utility',
       description:
-        'Échangez avec Responsive Utility sur vos enjeux de pilotage énergétique, de résilience des infrastructures ou de recherche appliquée.',
+        'Contactez Responsive Utility pour un stress test hospitalier, une étude de flexibilité, la résilience d’une infrastructure ou un partenariat de recherche.',
     },
     legal: {
       title: 'Mentions légales',
@@ -66,7 +66,7 @@ export const fr = {
     },
     privacy: {
       title: 'Politique de confidentialité',
-      description: 'Comment Responsive Utility traite les données personnelles transmises via ce site.',
+      description: 'Comment Responsive Utility traite les données personnelles transmises via ce site : finalités, base légale, durée de conservation, destinataires et droits.',
     },
   },
 
@@ -582,6 +582,27 @@ export const fr = {
         cta: 'Découvrir la Banque de l’énergie®',
       },
     },
+    mapTitle: 'Qui fait quoi',
+    mapLead: 'Programmes de recherche, plateformes, offres et démonstrations ne sont pas la même chose. Voici le rôle et le stade réel de chacun.',
+    mapHead: ['Nom', 'Nature', 'Stade', 'Usage'],
+    map: [
+      { n: 'PE4A', k: 'pe4a', w: 'Laboratoire commun de recherche public-privé avec l’Université de Picardie Jules Verne', s: 'Recherche appliquée, lancée le 13 octobre 2025', u: 'Résilience énergétique régionale ; PE4A Santé pour les hôpitaux' },
+      { n: 'PE4A® Healthcare', k: 'pe4aHealthcare', w: 'Offre de service : stress test énergétique et thermique des établissements de santé', s: 'Offre présentée au CES 2027, fondée sur les méthodes de PE4A', u: 'Hôpitaux, cliniques, EHPAD' },
+      { n: 'FlexinGrid®', k: 'flexingrid', w: 'Programme de R&D et stress test de flexibilité énergétique et de capacité', s: 'Programme de R&D cofinancé par le FEDER ; offre présentée au CES 2027', u: 'Industriels, collectivités, producteurs, gestionnaires de réseaux' },
+      { n: 'Banque de l’énergie®', k: 'energyBank', w: 'Plateforme de recherche qui émule un réseau basse tension', s: 'Plateforme de recherche, dans la continuité du démonstrateur VERTPOM', u: 'Tester des stratégies de gestion de l’énergie avant déploiement' },
+      { n: 'GridFlow', k: null, w: 'Orchestration de la production, de la demande et du stockage, construite sur la Banque de l’énergie®', s: 'En développement', u: 'Coordonner les moyens flexibles d’un réseau local' },
+      { n: 'PowerLost', k: null, w: 'Projet de R&D sur les pertes énergétiques des réseaux électriques', s: 'Projet de R&D', u: 'Détecter et analyser les pertes réseau' },
+      { n: 'Heat Check', k: 'ces', w: 'Démonstration interactive d’une canicule de cinq jours sur quatre types de bâtiments', s: 'Démonstration illustrative, pas une simulation d’un bâtiment réel', u: 'Expliquer la démarche, au CES et en rendez-vous' },
+    ],
+    faqTitle: 'Questions et définitions',
+    faq: [
+      { q: 'Qu’est-ce que l’intelligence énergétique ?', a: 'L’exploitation des données énergétiques et des bâtiments, de modèles physiques et d’IA prédictive pour comprendre le comportement d’une infrastructure et anticiper les risques, au lieu de seulement constater les consommations passées.' },
+      { q: 'Qu’est-ce qu’un jumeau numérique fondé sur la physique ?', a: 'Un modèle du bâtiment et de ses installations dont les paramètres ont un sens physique (déperditions, inertie, apports solaires, puissance frigorifique). Il montre ainsi où se situe la faiblesse, pas seulement combien d’énergie est consommée.' },
+      { q: 'Qu’apporte la calibration bayésienne ?', a: 'Elle ajuste le modèle sur les mesures de terrain en conservant l’incertitude. Les résultats, heures de surchauffe ou économies, sont donnés sous forme de plages, et les paramètres que les données ne permettent pas d’établir sont signalés plutôt que masqués.' },
+      { q: 'Qu’est-ce qu’un stress test énergétique ou thermique ?', a: 'Soumettre un modèle calibré à des scénarios exigeants, comme une canicule de cinq jours en 2050 ou une coupure du réseau, pour voir ce qui lâche en premier, à quel moment, et quelles mesures réduisent le plus le risque.' },
+      { q: 'Qu’est-ce que la flexibilité de la demande ?', a: 'Déplacer ou réduire certaines consommations (recharge de véhicules, eau chaude, pompes à chaleur, stockage, certains procédés) pour suivre la production locale ou rester dans la capacité du réseau, sans enfreindre les contraintes d’exploitation.' },
+      { q: 'Quelle différence avec un tableau de bord ou un audit énergétique ?', a: 'Un tableau de bord montre ce qui a été consommé ; un audit classique décrit l’état actuel. Responsive Utility modélise la réponse de l’infrastructure à des conditions futures et compare les options d’investissement avant de les engager.' },
+    ],
     partnersTitle: 'Environnement scientifique',
     partnersText:
       'Les projets de Responsive Utility mobilisent notamment l’Université de Picardie Jules Verne et ses laboratoires LTI, MIS, CURAPP-ESS et CRP-CPO, dans le cadre du projet PE4A. PE4A Santé associe le CHU Amiens-Picardie, et le programme FlexinGrid® associe Gazelec. La recherche bénéficie du soutien de la Région Hauts-de-France et d’un cofinancement de l’Union européenne (FEDER).',
@@ -710,11 +731,25 @@ export const fr = {
     milestones: {
       title: 'Repères',
       items: [
-        { d: 'Sept. 2018', t: 'Lancement du démonstrateur VERTPOM, dont la Banque de l’énergie® prolonge l’ambition.' },
-        { d: 'Oct. 2025', t: 'Lancement officiel du projet de recherche PE4A avec l’Université de Picardie Jules Verne.' },
-        { d: '2025', t: 'Flavie Lorre, lauréate des Mariannes du Climat, catégorie Recherche appliquée et ingénierie.' },
-        { d: 'Janv. 2027', t: 'Présence au CES de Las Vegas, Eureka Park, Pavillon France.' },
+        { d: 'Sept. 2018', t: 'Lancement du démonstrateur smart grid VERTPOM, dont la Banque de l’énergie® prolonge l’ambition.' },
+        { d: '6 oct. 2025', t: 'Flavie Lorre lauréate des Mariannes du Climat, catégorie Recherche appliquée et ingénierie.' },
+        { d: '13 oct. 2025', t: 'Lancement officiel du projet de recherche commun PE4A avec l’Université de Picardie Jules Verne.' },
+        { d: 'Juin 2026', t: 'À VivaTech, à Paris, avec la délégation WEConnect International.' },
+        { d: 'Janv. 2027', t: 'Exposant au CES de Las Vegas, Eureka Park, Pavillon France (îlot 60400).' },
       ],
+    },
+    expertise: {
+      eyebrow: 'Équipe et expertises',
+      title: 'Des ingénieurs et des chercheurs autour d’une même question : que devient une infrastructure sous contrainte ?',
+      lead: 'Les ingénieurs de Responsive Utility travaillent avec des chercheurs de quatre unités de l’Université de Picardie Jules Verne au sein du LabCom PE4A. Ensemble, ils couvrent les disciplines qu’exige un stress test d’infrastructure.',
+      items: [
+        { t: 'Énergie et réseaux électriques', d: 'Réseaux basse tension, flexibilité, stockage, infrastructures de recharge et plateforme de recherche Banque de l’énergie®.' },
+        { t: 'Physique du bâtiment', d: 'Zonage thermique, enveloppe, ventilation et systèmes de froid, modélisés avec des paramètres ayant un sens physique.' },
+        { t: 'Science des données et IA prédictive', d: 'Prévision des consommations et de la météo, calibration bayésienne et quantification des incertitudes.' },
+        { t: 'Instrumentation de terrain', d: 'Kits de capteurs sans fil temporaires (température, humidité, CO₂) reliés à leur propre routeur 4G, sans accès au réseau informatique du client.' },
+        { t: 'Sciences sociales', d: 'Occupation, pratiques et contraintes d’exploitation, avec les unités de recherche CURAPP-ESS et CRP-CPO.' },
+      ],
+      units: 'Unités de recherche mobilisées dans PE4A : LTI (technologies innovantes), MIS (modélisation, information et systèmes), CURAPP-ESS et CRP-CPO.',
     },
   },
 
@@ -780,7 +815,7 @@ export const fr = {
         published: '2025-10-06',
         dateLabel: '6 octobre 2025',
         tag: 'Distinction',
-        title: 'Flavie Lorre parmi les premières lauréates des Mariannes du Climat',
+        title: 'Flavie Lorre lauréate des Mariannes du Climat',
         text: 'SHE Changes Climate France a distingué Flavie Lorre dans la catégorie Recherche appliquée et ingénierie de la première édition des Mariannes du Climat.',
         body: 'Soutenue par le ministère de la Transition écologique et l’ADEME, la distinction récompense des femmes qui portent des solutions face au changement climatique. Le jury a retenu la Banque de l’énergie®, plateforme développée par Responsive Utility à Amiens pour réunir les données énergétiques d’un réseau connecté.',
         image: null,

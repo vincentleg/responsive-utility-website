@@ -5,6 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import Isolines from '../components/Isolines.astro';
 import SplitTitle from '../components/SplitTitle.astro';
+import Partners from '../components/ces/Partners.astro';
 import Photo from '../components/Photo.astro';
 import { IMAGES } from '../lib/images';
 import { ROUTES, type Lang } from '../i18n/routes';
@@ -71,6 +72,23 @@ const ld = [{
     </div>
   </section>
 
+  <section class="section section--white" aria-labelledby="exp-t">
+    <div class="container">
+      <div class="exp__head">
+        <p class="eyebrow" data-reveal>{a.expertise.eyebrow}</p>
+        <h2 id="exp-t" class="exp__t">{a.expertise.title}</h2>
+        <p class="lead" data-reveal>{a.expertise.lead}</p>
+      </div>
+      <div class="exp__grid">
+        <ul class="exp__list" role="list">{a.expertise.items.map((x) => <li data-reveal><h3>{x.t}</h3><p>{x.d}</p></li>)}</ul>
+        <figure class="exp__fig">
+          <Photo src={IMAGES.seminar} alt={lang === 'fr' ? 'Une présentation scientifique devant des chercheurs et ingénieurs, dans un laboratoire équipé d’armoires d’électronique de puissance' : 'A scientific presentation to researchers and engineers, in a lab fitted with power-electronics cabinets'} sizes="(min-width: 1000px) 40vw, 100vw" widths={[480, 768, 1200]} reveal />
+          <figcaption class="caption">{a.expertise.units}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--paper" aria-labelledby="ms-t">
     <div class="container">
       <h2 id="ms-t" class="ms__title">{a.milestones.title}</h2>
@@ -90,15 +108,25 @@ const ld = [{
       <h2 id="field-t" class="h3 field__h">{lang === 'fr' ? 'Sur le terrain' : 'In the field'}</h2>
       <div class="field__grid">
         <figure data-reveal><Photo src={IMAGES.meeting} alt={lang === 'fr' ? 'Huit personnes assises autour d’une table de réunion, souriant à l’appareil' : 'Eight people seated around a meeting table, smiling at the camera'} sizes="(min-width: 900px) 33vw, 100vw" widths={[480, 768, 1200]} /></figure>
-        <figure data-reveal><Photo src={IMAGES.switchgear} alt={lang === 'fr' ? 'Visite du local électrique d’un hôpital' : 'Visiting a hospital electrical switchgear room'} sizes="(min-width: 900px) 33vw, 100vw" widths={[480, 768, 1200]} /></figure>
+        <figure data-reveal><Photo src={IMAGES.switchgear} alt={lang === 'fr' ? 'Visite technique dans un local électrique' : 'Technical visit to an electrical switchgear room'} sizes="(min-width: 900px) 33vw, 100vw" widths={[480, 768, 1200]} /></figure>
         <figure data-reveal><Photo src={IMAGES.demo} alt={lang === 'fr' ? 'Présentation de la démonstration Heat Check devant un public' : 'Presenting the Heat Check demo to an audience'} sizes="(min-width: 900px) 33vw, 100vw" widths={[480, 768, 986]} /></figure>
       </div>
       <p class="caption">{lang === 'fr' ? 'Réunions d’équipe, visites techniques et démonstrations. Photos : Responsive Utility.' : 'Team meetings, technical visits and demonstrations. Photos: Responsive Utility.'}</p>
     </div>
   </section>
+  <Partners lang={lang} />
   <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.contact} href={ROUTES.contact[lang]} />
 </Base>
 <style>
+  .exp__head { display: grid; gap: 14px; max-inline-size: 860px; margin-block-end: var(--head-gap); }
+  .exp__t { font-size: var(--fs-h2); }
+  .exp__grid { display: grid; gap: clamp(24px, 3vw, 48px); align-items: start; }
+  .exp__list { display: grid; border-block-start: 1px solid var(--line-strong); }
+  .exp__list li { display: grid; gap: 4px 24px; padding-block: 16px; border-block-end: 1px solid var(--line); }
+  .exp__list h3 { font-size: 1.08rem; }
+  .exp__list p { color: var(--ink-soft); font-size: 0.96rem; }
+  @media (min-width: 760px) { .exp__list li { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+  @media (min-width: 1000px) { .exp__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); } }
   .mission { display: grid; gap: 32px clamp(32px, 4vw, 56px); }
   .mission > div:first-child > * + * { margin-block-start: 20px; }
   .mission h2 { max-inline-size: 16ch; }

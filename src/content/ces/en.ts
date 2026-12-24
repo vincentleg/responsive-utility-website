@@ -5,14 +5,14 @@
  */
 export const cesEn = {
   meta: {
-    home: { title: 'Responsive Utility at CES 2027 | Predict energy risks. Protect what matters.', description: 'Predictive AI and physics-based digital twins to anticipate how extreme heat and energy disruptions affect buildings, equipment and critical operations. Meet us at CES 2027 in Eureka Park, on the French Pavilion (island 60400).' },
-    health: { title: 'Hospital thermal resilience: find what fails first in a heat wave', description: 'Zone-by-zone heat-risk map for hospitals and nursing homes, cooling capacity stress test for today and 2050, and ranked fixes. Energy and thermal stress testing with calibrated digital twins.' },
-    city: { title: 'Public buildings: rank your portfolio for heat and energy waste', description: 'Schools, libraries, gyms, town halls: one ranked view of your public portfolio, climate stress tests and the right fix for each building.' },
-    industry: { title: 'Industrial buildings: separate production heat from building losses', description: 'Factories and warehouses: measure building losses, check cooling capacity in heat waves and rank insulation, heat recovery and heat pump investments.' },
-    science: { title: 'Science and team: physics-based digital twins and Bayesian calibration', description: 'Gray-box thermal models, Bayesian calibration with uncertainty, future-climate stress tests and low-voltage grid emulation. LabCom PE4A with the University of Picardie Jules Verne.' },
-    press: { title: 'Press kit: Responsive Utility at CES 2027', description: 'Company in brief, founder biography, CES 2027 practical information and media contact.' },
-    contact: { title: 'Talk to us: free resilience assessment', description: 'Building owners and managers: answer six questions for a free resilience assessment. Investors and partners: contact the team.' },
-    privacy: { title: 'Privacy notice for the CES forms', description: 'How Responsive Utility handles the details sent through the resilience assessment and contact forms.' },
+    home: { title: 'CES 2027 · Predict energy risks · Responsive Utility', description: 'Predictive AI and physics-based digital twins to stress-test buildings against extreme heat and power cuts. Meet us at CES 2027, Eureka Park, French Pavilion.' },
+    health: { title: 'Hospital thermal stress test for heat waves', description: 'Zone-by-zone heat-risk map for hospitals and nursing homes, cooling capacity stress test for today and 2050, and ranked fixes, from calibrated digital twins.' },
+    city: { title: 'Public buildings: heat and energy ranking', description: 'Schools, libraries, gyms, town halls: one ranked view of your public portfolio, climate stress tests and the right fix for each building.' },
+    industry: { title: 'Industrial buildings: find heat losses', description: 'Factories and warehouses: measure building losses, check cooling capacity in heat waves and rank insulation, heat recovery and heat pump investments.' },
+    science: { title: 'Science: physics-based digital twins', description: 'Gray-box thermal models, Bayesian calibration with uncertainty, future-climate stress tests and grid emulation, from LabCom PE4A with UPJV.' },
+    press: { title: 'Press kit · Responsive Utility at CES 2027', description: 'Company descriptions, technologies, founder biography, logos, field photos, CES 2027 practical information and media contact for Responsive Utility.' },
+    contact: { title: 'Free building resilience assessment', description: 'Building owners and managers: answer six questions for a free resilience assessment. Investors and partners: contact the team.' },
+    privacy: { title: 'Privacy notice for the CES forms', description: 'How Responsive Utility handles the details sent through the CES resilience assessment and contact forms: purposes, retention and your rights.' },
   },
 
   nav: {
