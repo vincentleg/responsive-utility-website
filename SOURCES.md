@@ -49,9 +49,9 @@ Trois statuts :
 | Responsive Utility exposant, numéro 60400 | Vérifié | [Liste officielle des exposants CES](https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-list.cfm), état au 24/12/2026 : « Responsive Utility, 60400 » |
 | 60400 est l'îlot du Pavillon France, partagé par 22 exposants (dont AALIA.TECH, Acheel, H Company, Nanomade, Vaonis…) | Vérifié | idem. **Le site parle d'« îlot 60400 », pas d'un stand individuel.** |
 | Emplacement exact de Responsive Utility dans l'îlot | À confirmer | Le site indique qu'il sera précisé |
-| Annonce CES de Responsive Utility (Eureka Park, Pavillon France, #60400) | Vérifié | Publication LinkedIn de l'entreprise, 23/12/2026 (date déduite de l'identifiant de la publication) |
-| VivaTech 2026 (Paris, 17 au 20 juin 2026) avec la délégation WEConnect International in Europe | Vérifié (déclaratif) | Publication LinkedIn de l'entreprise, vue publique |
-| Délégation Girls & Tech / Nexus Luxembourg, entretien évoquant « jusqu'à 20 % d'économies » | Non publiable en l'état | Publication LinkedIn ; participation et chiffre non confirmés |
+| Annonce CES de Responsive Utility (Eureka Park, Pavillon France, #60400) | Vérifié | [Publication LinkedIn de l'entreprise](https://www.linkedin.com/posts/responsive-utility_ces2027-energyresilience-deeptech-activity-7541490936263106560-51o_), 23/12/2026 à 13 h 12 UTC (date déduite de l'identifiant). Le site distingue cette date d'annonce des dates de l'événement (6 au 9 janvier 2027) |
+| VivaTech 2026 (Paris, 17 au 20 juin 2026) avec la délégation WEConnect International in Europe | Vérifié (déclaratif) | [Publication LinkedIn de l'entreprise](https://www.linkedin.com/posts/responsive-utility_happy-to-join-the-weconnect-international-activity-7473035945274118145-kTx5), 17/06/2026 |
+| Délégation Girls & Tech / Nexus Luxembourg, entretien évoquant « jusqu'à 20 % d'économies » | Non publiable en l'état | [Publication LinkedIn](https://fr.linkedin.com/posts/responsive-utility_ce-post-met-le-doigt-sur-un-d%C3%A9s%C3%A9quilibre-activity-7454905123547488257-dSaM), 28/04/2026 ; participation et chiffre non confirmés |
 | Article La Gazette des communes | Non publiable en l'état | Page protégée contre les robots, non consultée |
 
 ## Contexte climatique et réglementaire

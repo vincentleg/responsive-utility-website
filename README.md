@@ -26,6 +26,7 @@ Le site est institutionnel et éditorial : pages statiques, SEO international, p
 | `npm run check` | Vérification TypeScript / Astro |
 | `npm run lint` | Contrôle éditorial : parité FR/EN, tirets cadratins, emojis, placeholders |
 | `npm run test:e2e` | QA Playwright (voir plus bas) |
+| `npm run test:nav` | Tests de navigation : clics réels dans les menus, ancres, changement de langue, historique, Heat Check |
 | `npm run qr` | Régénère les QR codes CES dans `public/qr/` |
 | `node scripts/make-brand-assets.mjs` | Régénère favicons et image Open Graph |
 
@@ -37,6 +38,7 @@ cd .vercel/output/static && python3 -m http.server 4321 &   # sert la version st
 cd -
 QA_SHOTS=1 npm run test:e2e
 QA_BROWSER=firefox QA_WIDTHS=390,1440 npm run test:e2e   # ou webkit
+QA_BROWSER=webkit npm run test:nav                       # navigation et ancres
 ```
 
 Le script lit le `sitemap.xml`, ouvre chaque page dans les deux langues aux largeurs de `QA_WIDTHS` (par défaut 320 à 1920 px), avec Chromium, Firefox ou WebKit (`QA_BROWSER`), et contrôle : débordement horizontal, erreurs JavaScript et console, ressources en échec, images cassées, éléments restés invisibles, nombre de H1, attributs `alt`, sélecteur de langue, menu mobile, liens internes. Résultats dans `qa/qa-results.json`, captures dans `qa/screenshots/` (non versionnées).
@@ -102,3 +104,11 @@ Aucune n'est requise pour construire le site. Voir `DEPLOYMENT.md`.
 - `VALIDATION.md` : informations à confirmer avec Responsive Utility
 - `DEPLOYMENT.md` : déploiement Vercel, migration SEO, bascule du domaine
 - `qa/REPORT.md` : rapport de tests
+
+### Tests de navigation (`scripts/nav.mjs`)
+
+Sur le build servi en local (ou un site déployé via `QA_BASE`), le script : vérifie l'absence d'identifiants HTML en double et que chaque sélecteur de langue mène à la page équivalente (hreflang) ; charge directement chacun des liens internes du site et, pour chaque ancre, contrôle que le titre de la section est entièrement visible sous l'en-tête et correspond à l'intitulé du lien ; clique réellement sur chaque lien de l'en-tête, des menus déroulants, du pied de page et des boutons (ordinateur), puis du menu mobile et tablette (390 et 820 px) ; teste les ancres internes, le retour et l'avance du navigateur ; vérifie le bandeau de Heat Check (logo, retour au CES dans la bonne langue, site principal). Sur un site déployé, il contrôle aussi les redirections de `vercel.json` et le chargement de l'application Heat Check.
+
+### Ancres et défilement
+
+`src/scripts/main.ts` gère les liens `#ancre` : saut immédiat (sans animation) au chargement d'une URL avec ancre, puis recalage après le chargement des polices et des images ; défilement doux pour les clics dans la même page (désactivé si l'utilisateur demande moins d'animations) ; position calculée sur le titre de la section et la hauteur réelle de l'en-tête (`--scroll-offset`).

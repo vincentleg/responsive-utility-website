@@ -55,12 +55,12 @@ Source : microsite CES de Responsive Utility (https://ru-ces-sketch-48de29.netli
 
 | Fichier (`src/assets/photos/ru/`) | Sujet | Emplacements (phase 3) | Statut |
 | --- | --- | --- | --- |
-| team-lab.jpg | Équipe de recherche dans le laboratoire, banc d'essai | Accueil (recherche), Recherche (PE4A), Actualités (lancement PE4A), CES accueil, CES Science & équipe (hero), pages sectorielles CES, kit presse | Consentement à l'image des personnes à confirmer |
-| seminar-hospital-estate.jpg | Présentation scientifique au laboratoire (diapositive sur un parc hospitalier) | À propos (expertises), Recherche, galerie CES Science & équipe | Idem ; accord sur la diapositive visible à confirmer. Les textes alternatifs ne nomment pas l'établissement |
-| chu-switchgear-visit.jpg | Visite d'un local électrique (TGBT) | PE4A® Healthcare, À propos, galerie CES, kit presse | Lieu non confirmé : légendes et textes alternatifs neutres (« un local électrique ») |
-| generator-room.jpg | Visite d'un groupe électrogène | Secteurs (santé), Recherche, galerie CES, kit presse | Idem (« un local technique ») |
+| team-lab.jpg | Équipe de recherche dans le laboratoire, banc d'essai | Accueil (recherche), Recherche, Actualités (lancement PE4A, avec légende « illustration, photo non prise lors du lancement »), CES accueil, CES Science & équipe (hero), kit presse | Consentement à l'image des personnes à confirmer |
+| seminar-hospital-estate.jpg | Présentation scientifique au laboratoire (diapositive sur un parc hospitalier) | À propos (expertises), Recherche, galerie CES Science & équipe, page CES Collectivités | Idem ; accord sur la diapositive visible à confirmer. Les textes alternatifs ne nomment pas l'établissement |
+| chu-switchgear-visit.jpg | Visite d'un local électrique (TGBT) | PE4A® Healthcare, À propos, galerie CES, page CES Santé, kit presse | Lieu non confirmé : légendes et textes alternatifs neutres (« un local électrique ») |
+| generator-room.jpg | Visite d'un groupe électrogène | Accueil et Secteurs (santé et infrastructures critiques), Recherche, galerie CES, page CES Industrie, kit presse | Idem (« un local technique ») |
 | team-meeting.jpg | Réunion d'équipe | Accueil (entreprise et équipe, à la place du monogramme), À propos, galerie CES | Consentement à confirmer |
-| heat-check-demo.jpg | Démonstration de Heat Check devant un public | Bloc Heat Check (CES et institutionnel), Actualités (VivaTech), À propos, kit presse | Consentement à confirmer |
+| heat-check-demo.jpg | Démonstration de Heat Check devant un public | Bloc Heat Check (pages CES), Actualités (CES 2027, avec légende « présentation avant le salon, et non au CES »), À propos, kit presse | Consentement à confirmer |
 
 Nombre de photos authentiques visibles par page (mesure automatique, phase 2 → phase 3) : accueil 1 → 5, Actualités 0 → 2, À propos 3 → 4, Secteurs 0 → 1 ; Science & équipe 6 et Recherche 3 inchangés.
 
@@ -95,3 +95,10 @@ Créées dans ce dépôt, en SVG/CSS animé, sans code issu des applications Res
 ## Polices
 
 Manrope, Inter (SIL Open Font License) et IBM Plex Mono (OFL), auto-hébergées via Fontsource : aucune requête vers Google Fonts.
+
+## Consolidation du 25/12/2026 : répétitions et légendes
+
+- Les trois pages sectorielles du microsite CES n'affichent plus toutes la photo de l'équipe au laboratoire : chacune reprend une photo différente du lot (Santé : local électrique ; Collectivités : présentation scientifique ; Industrie : groupe électrogène).
+- Restent communes à toutes les pages CES, par construction : la photo de l'équipe dans le bloc « Science » de l'accueil et de Science & équipe, et la photo de démonstration dans le bloc Heat Check présent en bas de chaque page CES.
+- Textes alternatifs neutralisés là où l'identité des personnes ou le lieu ne sont pas établis (« deux personnes », « une équipe de recherche », sans mention de l'UPJV ni d'un hôpital).
+- Aucune photo n'illustre un événement auquel elle ne correspond pas sans le dire : l'actualité CES 2027 et l'actualité du lancement de PE4A portent une légende qui précise que la photo n'a pas été prise lors de l'événement.
