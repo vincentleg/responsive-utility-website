@@ -1,0 +1,21 @@
+/** Photo credits shown on the legal notice page. Full details: ASSETS.md */
+export const CREDITS = [
+  { file: 'facade-night-teal', source: 'Pexels', id: '22812019', url: 'https://www.pexels.com/photo/22812019/' },
+  { file: 'facade-night-windows', source: 'Pexels', id: '31379835', url: 'https://www.pexels.com/photo/31379835/' },
+  { file: 'hospital-facade', source: 'Pexels', id: '9741487', url: 'https://www.pexels.com/photo/9741487/' },
+  { file: 'hospital-dusk', source: 'Pexels', id: '9741531', url: 'https://www.pexels.com/photo/9741531/' },
+  { file: 'rooftop-cooling-units', source: 'Pexels', id: '38228166', url: 'https://www.pexels.com/photo/38228166/' },
+  { file: 'grid-pylon-dusk', source: 'Pexels', id: '3334038', url: 'https://www.pexels.com/photo/3334038/' },
+  { file: 'substation', source: 'Pexels', id: '236089', url: 'https://www.pexels.com/photo/236089/' },
+  { file: 'solar-array', source: 'Pexels', id: '356049', url: 'https://www.pexels.com/photo/356049/' },
+  { file: 'industrial-plant', source: 'Pexels', id: '33813584', url: 'https://www.pexels.com/photo/33813584/' },
+  { file: 'city-rooftops', source: 'Pexels', id: '8910683', url: 'https://www.pexels.com/photo/8910683/' },
+  { file: 'paris-mist', source: 'Pexels', id: '30008385', url: 'https://www.pexels.com/photo/30008385/' },
+  { file: 'ev-charging', source: 'Pexels', id: '4699781', url: 'https://www.pexels.com/photo/4699781/' },
+  { file: 'research-lab', source: 'Pexels', id: '34007241', url: 'https://www.pexels.com/photo/34007241/' },
+  { file: 'switchboard', source: 'Pexels', id: '257736', url: 'https://www.pexels.com/photo/257736/' },
+  { file: 'technician-measure', source: 'Pexels', id: '17842834', url: 'https://www.pexels.com/photo/17842834/' },
+  { file: 'heat-map-paris', source: 'NASA/JPL-Caltech (ECOSTRESS)', id: 'PIA26190', url: 'https://photojournal.jpl.nasa.gov/catalog/PIA26190' },
+  { file: 'nasa-night-lights-mediterranean', source: 'NASA (ISS Expedition 72)', id: 'iss072e000922', url: 'https://images.nasa.gov/details/iss072e000922' },
+  { file: 'nasa-black-marble-europe', source: 'NASA Goddard (Black Marble)', id: 'GSFC_20171208_Archive_e001591', url: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e001591' },
+] as const;
