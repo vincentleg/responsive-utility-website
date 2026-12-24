@@ -24,6 +24,67 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
+
+/* ------------------------------------------------------------- anchors */
+// Lands #anchor links on the section heading, just below the sticky header.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scrollOffset() {
+  return Math.round((header?.getBoundingClientRect().height || 76) + 16);
+}
+function syncOffset() { document.documentElement.style.setProperty('--scroll-offset', `${scrollOffset()}px`); }
+if (header && 'ResizeObserver' in window) new ResizeObserver(syncOffset).observe(header);
+syncOffset();
+
+/** Element whose top should sit under the header: the section's heading (with its eyebrow) when the section has large top padding. */
+function landingPoint(el: HTMLElement): HTMLElement {
+  if (el.matches('h1, h2, h3, h4') || el.id === 'main') return el;
+  const h = el.querySelector<HTMLElement>('h1, h2, h3');
+  if (!h) return el;
+  const gap = h.getBoundingClientRect().top - el.getBoundingClientRect().top;
+  if (gap < 56) return el;
+  const prev = h.previousElementSibling as HTMLElement | null;
+  if (prev && prev.offsetHeight < 64 && h.getBoundingClientRect().top - prev.getBoundingClientRect().bottom < 40) return prev;
+  return h;
+}
+function targetOf(hash: string) {
+  if (!hash || hash === '#') return null;
+  try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; }
+}
+function scrollToTarget(el: HTMLElement, smooth: boolean) {
+  const top = landingPoint(el).getBoundingClientRect().top + window.scrollY - scrollOffset();
+  window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+}
+function focusTarget(el: HTMLElement) {
+  if (!el.matches('a[href], button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+}
+// In-page links: smooth scroll, history entry, focus moved for keyboard and screen reader users.
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+  if (!a || a.target === '_blank' || a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search) return;
+  const el = targetOf(a.hash);
+  if (!el) return;
+  e.preventDefault();
+  if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+  scrollToTarget(el, true);
+  focusTarget(el);
+});
+// Direct load of a URL with #anchor: jump without animation, then correct once fonts and images have settled,
+// unless the visitor has started scrolling. Back/forward navigation keeps the position the browser restores.
+const navType = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+const initial = targetOf(location.hash);
+if (initial && navType !== 'back_forward') {
+  let userMoved = false;
+  const stop = () => { userMoved = true; };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, stop, { once: true, passive: true }));
+  const settle = () => { if (!userMoved) scrollToTarget(initial, false); };
+  settle();
+  document.fonts?.ready.then(settle);
+  if (document.readyState === 'complete') settle(); else window.addEventListener('load', () => { settle(); setTimeout(settle, 400); }, { once: true });
+}
+window.addEventListener('hashchange', () => { const el = targetOf(location.hash); if (el) scrollToTarget(el, false); });
+
 /* ------------------------------------------------------- desktop dropdowns */
 document.querySelectorAll<HTMLButtonElement>('[data-subnav-toggle]').forEach((btn) => {
   const li = btn.closest<HTMLElement>('.has-sub');

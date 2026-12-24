@@ -14,7 +14,8 @@
     "check": "astro check",
     "lint": "node scripts/lint-content.mjs",
     "test:e2e": "node scripts/qa.mjs",
-    "qr": "node scripts/make-qr.mjs"
+    "qr": "node scripts/make-qr.mjs",
+    "test:nav": "node scripts/nav.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "12.0.3",

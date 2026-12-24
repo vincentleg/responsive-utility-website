@@ -69,11 +69,11 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  /* --scroll-offset is kept in sync with the real header height by main.ts */
+  scroll-padding-top: var(--scroll-offset, calc(var(--header-h) + 16px));
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
+/* No global smooth scrolling: on load, a smooth jump to #anchor starts before images
+   and fonts settle and can end on the wrong section. main.ts animates in-page clicks only. */
 body {
   min-height: 100vh;
   background: var(--paper);
