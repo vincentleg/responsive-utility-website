@@ -4,12 +4,15 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+import '../styles/header.css';
 import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CesBanner from '../components/CesBanner.astro';
+import CesHeader from '../components/ces/CesHeader.astro';
+import CesFooter from '../components/ces/CesFooter.astro';
 import { ROUTES, type Lang, type RouteKey } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { SITE_URL, INDEXABLE, COMPANY } from '../config/site';
@@ -28,9 +31,11 @@ interface Props {
   /** Hero is dark: header starts transparent with light text. */
   darkHero?: boolean;
   noindex?: boolean;
+  /** 'ces' swaps the institutional header and footer for the CES 2027 microsite ones. */
+  variant?: 'site' | 'ces';
 }
 
-const { lang, routeKey, title, description, ogImage, jsonLd = [], breadcrumbs, darkHero = true, noindex = false } = Astro.props;
+const { lang, routeKey, title, description, ogImage, jsonLd = [], breadcrumbs, darkHero = true, noindex = false, variant = 'site' } = Astro.props;
 const ui = t(lang);
 const path = routeKey ? ROUTES[routeKey][lang] : Astro.url.pathname;
 const canonical = SITE_URL + path;
@@ -45,7 +50,7 @@ const organization = {
   name: COMPANY.name,
   legalName: COMPANY.legalName,
   url: SITE_URL,
-  logo: `${SITE_URL}/brand/responsive-utility-logo.png`,
+  logo: `${SITE_URL}/brand/logo-on-light.png`,
   email: COMPANY.email,
   description: ui.footer.about,
   founder: { '@type': 'Person', name: 'Flavie Lorre', sameAs: [COMPANY.founderLinkedin] },
@@ -125,14 +130,20 @@ const ld = [organization, ...(routeKey === 'home' ? [website] : []), ...crumbLd,
       }
     </script>
   </head>
-  <body data-dark-hero={darkHero ? 'true' : 'false'}>
+  <body data-dark-hero={darkHero ? 'true' : 'false'} data-variant={variant}>
     <a class="skip-link" href="#main">{ui.skip}</a>
-    <CesBanner lang={lang} routeKey={routeKey} />
-    <Header lang={lang} routeKey={routeKey} darkHero={darkHero} />
+    {variant === 'ces' ? (
+      <CesHeader lang={lang} routeKey={routeKey} />
+    ) : (
+      <>
+        <CesBanner lang={lang} routeKey={routeKey} />
+        <Header lang={lang} routeKey={routeKey} darkHero={darkHero} />
+      </>
+    )}
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer lang={lang} />
+    {variant === 'ces' ? <CesFooter lang={lang} /> : <Footer lang={lang} />}
     <script>
       import '../scripts/main';
     </script>

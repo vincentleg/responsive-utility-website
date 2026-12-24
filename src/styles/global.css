@@ -1,20 +1,20 @@
 /* =========================================================================
    Responsive Utility — design system
-   Palette derived from the official logo (mint / logo blue / deep navy)
+   Palette aligned on the official logo files (mint #97D8C4, blue #689AC4, navy #003F56)
    ========================================================================= */
 :root {
   /* Core palette */
-  --navy-950: #04111b;
-  --navy-900: #081c2c;
-  --navy-850: #0b2436;
-  --navy-800: #0e2c42;
-  --navy-700: #15405c;
+  --navy-950: #031820;
+  --navy-900: #072433;
+  --navy-850: #0a2b3b;
+  --navy-800: #0e3446;
+  --navy-700: #003f56; /* official logo navy */
   --teal-700: #00706b; /* text-safe teal on light backgrounds */
   --teal-600: #008f88;
-  --mint-400: #6bddce;
-  --mint-300: #97e7dc;
+  --mint-400: #97d8c4; /* official logo mint */
+  --mint-300: #bfe8db;
   --mint-100: #def7f2;
-  --logo-blue: #5f9fd3;
+  --logo-blue: #689ac4; /* official logo blue */
   --steel-400: #a3b4c0;
   --steel-300: #c3cfd7;
   --off-white: #f3f6f5;
