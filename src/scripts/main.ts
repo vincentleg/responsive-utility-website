@@ -24,6 +24,26 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
+/* ------------------------------------------------------- desktop dropdowns */
+document.querySelectorAll<HTMLButtonElement>('[data-subnav-toggle]').forEach((btn) => {
+  const li = btn.closest<HTMLElement>('.has-sub');
+  const close = () => { btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('[data-subnav-toggle][aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    btn.setAttribute('aria-expanded', String(open));
+    li?.classList.remove('is-closed');
+  });
+  li?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { close(); li.classList.add('is-closed'); btn.focus(); }
+  });
+  li?.addEventListener('mouseleave', () => { close(); li.classList.remove('is-closed'); });
+  li?.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node)) { close(); li.classList.remove('is-closed'); } });
+});
+document.addEventListener('click', (e) => {
+  if (!(e.target as HTMLElement).closest('.has-sub')) document.querySelectorAll('[data-subnav-toggle][aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+});
+
 /* -------------------------------------------------------- mobile menu */
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const menu = document.querySelector<HTMLElement>('[data-menu]');

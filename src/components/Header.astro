@@ -14,6 +14,24 @@ const altHref = routeKey ? ROUTES[routeKey][alt] : ROUTES.home[alt];
 const parentOf: Partial<Record<RouteKey, RouteKey>> = { health: 'sectors', pe4a: 'research', energyBank: 'research', pe4aHealthcare: 'solutions', flexingrid: 'solutions' };
 const activeKey = routeKey ? parentOf[routeKey] ?? routeKey : undefined;
 
+const fr = lang === 'fr';
+type Sub = { key: RouteKey; label: string; hint?: string; hash?: string };
+const subs: Partial<Record<RouteKey, Sub[]>> = {
+  solutions: [
+    { key: 'pe4aHealthcare', label: 'PE4A® Healthcare', hint: fr ? 'Stress test énergétique et thermique des hôpitaux' : 'Energy and thermal stress test for hospitals' },
+    { key: 'flexingrid', label: 'FlexinGrid®', hint: fr ? 'Stress test de flexibilité et de capacité' : 'Flexibility and capacity stress test' },
+    { key: 'solutions', label: fr ? 'Les sept domaines d’intervention' : 'All seven solution areas' },
+  ],
+  sectors: [
+    { key: 'health', label: fr ? 'Santé et infrastructures critiques' : 'Healthcare and critical infrastructure' },
+    { key: 'sectors', label: fr ? 'Industrie, collectivités, immobilier, énergie' : 'Industry, public sector, real estate, energy' },
+  ],
+  research: [
+    { key: 'pe4a', label: fr ? 'PE4A, laboratoire commun' : 'PE4A joint laboratory' },
+    { key: 'energyBank', label: 'Banque de l’énergie®' },
+    { key: 'research', label: fr ? 'Tous les projets de recherche' : 'All research projects' },
+  ],
+};
 const links: { key: RouteKey; label: string }[] = [
   { key: 'solutions', label: ui.nav.solutions },
   { key: 'sectors', label: ui.nav.sectors },
@@ -31,11 +49,29 @@ const showCes = CES.mode !== 'off';
 
     <nav class="site-nav" aria-label={ui.mainNav}>
       <ul role="list" class="site-nav__list">
-        {links.map((l) => (
-          <li>
-            <a class="site-nav__link" href={ROUTES[l.key][lang]} aria-current={activeKey === l.key ? 'page' : undefined}>{l.label}</a>
-          </li>
-        ))}
+        {links.map((l) => {
+          const sub = subs[l.key];
+          return (
+            <li class:list={[{ 'has-sub': sub }]}>
+              <a class="site-nav__link" href={ROUTES[l.key][lang]} aria-current={activeKey === l.key ? 'page' : undefined}>{l.label}</a>
+              {sub && (
+                <Fragment>
+                  <button type="button" class="subnav__toggle" aria-expanded="false" aria-controls={`sub-${l.key}`} data-subnav-toggle>
+                    <span class="visually-hidden">{fr ? `Sous-menu ${l.label}` : `${l.label} submenu`}</span>
+                    <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+                  </button>
+                  <div class="subnav" id={`sub-${l.key}`}>
+                    <ul role="list">
+                      {sub.map((x) => (
+                        <li><a href={ROUTES[x.key][lang]} aria-current={routeKey === x.key ? 'page' : undefined}><span class="subnav__l">{x.label}</span>{x.hint && <span class="subnav__h">{x.hint}</span>}</a></li>
+                      ))}
+                    </ul>
+                  </div>
+                </Fragment>
+              )}
+            </li>
+          );
+        })}
         {showCes && (
           <li>
             <a class="site-nav__link site-nav__ces" href={ROUTES.ces[lang]} aria-current={activeKey === 'ces' ? 'page' : undefined}>
@@ -65,7 +101,14 @@ const showCes = CES.mode !== 'off';
       <ul role="list" class="mobile-menu__list">
         <li><a href={ROUTES.home[lang]} aria-current={activeKey === 'home' ? 'page' : undefined}>{ui.nav.home}</a></li>
         {links.map((l) => (
-          <li><a href={ROUTES[l.key][lang]} aria-current={activeKey === l.key ? 'page' : undefined}>{l.label}</a></li>
+          <li>
+            <a href={ROUTES[l.key][lang]} aria-current={activeKey === l.key ? 'page' : undefined}>{l.label}</a>
+            {subs[l.key] && (
+              <ul role="list" class="mobile-menu__sub">
+                {subs[l.key]!.filter((x) => x.key !== l.key).map((x) => <li><a href={ROUTES[x.key][lang]} aria-current={routeKey === x.key ? 'page' : undefined}>{x.label}</a></li>)}
+              </ul>
+            )}
+          </li>
         ))}
         <li><a href={ROUTES.contact[lang]} aria-current={activeKey === 'contact' ? 'page' : undefined}>{ui.nav.contact}</a></li>
       </ul>
