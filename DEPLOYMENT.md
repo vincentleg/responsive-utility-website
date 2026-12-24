@@ -5,7 +5,8 @@
 - Projet Vercel : `responsive-utility-website` (compte vincentleg, offre Hobby), créé le 24/12/2026 et déployé depuis la ligne de commande.
 - URL : https://responsive-utility-website.vercel.app (non indexée, aucun domaine personnalisé, aucune variable d'environnement).
 - Le dépôt GitHub n'est pas encore relié au projet : pour des déploiements automatiques à chaque commit, Vercel → Project → Settings → Git → Connect `vincentleg/responsive-utility-website`.
-- **Phase 3** : la branche `phase-3-premium-optimization` est déployée en **prévisualisation** (`vercel deploy`, sans `--prod`). L'URL principale du projet continue de servir la version de fin de phase 2 (tag `phase2-final`), conservée comme version restaurable. Pour promouvoir la phase 3 après validation : `vercel promote <url-de-prévisualisation>` ou « Promote to Production » dans le tableau de bord.
+- **Phase 3** : la branche `phase-3-premium-optimization` est déployée en production sur https://responsive-utility-website.vercel.app (accès public, toujours `noindex`). Les déploiements précédents restent disponibles. Pour revenir à la fin de phase 2 : `vercel rollback https://responsive-utility-website-nlrw59l8m-vincentleg.vercel.app`, ou « Instant Rollback » dans le tableau de bord. Le code correspondant est conservé par le tag `phase2-final`.
+- Les déploiements de prévisualisation (`*-vincentleg.vercel.app`) restent protégés par l'authentification Vercel. Un secret de contournement créé automatiquement par `vercel curl` pendant les tests a été révoqué le 24/12/2026 : aucun secret actif.
 
 ## Architecture phase 2 : trois expériences, un seul domaine
 
