@@ -60,7 +60,7 @@ const ui = t(lang);
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    padding-block: calc(var(--header-h) + clamp(32px, 6vw, 80px)) clamp(64px, 8vw, 120px);
+    padding-block: calc(var(--header-h) + clamp(28px, 4vw, 56px)) clamp(40px, 5vw, 72px);
     background:
       radial-gradient(900px 700px at 78% 30%, rgba(0, 143, 136, 0.28), transparent 62%),
       radial-gradient(700px 500px at 0% 100%, rgba(95, 159, 211, 0.12), transparent 60%),
@@ -109,7 +109,7 @@ const ui = t(lang);
 
   @media (min-width: 1000px) {
     .hero { min-block-size: min(100vh, 980px); display: flex; align-items: center; }
-    .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: clamp(40px, 5vw, 88px); inline-size: 100%; }
+    .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: clamp(28px, 3.5vw, 48px); inline-size: 100%; }
     .hero__visual { block-size: min(72vh, 680px); }
   }
 </style>

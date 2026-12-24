@@ -144,7 +144,7 @@ const programLinks = [ROUTES.pe4a[lang], ROUTES.flexingrid[lang], ROUTES.energyB
     </div>
   </section>
 
-  <Partners lang={lang} note={fr ? 'Rôles : UPJV, partenaire académique du LabCom PE4A ; CHU Amiens-Picardie, partenaire de PE4A Santé ; Région Hauts-de-France et Union européenne (FEDER), financeurs ; Gazelec, partenaire de R&D de FlexinGrid®.' : 'Roles: UPJV, academic partner of LabCom PE4A; CHU Amiens-Picardie, partner of PE4A Santé; Hauts-de-France Region and European Union (ERDF), funders; Gazelec, R&D partner of FlexinGrid®.'} />
+  <Partners lang={lang} />
 
   <section class="section section--tight section--white">
     <div class="container inv">
@@ -163,7 +163,7 @@ const programLinks = [ROUTES.pe4a[lang], ROUTES.flexingrid[lang], ROUTES.energyB
   .sci-hero__media { position: absolute; inset: 0; }
   .sci-hero__media :global(.photo) { block-size: 100%; }
   .sci-hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 24, 32, 0.55) 0%, rgba(3, 24, 32, 0.35) 35%, rgba(3, 24, 32, 0.95) 100%); }
-  .sci-hero__copy { position: relative; padding-block: calc(var(--header-h) + 120px) clamp(48px, 7vw, 96px); }
+  .sci-hero__copy { position: relative; padding-block: calc(var(--header-h) + clamp(48px, 7vw, 96px)) clamp(32px, 4vw, 56px); }
   .sci-hero__copy :global(h1) { margin-block: 18px; max-inline-size: 18ch; }
   .sci-hero__copy .lead { max-inline-size: 60ch; }
 
@@ -184,11 +184,11 @@ const programLinks = [ROUTES.pe4a[lang], ROUTES.flexingrid[lang], ROUTES.energyB
 
   :global(.pe4a__h) { margin-block: 18px 12px; }
   .pe4a__sub { color: var(--teal-700); }
-  .gal { margin-block-start: clamp(40px, 5vw, 72px); }
+  .gal { margin-block-start: clamp(24px, 3vw, 44px); }
   .chu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-block-start: 40px; padding: 24px 28px; background: var(--off-white); border-inline-start: 3px solid var(--teal-600); }
   .chu p { max-inline-size: 70ch; }
 
-  .quote__t { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.6rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+  .quote__t { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2.1rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
   .quote__by { margin-block-start: 28px; color: var(--steel-300); }
   .quote__by strong { color: var(--mint-400); }
 

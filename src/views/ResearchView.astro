@@ -123,17 +123,17 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
   .principles__list dd { color: var(--ink-soft); }
   @media (min-width: 900px) { .principles__list { grid-template-columns: repeat(3, 1fr); } }
 
-  .proj__grid { display: grid; gap: 32px clamp(48px, 6vw, 96px); align-items: start; }
+  .proj__grid { display: grid; gap: 32px clamp(32px, 4vw, 56px); align-items: start; }
   .proj__status { color: var(--teal-700); }
   .on-dark .proj__status { color: var(--mint-400); }
-  .proj__big { margin-block-start: 16px; font-family: var(--font-display); font-weight: 800; font-size: clamp(4rem, 2rem + 9vw, 10rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--navy-900); }
-  .proj__big--sm { font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .proj__big { margin-block-start: 16px; font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 2rem + 4.5vw, 6rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--navy-900); }
+  .proj__big--sm { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); line-height: 0.95; letter-spacing: -0.04em; }
   .proj__body > * + * { margin-block-start: 22px; }
   .proj__body :global(h2) { max-inline-size: 20ch; }
   .proj__full { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--mint-300); margin-block-start: 8px !important; }
   .proj__full--ink { color: var(--teal-700); }
   .proj :global(.proj__name) { color: var(--white); }
-  .proj__split { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .proj__split { display: grid; gap: clamp(28px, 3.5vw, 52px); align-items: center; }
   .proj__media { aspect-ratio: 4 / 3; }
   .proj__media :global(.photo) { block-size: 100%; }
   @media (min-width: 1000px) {
@@ -145,7 +145,7 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
   .partners__inner > p { max-inline-size: 860px; }
   .partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; margin-block-start: 24px; }
   .partner-logos img { max-block-size: 56px; inline-size: auto; max-inline-size: 170px; object-fit: contain; }
-  .pe4a-photos { display: grid; gap: 12px; margin-block-start: clamp(40px, 5vw, 72px); grid-template-columns: 1fr 1fr; }
+  .pe4a-photos { display: grid; gap: 12px; margin-block-start: clamp(24px, 3vw, 44px); grid-template-columns: 1fr 1fr; }
   .pe4a-photos figure { margin: 0; }
   .pe4a-photos figure:first-child { grid-column: 1 / -1; }
   .pe4a-photos :global(.photo) { aspect-ratio: 4 / 3; }

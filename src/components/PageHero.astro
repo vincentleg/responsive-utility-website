@@ -43,14 +43,14 @@ const { lang, eyebrow, title, lead, crumbs, image, imageAlt = '', imagePosition,
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    padding-block: calc(var(--header-h) + clamp(40px, 6vw, 72px)) clamp(64px, 9vw, 128px);
+    padding-block: calc(var(--header-h) + clamp(28px, 4vw, 52px)) clamp(40px, 5vw, 72px);
     background:
       radial-gradient(1200px 600px at 85% 0%, rgba(0, 143, 136, 0.22), transparent 60%),
       var(--navy-950);
   }
-  .page-hero--compact { padding-block-end: clamp(48px, 6vw, 80px); }
+  .page-hero--compact { padding-block-end: clamp(28px, 3.5vw, 48px); }
   .page-hero :global(.page-hero__iso) { position: absolute; inset: 0; z-index: -1; opacity: 0.28; }
-  .page-hero__inner { position: relative; display: grid; gap: clamp(36px, 6vw, 72px); }
+  .page-hero__inner { position: relative; display: grid; gap: clamp(24px, 3vw, 44px); }
   .page-hero__text { max-inline-size: 920px; }
   .page-hero__text > * + * { margin-block-start: 24px; }
   .page-hero :global(.page-hero__title) { font-size: var(--fs-h1); color: var(--white); }
