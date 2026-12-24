@@ -53,14 +53,16 @@ Les images NASA ne sont pas soumises au droit d'auteur aux États-Unis ([NASA Me
 
 Source : microsite CES de Responsive Utility (https://ru-ces-sketch-48de29.netlify.app/ces/), ressources transmises par l'entreprise pour être réutilisées sur son site. Propriété de Responsive Utility. Recompressées en JPEG 2000 px max, puis AVIF/WebP au build.
 
-| Fichier (`src/assets/photos/ru/`) | Sujet | Usages | Statut |
+| Fichier (`src/assets/photos/ru/`) | Sujet | Emplacements (phase 3) | Statut |
 | --- | --- | --- | --- |
-| team-lab.jpg | Équipe de recherche dans le laboratoire (banc d'essai, Flavie Lorre au premier plan) | Hero Science & équipe CES, accueil (recherche), Recherche (PE4A), CES accueil | Consentement à l'image des personnes à confirmer |
-| seminar-hospital-estate.jpg | Présentation « Préparer le patrimoine du CHU Amiens-Picardie » au laboratoire | Galerie Science & équipe, Recherche (PE4A) | Idem ; accord du CHU sur la diapositive visible à confirmer |
-| chu-switchgear-visit.jpg | Visite d'un local électrique (TGBT) | Galerie Science & équipe, À propos | Lieu à confirmer, accord de l'établissement à confirmer |
-| generator-room.jpg | Visite d'un groupe électrogène | Galerie Science & équipe, Recherche, page PE4A® Healthcare | Idem |
-| team-meeting.jpg | Réunion d'équipe | Galerie Science & équipe, À propos | Consentement à confirmer |
-| heat-check-demo.jpg | Démonstration de Heat Check devant un public | Bloc Heat Check (CES, institutionnel), À propos | Consentement à confirmer |
+| team-lab.jpg | Équipe de recherche dans le laboratoire, banc d'essai | Accueil (recherche), Recherche (PE4A), Actualités (lancement PE4A), CES accueil, CES Science & équipe (hero), pages sectorielles CES, kit presse | Consentement à l'image des personnes à confirmer |
+| seminar-hospital-estate.jpg | Présentation scientifique au laboratoire (diapositive sur un parc hospitalier) | À propos (expertises), Recherche, galerie CES Science & équipe | Idem ; accord sur la diapositive visible à confirmer. Les textes alternatifs ne nomment pas l'établissement |
+| chu-switchgear-visit.jpg | Visite d'un local électrique (TGBT) | PE4A® Healthcare, À propos, galerie CES, kit presse | Lieu non confirmé : légendes et textes alternatifs neutres (« un local électrique ») |
+| generator-room.jpg | Visite d'un groupe électrogène | Secteurs (santé), Recherche, galerie CES, kit presse | Idem (« un local technique ») |
+| team-meeting.jpg | Réunion d'équipe | Accueil (entreprise et équipe, à la place du monogramme), À propos, galerie CES | Consentement à confirmer |
+| heat-check-demo.jpg | Démonstration de Heat Check devant un public | Bloc Heat Check (CES et institutionnel), Actualités (VivaTech), À propos, kit presse | Consentement à confirmer |
+
+Nombre de photos authentiques visibles par page (mesure automatique, phase 2 → phase 3) : accueil 1 → 5, Actualités 0 → 2, À propos 3 → 4, Secteurs 0 → 1 ; Science & équipe 6 et Recherche 3 inchangés.
 
 Aucune photo n'a été extraite de LinkedIn (accès restreint, non contourné). Aucun portrait officiel de Flavie Lorre n'était disponible en fichier autorisé : le kit presse ne publie pas de portrait.
 
@@ -75,6 +77,13 @@ Utilisées **uniquement comme sources d'information**. Aucun PDF, aucune image d
 ## Visualisations originales (phase 2)
 
 Créées dans ce dépôt, en SVG/CSS animé, sans code issu des applications Responsive Utility : balayage thermique avec comparateur (`components/ces/ThermalScan.astro`), courbes de charge et de température (`PlatformChart`), livrables sectoriels (`DeliverableVisual`), méthode en quatre étapes (`MethodSteps`), coupe d'hôpital pendant le scénario canicule et coupure (`components/offers/HospitalScenario.astro`), territoire énergétique (`FlexTerritory`) et graphique production/demande (`FlexChart`). Toutes signalées comme illustratives, sans données réelles.
+
+## Phase 3 : recherche de nouvelles photographies
+
+- Site historique responsiveutility.com : les visuels portent des noms de fichiers de type « prompt » et ont l'aspect d'images générées par IA. **Non réutilisés**, car ils ne montrent pas de réalité de l'entreprise.
+- LinkedIn (vue publique) : des photos d'événements existent (VivaTech 2026, annonce CES). Elles ne sont pas téléchargées : droits non établis et accès restreint. À demander en fichiers originaux (VALIDATION.md).
+- UPJV, page de lancement de PE4A : pas de photo réutilisable sous licence identifiée.
+- Aucune image générée ne représente une personne, un portrait, une installation ou une réalisation.
 
 ## Non utilisés volontairement
 
