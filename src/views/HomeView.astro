@@ -295,7 +295,7 @@ const cesPast = CES.mode === 'past';
   .approach-sec :global(.approach-sec__iso) { position: absolute; inset: 0; z-index: -1; opacity: 0.14; }
   .approach-sec__head { display: grid; gap: 22px; max-inline-size: 820px; }
   .approach-sec :global(.approach-sec__title) { color: var(--white); }
-  .approach-sec__diagram { margin-block: clamp(32px, 4vw, 56px); padding: clamp(20px, 3vw, 48px); border: 1px solid var(--line-dark); background: rgba(8, 28, 44, 0.6); }
+  .approach-sec__diagram { margin-block: clamp(24px, 4vw, 56px); padding: clamp(12px, 3vw, 48px); border: 1px solid var(--line-dark); background: rgba(8, 28, 44, 0.6); }
   .steps-wrap { position: relative; }
   .steps { display: grid; gap: 36px; }
   .steps__line { display: none; }
@@ -373,6 +373,7 @@ const cesPast = CES.mode === 'past';
   .compare { margin-block-start: clamp(32px, 4vw, 56px); }
   .compare__t { margin-block-end: 18px; max-inline-size: 36ch; }
   .compare__table { inline-size: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  @media (max-width: 600px) { .compare__table { font-size: 0.9rem; } .compare__table td, .compare__table th { padding: 10px; } }
   .compare__table th { padding: 12px 16px; text-align: start; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); border-block-end: 1px solid var(--line-strong, var(--line)); }
   .compare__table th + th { color: var(--teal-700); }
   .compare__table td { padding: 14px 16px; vertical-align: top; border-block-end: 1px solid var(--line); color: var(--ink-soft); inline-size: 50%; }

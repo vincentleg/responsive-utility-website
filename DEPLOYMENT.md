@@ -5,6 +5,7 @@
 - Projet Vercel : `responsive-utility-website` (compte vincentleg, offre Hobby), créé le 24/12/2026 et déployé depuis la ligne de commande.
 - URL : https://responsive-utility-website.vercel.app (non indexée, aucun domaine personnalisé, aucune variable d'environnement).
 - Le dépôt GitHub n'est pas encore relié au projet : pour des déploiements automatiques à chaque commit, Vercel → Project → Settings → Git → Connect `vincentleg/responsive-utility-website`.
+- **Phase 3** : la branche `phase-3-premium-optimization` est déployée en **prévisualisation** (`vercel deploy`, sans `--prod`). L'URL principale du projet continue de servir la version de fin de phase 2 (tag `phase2-final`), conservée comme version restaurable. Pour promouvoir la phase 3 après validation : `vercel promote <url-de-prévisualisation>` ou « Promote to Production » dans le tableau de bord.
 
 ## Architecture phase 2 : trois expériences, un seul domaine
 
@@ -79,8 +80,9 @@ La vérification du domaine expéditeur ajoute des enregistrements DNS (SPF/DKIM
 | `/actualites/` | `/fr/actualites/` |
 | `/contact/` | `/fr/contact/` |
 | `/feed/*` | `/fr/actualites/` |
-| `/ces` | `/en/ces-2027/` (302, URL courte du QR code) |
-| `/fr/ces` | `/fr/ces-2027/` (302) |
+| `/ces` | `/ces/` (microsite CES, URL courte du QR code) |
+| `/en/ces-2027/` | `/ces/` |
+| `/fr/ces-2027/`, `/fr/ces/` | `/ces/fr/` |
 
 Avant la bascule : exporter la liste complète des URL indexées de l'ancien site (Search Console, ou `site:responsiveutility.com`) et compléter les redirections, notamment les articles WordPress éventuels et les pièces jointes.
 
@@ -88,7 +90,8 @@ Avant la bascule : exporter la liste complète des URL indexées de l'ancien sit
 
 - Balises `canonical` et `hreflang` (fr, en, x-default) sur toutes les pages.
 - `sitemap.xml` bilingue avec alternates hreflang.
-- Données structurées : Organization, WebSite, BreadcrumbList, Service (Solutions), ResearchProject (PE4A), Person (fondatrice), ExhibitionEvent (CES), ContactPage.
+- Données structurées : Organization, WebSite, BreadcrumbList, Service (Solutions, PE4A® Healthcare, FlexinGrid®), ResearchProject (PE4A), Person (fondatrice), Event (CES), NewsArticle (une par actualité, avec date et source), ContactPage. Aucun champ inventé.
+- `llms.txt` : résumé factuel du site pour les assistants IA, généré depuis les contenus. Il n'offre aucune garantie de visibilité.
 - Titres et descriptions uniques par page et par langue.
 - Open Graph et Twitter Cards.
 
@@ -96,6 +99,18 @@ Avant la bascule : exporter la liste complète des URL indexées de l'ancien sit
 
 - Surveiller les erreurs 404 dans Search Console et ajouter les redirections manquantes.
 - Mettre à jour l'URL du site sur LinkedIn, Business France, l'UPJV, SHE Changes Climate.
+
+### Vérification locale des deux configurations (phase 3)
+
+| | Prévisualisation (défaut) | Production (`SITE_INDEXABLE=true`) |
+| --- | --- | --- |
+| `<meta name="robots">` | `noindex, nofollow` | `index, follow, max-image-preview:large` |
+| `robots.txt` | `Disallow: /` | `Allow: /`, `Disallow: /api/`, lien vers le sitemap |
+| Canonical / hreflang | absolus sur `https://www.responsiveutility.com` | idem |
+| `sitemap.xml` | 44 URL avec alternates fr/en/x-default | idem |
+| `X-Robots-Tag` | ajouté sur `*.vercel.app` et `/ces/demo/*` | ajouté seulement sur `/ces/demo/*` (domaine officiel) |
+
+Commande : `SITE_INDEXABLE=true npm run build`, puis inspecter `.vercel/output/static`. Ne jamais définir cette variable pour l'environnement Preview.
 
 ## 5. Après le CES
 

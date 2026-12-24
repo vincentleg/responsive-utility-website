@@ -36,9 +36,10 @@ npm run build
 cd .vercel/output/static && python3 -m http.server 4321 &   # sert la version statique
 cd -
 QA_SHOTS=1 npm run test:e2e
+QA_BROWSER=firefox QA_WIDTHS=390,1440 npm run test:e2e   # ou webkit
 ```
 
-Le script lit le `sitemap.xml`, ouvre chaque page dans les deux langues à 320, 375, 390, 430, 768, 1024, 1440 et 1920 px et contrôle : débordement horizontal, erreurs JavaScript et console, ressources en échec, images cassées, éléments restés invisibles, nombre de H1, attributs `alt`, sélecteur de langue, menu mobile, liens internes. Résultats dans `qa/qa-results.json`, captures dans `qa/screenshots/` (non versionnées).
+Le script lit le `sitemap.xml`, ouvre chaque page dans les deux langues aux largeurs de `QA_WIDTHS` (par défaut 320 à 1920 px), avec Chromium, Firefox ou WebKit (`QA_BROWSER`), et contrôle : débordement horizontal, erreurs JavaScript et console, ressources en échec, images cassées, éléments restés invisibles, nombre de H1, attributs `alt`, sélecteur de langue, menu mobile, liens internes. Résultats dans `qa/qa-results.json`, captures dans `qa/screenshots/` (non versionnées).
 
 ## Organisation
 
