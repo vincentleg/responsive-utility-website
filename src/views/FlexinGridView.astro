@@ -95,6 +95,16 @@ const mechGlyph = [
     </div>
   </section>
 
+  <section class="section section--paper" aria-labelledby="why-h">
+    <div class="container">
+      <div class="ces-head"><SplitTitle text={f.whyTitle} id="why-h" /></div>
+      <dl class="why">{f.why.map((w, i) => <div data-reveal style={`--delay:${i * 0.08}s`}><dt>{w.t}</dt><dd>{w.d}</dd></div>)}</dl>
+      <p class="caption why__note">{f.whyNote}</p>
+      <h3 class="cases__h">{f.casesTitle}</h3>
+      <ul class="cases" role="list">{f.cases.map((c) => <li data-reveal><h4>{c.t}</h4><p>{c.d}</p></li>)}</ul>
+    </div>
+  </section>
+
   <section class="section section--light" aria-labelledby="fdel-h">
     <div class="container ces-split ces-split--top">
       <div>
@@ -125,6 +135,17 @@ const mechGlyph = [
   <CtaBand lang={lang} title={f.finalTitle} text={f.lead} button={f.cta} href={ctaHref} />
 </Base>
 <style>
+  .why { display: grid; gap: 20px 40px; }
+  .why div { display: grid; gap: 6px; padding-block-start: 16px; border-block-start: 2px solid var(--teal-600); }
+  .why dt { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+  .why dd { color: var(--ink-soft); }
+  .why__note { margin-block-start: 16px; }
+  .cases__h { margin-block: clamp(28px, 3.5vw, 44px) 14px; font-size: var(--fs-h3); }
+  .cases { display: grid; gap: 0 40px; border-block-start: 1px solid var(--line-strong); }
+  .cases li { display: grid; gap: 4px; padding-block: 16px; border-block-end: 1px solid var(--line); }
+  .cases h4 { font-size: 1.05rem; }
+  .cases p { color: var(--ink-soft); font-size: 0.96rem; }
+  @media (min-width: 900px) { .why, .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .tech { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 28px !important; }
   .tech li { padding: 6px 12px; border: 1px solid var(--line-dark-strong); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mint-300); }
   .status { padding-inline-start: 18px; border-inline-start: 3px solid var(--teal-600); color: var(--ink-soft); }

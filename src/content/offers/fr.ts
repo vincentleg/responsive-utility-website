@@ -143,6 +143,19 @@ export const offersFr: OffersContent = {
       { t: 'Autonomie énergétique', d: 'La part des besoins énergétiques que la production locale pourrait couvrir.' },
       { t: 'Renouvelables locales', d: 'Les périodes où la production solaire, éolienne ou issue du biogaz pourrait être mieux valorisée sur place.' },
     ],
+    whyTitle: 'Pourquoi déplacer les consommations compte autant que produire des renouvelables',
+    why: [
+      { t: 'Avancer', d: 'Démarrer plus tôt, pendant que le soleil brille : préchauffer l’eau, prérefroidir un bâtiment, recharger véhicules ou batteries à midi.' },
+      { t: 'Différer', d: 'Reporter ce qui peut attendre après la pointe du soir : certaines étapes de procédé, les recharges non urgentes, le remplissage du stockage.' },
+      { t: 'Réduire', d: 'Abaisser une consigne ou suspendre brièvement une charge non critique pendant la pointe, dans les limites de confort et de production convenues.' },
+    ],
+    whyNote: 'L’intérêt de chaque déplacement dépend du site : le stress test le quantifie avec des plages d’incertitude, sans supposer d’économie fixe.',
+    casesTitle: 'Où cela s’applique',
+    cases: [
+      { t: 'Territoires et communautés énergétiques', d: 'Faire coïncider la demande des bâtiments publics, des logements et des bornes avec le solaire, l’éolien ou le biogaz locaux, et mesurer l’autonomie réaliste.' },
+      { t: 'Réseaux locaux', d: 'Repérer où la flexibilité pourrait soulager un départ ou un poste contraint, et la comparer au coût et au délai d’un renforcement.' },
+      { t: 'Sites industriels', d: 'Vérifier si un projet d’électrification tient dans le raccordement actuel, et quelles charges de procédé ou d’utilités peuvent se déplacer sans affecter la production.' },
+    ],
     deliverTitle: 'Ce que reçoit le site',
     deliverables: [
       { t: 'Un profil de flexibilité énergétique du site', d: 'Quelles charges peuvent être déplacées, quand, dans quelle mesure et sous quelles contraintes.' },

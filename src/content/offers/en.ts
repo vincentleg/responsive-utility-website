@@ -141,6 +141,19 @@ export const offersEn = {
       { t: 'Energy autonomy', d: 'What share of the energy needs local production could cover.' },
       { t: 'Local renewables', d: 'When solar, wind or biogas production could be put to better use on site.' },
     ],
+    whyTitle: 'Why moving consumption matters as much as producing renewables',
+    why: [
+      { t: 'Advance', d: 'Start a load earlier, while the sun is shining: pre-heat water, pre-cool a building, charge vehicles or batteries at midday.' },
+      { t: 'Defer', d: 'Postpone what can wait until the evening peak has passed: some process steps, non-urgent charging, storage refills.' },
+      { t: 'Reduce', d: 'Lower a setpoint or pause a non-critical load for a short time during the peak, within agreed comfort and production limits.' },
+    ],
+    whyNote: 'The value of each move depends on the site: the stress test quantifies it with ranges, it does not assume a fixed saving.',
+    casesTitle: 'Where it applies',
+    cases: [
+      { t: 'Territories and energy communities', d: 'Match the demand of public buildings, homes and charging points to local solar, wind or biogas, and see how much autonomy is realistic.' },
+      { t: 'Local grids', d: 'Identify where flexibility could relieve a constrained feeder or substation, and compare it with the cost and delay of reinforcement.' },
+      { t: 'Industrial sites', d: 'Check whether electrification projects fit within the current connection, and which process or utility loads can move without affecting output.' },
+    ],
     deliverTitle: 'What the site receives',
     deliverables: [
       { t: 'An energy flexibility profile of the site', d: 'Which loads can move, when, by how much, and under which constraints.' },
