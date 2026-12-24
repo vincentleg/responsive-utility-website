@@ -28,7 +28,7 @@ export const en: Content = {
         'Heatwaves, cooling demand, equipment stress: how predictive AI and energy digital twins help healthcare facilities assess their vulnerabilities before a crisis.',
     },
     research: {
-      title: 'Research & Innovation: PE4A, FlexInGrid, PowerLost, Banque de l’énergie®',
+      title: 'Research & Innovation: PE4A, FlexinGrid®, PowerLost, Banque de l’énergie®',
       description:
         'Applied research on energy flexibility, grid loss detection and energy data intelligence, carried out with academic and industrial partners.',
     },
@@ -55,7 +55,7 @@ export const en: Content = {
     ces: {
       title: 'Meet Responsive Utility at CES 2027, Las Vegas',
       description:
-        'Responsive Utility exhibits at CES 2027, January 6–9, Venetian Expo, Eureka Park, French Pavilion. Hospital resilience, FlexInGrid and energy intelligence.',
+        'Responsive Utility exhibits at CES 2027, January 6–9, Venetian Expo, Eureka Park, French Pavilion. Hospital resilience, FlexinGrid® and energy intelligence.',
     },
     contact: {
       title: 'Contact',
@@ -92,16 +92,16 @@ export const en: Content = {
       eyebrow: 'CES 2027 · Las Vegas',
       title: 'Meet us at CES 2027.',
       text:
-        'From January 6 to 9, 2027, Responsive Utility will be in Las Vegas to present its approach to hospital thermal and energy resilience, together with the FlexInGrid research project.',
+        'From January 6 to 9, 2027, Responsive Utility will be in Las Vegas to present its approach to hospital thermal and energy resilience, together with the FlexinGrid® research project.',
       facts: [
         { k: 'Dates', v: 'January 6–9, 2027' },
         { k: 'Venue', v: 'Venetian Expo, Eureka Park' },
         { k: 'Booth', v: 'French Pavilion, island 60400' },
       ],
-      cta: 'Plan your visit',
+      cta: 'Explore our CES 2027 pages',
       pastTitle: 'Looking back at CES 2027.',
       pastText:
-        'From January 6 to 9, 2027, Responsive Utility presented its approach to hospital resilience and the FlexInGrid project in Las Vegas.',
+        'From January 6 to 9, 2027, Responsive Utility presented its approach to hospital resilience and the FlexinGrid® project in Las Vegas.',
     },
     vision: {
       eyebrow: 'Vision',
@@ -510,15 +510,16 @@ export const en: Content = {
         full: 'Positive Energy For All',
         status: 'Public-private applied research',
         text:
-          'A project between Responsive Utility and Université de Picardie Jules Verne, officially launched on October 13, 2025. It brings together four research units around regional energy autonomy and resilience.',
+          'A project between Responsive Utility and Université de Picardie Jules Verne, officially launched on October 13, 2025. It brings together four research units around regional energy autonomy and resilience. Within PE4A Santé, the laboratory works with CHU Amiens-Picardie on the thermal and energy resilience of hospitals.',
         cta: 'Discover PE4A',
       },
       flexingrid: {
-        name: 'FlexInGrid',
-        full: 'Energy optimization and flexibility',
-        status: 'Research project',
+        name: 'FlexinGrid®',
+        full: 'Energy flexibility and grid capacity',
+        status: 'EU-funded R&D program',
         text:
-          'Carried out with a French university laboratory and an energy company, FlexInGrid aims to optimize the flexibility of energy networks: integrate renewables intelligently, anticipate consumption in real time and make infrastructure management more efficient and more resilient.',
+          'Led by Responsive Utility with Gazelec and Université de Picardie Jules Verne, with ERDF support, FlexinGrid® studies how sites and local grids can match demand to renewable production and to the capacity available: forecasting, peak reduction and load shifting, tested in digital twins before deployment. The program underpins the FlexinGrid® energy flexibility and capacity stress test.',
+        cta: 'Discover FlexinGrid®',
         ces: 'Presented at CES 2027.',
         imageAlt: 'High-voltage transmission towers against a dusk sky',
       },
@@ -532,16 +533,16 @@ export const en: Content = {
       },
       bank: {
         name: 'Banque de l’énergie®',
-        full: 'Energy data platform',
-        status: 'Platform in development',
+        full: 'Energy data and grid emulation platform',
+        status: 'Research platform',
         text:
-          'A cockpit that unifies the energy data of a connected network, integrates renewables and storage, unlocks flexibility and anticipates peaks through modelling. It builds on the VERTPOM smart grid demonstrator.',
+          'A cockpit that unifies the energy data of a connected network, integrates renewables and storage, unlocks flexibility and anticipates peaks through modelling. As a research platform, it emulates a low-voltage electrical grid so that energy management strategies can be tested before they reach a site. It builds on the VERTPOM smart grid demonstrator, and GridFlow, which coordinates generation, demand and storage, is built on it.',
         cta: 'Discover the Banque de l’énergie®',
       },
     },
     partnersTitle: 'Scientific environment',
     partnersText:
-      'Responsive Utility’s projects involve Université de Picardie Jules Verne and its LTI, MIS, CURAPP-ESS and CRP-CPO research units, as part of the PE4A project.',
+      'Responsive Utility’s projects involve Université de Picardie Jules Verne and its LTI, MIS, CURAPP-ESS and CRP-CPO research units, as part of the PE4A project. PE4A Santé involves CHU Amiens-Picardie, and the FlexinGrid® program involves Gazelec. The research is supported by the Hauts-de-France Region and co-funded by the European Union (ERDF).',
   },
 
   pe4a: {
@@ -655,6 +656,8 @@ export const en: Content = {
         'Committed to the energy transition in the Hauts-de-France region, Flavie Lorre founded Responsive Utility, a venture that brings together SMEs, healthcare facilities, public authorities and academic teams to accelerate energy sobriety, resilience and inclusion.',
       p2:
         'From Amiens, she is developing the Banque de l’énergie® and has committed Responsive Utility, alongside Université de Picardie Jules Verne, to the PE4A applied research project.',
+      p3:
+        'Before founding the company, she spent about twenty years at Sanofi in finance roles, including controlling and internal audit. She has been an independent director of LNA Santé, a French healthcare group, since 2017, and chaired the Audencia Alumni board from 2018 to 2025. She is a graduate of Audencia and has also studied at École Polytechnique.',
       award: {
         title: 'Mariannes du Climat',
         text: 'Laureate in the Applied Research and Engineering category, an award presented by SHE Changes Climate France.',
@@ -688,7 +691,7 @@ export const en: Content = {
         dateLabel: 'January 6–9, 2027',
         tag: 'Event',
         title: 'Responsive Utility at CES 2027',
-        text: 'Hospital thermal and energy resilience and the FlexInGrid project: Responsive Utility exhibits in Las Vegas, at Eureka Park, on the French Pavilion.',
+        text: 'Hospital thermal and energy resilience and the FlexinGrid® project: Responsive Utility exhibits in Las Vegas, at Eureka Park, on the French Pavilion.',
         href: 'ces',
       },
       {
@@ -733,71 +736,6 @@ export const en: Content = {
     ],
   },
 
-  /* ---------------------------------------------------------------------- CES */
-  ces: {
-    hero: {
-      eyebrow: 'CES 2027 · Las Vegas',
-      title: 'Meet Responsive Utility at CES 2027.',
-      lead:
-        'From January 6 to 9, 2027, find us at Eureka Park on the French Pavilion to talk about critical infrastructure resilience and energy intelligence.',
-      pastTitle: 'Responsive Utility at CES 2027.',
-      pastLead:
-        'From January 6 to 9, 2027, Responsive Utility exhibited at Eureka Park on the French Pavilion. Let’s keep the conversation going.',
-    },
-    facts: [
-      { k: 'Dates', v: 'January 6–9, 2027' },
-      { k: 'City', v: 'Las Vegas, Nevada' },
-      { k: 'Venue', v: 'Venetian Expo, Level 1, Hall G' },
-      { k: 'Area', v: 'Eureka Park' },
-      { k: 'Booth', v: 'French Pavilion, island 60400' },
-    ],
-    showcase: {
-      eyebrow: 'On show',
-      title: 'What we are presenting.',
-      items: [
-        {
-          t: 'Hospital infrastructure resilience',
-          d: 'Our approach to the thermal and energy vulnerabilities of hospitals during extreme heat, supported by predictive AI and digital twins.',
-          link: 'health',
-        },
-        {
-          t: 'FlexInGrid',
-          d: 'Our research project on energy network flexibility, renewable integration and demand anticipation.',
-          link: 'research',
-        },
-        {
-          t: 'Energy intelligence',
-          d: 'Monitoring, predictive models and control: how to turn energy data into actionable decisions.',
-          link: 'solutions',
-        },
-      ],
-    },
-    ambition: {
-      eyebrow: 'Our ambition',
-      title: 'Opening new collaborations, in France and internationally.',
-      text:
-        'CES is an opportunity to meet infrastructure operators, healthcare players, industrial and technology partners and research teams who share our question: how can we anticipate energy and climate stress rather than simply endure it?',
-    },
-    founder: {
-      title: 'Flavie Lorre will be at the booth.',
-      text: 'Founder of Responsive Utility and laureate of the Mariannes du Climat, she will present the work of the company and its research partners.',
-    },
-    visit: {
-      eyebrow: 'Your visit',
-      title: 'Find the booth.',
-      text:
-        'Eureka Park, the startup area, is located on Level 1 of the Venetian Expo, in Hall G. The French Pavilion, organized by Business France, gathers more than sixty French companies there. Responsive Utility’s exact booth number within island 60400 will be listed here as soon as it is confirmed.',
-      badge: 'CES is a trade-only event: registration is required on ces.tech.',
-      officialSite: 'Official CES website',
-      businessFrance: 'French Pavilion (Business France)',
-    },
-    meet: {
-      title: 'Schedule a meeting.',
-      text: 'Tell us when you are available and what you would like to discuss: we will suggest a time slot at the booth.',
-      button: 'Request a meeting',
-      shortUrl: 'Short link to this page',
-    },
-  },
 
   /* ------------------------------------------------------------------ CONTACT */
   contact: {

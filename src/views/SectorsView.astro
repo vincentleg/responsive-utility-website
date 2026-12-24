@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
+import OffersBand from '../components/OffersBand.astro';
 import Icon from '../components/Icon.astro';
 import SplitTitle from '../components/SplitTitle.astro';
 import { img, IMAGES } from '../lib/images';
@@ -39,6 +40,7 @@ const ui = t(lang);
     </section>
   ))}
 
+  <OffersBand lang={lang} />
   <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.discuss} />
 </Base>
 <style>

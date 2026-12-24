@@ -84,7 +84,7 @@ async function initMotion() {
     // Generic reveal, batched for performance
     const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]').filter((el) => !el.closest('[data-hero]'));
     const above = reveals.filter(inView);
-    gsap.to(above, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.25 });
+    if (above.length) gsap.to(above, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.25 });
     ScrollTrigger.batch(reveals.filter((el) => !above.includes(el)), {
       start: 'top 90%',
       once: true,

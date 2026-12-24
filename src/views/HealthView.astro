@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import DigitalTwin from '../components/DigitalTwin.astro';
 import CtaBand from '../components/CtaBand.astro';
+import OffersBand from '../components/OffersBand.astro';
 import Icon from '../components/Icon.astro';
 import SplitTitle from '../components/SplitTitle.astro';
 import { IMAGES } from '../lib/images';
@@ -99,11 +100,12 @@ const contactHref = `${ROUTES.contact[lang]}?${lang === 'fr' ? 'sujet' : 'subjec
         <p>{h.commitment.text}</p>
       </aside>
       {CES.mode === 'upcoming' && (
-        <a class="link-arrow method__ces" href={ROUTES.ces[lang]} data-reveal>{C.ces.hero.title}<Icon name="arrow" /></a>
+        <a class="link-arrow method__ces" href={ROUTES.cesHealth[lang]} data-reveal>{lang === 'fr' ? 'Notre approche hospitalière au CES 2027' : 'Our hospital approach at CES 2027'}<Icon name="arrow" /></a>
       )}
     </div>
   </section>
 
+  <OffersBand lang={lang} only="pe4a" />
   <CtaBand lang={lang} title={h.cta.title} text={h.cta.text} button={h.cta.button} href={contactHref} />
 </Base>
 <style>

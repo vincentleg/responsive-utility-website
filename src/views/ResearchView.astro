@@ -10,12 +10,14 @@ import { ROUTES, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getContent } from '../content';
 import { CES } from '../config/site';
+import { getCes } from '../content/ces';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const C = getContent(lang);
 const r = C.research;
 const P = r.projects;
 const ui = t(lang);
+const ces = getCes(lang);
 const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
 ---
 <Base lang={lang} routeKey="research" title={C.meta.research.title} description={C.meta.research.description} breadcrumbs={crumbs}>
@@ -44,9 +46,15 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
         <a class="btn" href={ROUTES.pe4a[lang]} data-reveal>{P.pe4a.cta}<Icon name="arrow" /></a>
       </div>
     </div>
+    <div class="container pe4a-photos">
+      <figure data-reveal><Photo src={IMAGES.teamLab} alt={lang === 'fr' ? 'L’équipe de recherche réunie dans un laboratoire, à côté d’armoires d’électronique de puissance' : 'The research team gathered in a lab, next to power-electronics cabinets'} sizes="(min-width: 900px) 50vw, 100vw" widths={[480, 768, 1200]} /></figure>
+      <figure data-reveal><Photo src={IMAGES.seminar} alt={lang === 'fr' ? 'Une personne présente une diapositive sur un parc hospitalier devant un public' : 'A presenter in front of a slide about a hospital estate, with an audience'} sizes="(min-width: 900px) 25vw, 50vw" widths={[480, 768, 1200]} /></figure>
+      <figure data-reveal><Photo src={IMAGES.generator} alt={lang === 'fr' ? 'Deux personnes devant un groupe électrogène dans un local technique' : 'Two people in front of an engine-generator in a mechanical room'} sizes="(min-width: 900px) 25vw, 50vw" widths={[480, 768, 1200]} /></figure>
+      <p class="caption pe4a-photos__cap">{lang === 'fr' ? 'Travaux du LabCom PE4A et de PE4A Santé. Photos : Responsive Utility.' : 'LabCom PE4A and PE4A Santé at work. Photos: Responsive Utility.'}</p>
+    </div>
   </section>
 
-  <!-- FlexInGrid -->
+  <!-- FlexinGrid® -->
   <section class="section section--deep on-dark proj proj--media" id="flexingrid" aria-labelledby="flex-t">
     <div class="container proj__split">
       <div class="proj__media">
@@ -57,9 +65,10 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
         <SplitTitle id="flex-t" text={P.flexingrid.name} class="display proj__name" />
         <p class="proj__full">{P.flexingrid.full}</p>
         <p class="lead" data-reveal>{P.flexingrid.text}</p>
-        {CES.mode !== 'off' && (
-          <a class="link-arrow" href={ROUTES.ces[lang]} data-reveal>{P.flexingrid.ces}<Icon name="arrow" /></a>
-        )}
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--mint" href={ROUTES.flexingrid[lang]}>{P.flexingrid.cta}<Icon name="arrow" /></a>
+          {CES.mode !== 'off' && <a class="link-arrow" href={ROUTES.ces[lang]}>{P.flexingrid.ces}<Icon name="arrow" /></a>}
+        </div>
       </div>
     </div>
   </section>
@@ -99,6 +108,9 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
     <div class="container partners__inner">
       <h2 id="partners-t" class="h3">{r.partnersTitle}</h2>
       <p class="muted">{r.partnersText}</p>
+      <ul class="partner-logos" role="list">
+        {ces.partners.items.map((p) => <li><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>)}
+      </ul>
     </div>
   </section>
 
@@ -129,5 +141,15 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
     .proj__split { grid-template-columns: 1fr 1fr; }
     .proj__split--rev .proj__media { order: 2; }
   }
-  .partners__inner { display: grid; gap: 12px; max-inline-size: 860px; }
+  .partners__inner { display: grid; gap: 12px; }
+  .partners__inner > p { max-inline-size: 860px; }
+  .partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; margin-block-start: 24px; }
+  .partner-logos img { max-block-size: 56px; inline-size: auto; max-inline-size: 170px; object-fit: contain; }
+  .pe4a-photos { display: grid; gap: 12px; margin-block-start: clamp(40px, 5vw, 72px); grid-template-columns: 1fr 1fr; }
+  .pe4a-photos figure { margin: 0; }
+  .pe4a-photos figure:first-child { grid-column: 1 / -1; }
+  .pe4a-photos :global(.photo) { aspect-ratio: 4 / 3; }
+  .pe4a-photos figure:first-child :global(.photo) { aspect-ratio: 16 / 9; }
+  .pe4a-photos__cap { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .pe4a-photos { grid-template-columns: 2fr 1fr 1fr; } .pe4a-photos figure:first-child { grid-column: auto; } .pe4a-photos figure:first-child :global(.photo) { aspect-ratio: 4 / 3; } }
 </style>

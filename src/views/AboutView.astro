@@ -5,6 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import Isolines from '../components/Isolines.astro';
 import SplitTitle from '../components/SplitTitle.astro';
+import Photo from '../components/Photo.astro';
 import { IMAGES } from '../lib/images';
 import { ROUTES, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
@@ -60,6 +61,7 @@ const ld = [{
       <div class="founder-sec__body">
         <p class="lead" data-reveal>{a.founder.p1}</p>
         <p data-reveal>{a.founder.p2}</p>
+        <p data-reveal class="muted">{a.founder.p3}</p>
         <aside class="award" data-reveal>
           <p class="mono">{a.founder.award.title}</p>
           <p>{a.founder.award.text}</p>
@@ -83,6 +85,17 @@ const ld = [{
     </div>
   </section>
 
+  <section class="section section--tight section--paper field" aria-labelledby="field-t">
+    <div class="container">
+      <h2 id="field-t" class="h3 field__h">{lang === 'fr' ? 'Sur le terrain' : 'In the field'}</h2>
+      <div class="field__grid">
+        <figure data-reveal><Photo src={IMAGES.meeting} alt={lang === 'fr' ? 'Huit personnes assises autour d’une table de réunion, souriant à l’appareil' : 'Eight people seated around a meeting table, smiling at the camera'} sizes="(min-width: 900px) 33vw, 100vw" widths={[480, 768, 1200]} /></figure>
+        <figure data-reveal><Photo src={IMAGES.switchgear} alt={lang === 'fr' ? 'Visite du local électrique d’un hôpital' : 'Visiting a hospital electrical switchgear room'} sizes="(min-width: 900px) 33vw, 100vw" widths={[480, 768, 1200]} /></figure>
+        <figure data-reveal><Photo src={IMAGES.demo} alt={lang === 'fr' ? 'Présentation de la démonstration Heat Check devant un public' : 'Presenting the Heat Check demo to an audience'} sizes="(min-width: 900px) 33vw, 100vw" widths={[480, 768, 986]} /></figure>
+      </div>
+      <p class="caption">{lang === 'fr' ? 'Réunions d’équipe, visites techniques et démonstrations. Photos : Responsive Utility.' : 'Team meetings, technical visits and demonstrations. Photos: Responsive Utility.'}</p>
+    </div>
+  </section>
   <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.contact} href={ROUTES.contact[lang]} />
 </Base>
 <style>
@@ -116,4 +129,9 @@ const ld = [{
   .ms__d { color: var(--teal-700); }
   .ms__t { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); line-height: 1.35; }
   @media (min-width: 800px) { .ms__item { grid-template-columns: 180px 1fr; align-items: baseline; } }
+  .field__h { margin-block-end: 24px; }
+  .field__grid { display: grid; gap: 12px; }
+  .field__grid figure { margin: 0; }
+  .field__grid :global(.photo) { aspect-ratio: 4 / 3; }
+  @media (min-width: 900px) { .field__grid { grid-template-columns: repeat(3, 1fr); } }
 </style>

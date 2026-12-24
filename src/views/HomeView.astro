@@ -40,7 +40,10 @@ const cesPast = CES.mode === 'past';
         <dl class="ces-strip__facts" data-reveal>
           {h.ces.facts.map((f) => <div><dt class="mono">{f.k}</dt><dd>{f.v}</dd></div>)}
         </dl>
-        <a class="link-arrow ces-strip__cta" href={ROUTES.ces[lang]} data-reveal>{h.ces.cta}<Icon name="arrow" /></a>
+        <div class="ces-strip__ctas" data-reveal>
+          <a class="btn ces-strip__btn" href={ROUTES.ces[lang]}>{h.ces.cta}<Icon name="arrow" /></a>
+          {!cesPast && <a class="link-arrow ces-strip__cta" href={CES.heatCheckPath}>{lang === 'fr' ? 'Essayer Heat Check, la démonstration interactive' : 'Try Heat Check, the interactive demo'}<Icon name="arrow" /></a>}
+        </div>
       </div>
     </section>
   )}
@@ -164,7 +167,10 @@ const cesPast = CES.mode === 'past';
         <p class="eyebrow" data-reveal>{h.research.eyebrow}</p>
         <SplitTitle id="research-title" text={h.research.title} />
         <p class="lead" data-reveal>{h.research.lead}</p>
-        <Photo src={IMAGES.lab} alt={h.research.imageAlt} reveal sizes="(min-width: 1000px) 38vw, 100vw" class="research__photo" widths={[480, 768, 1080]} />
+        <figure class="research__fig">
+          <Photo src={IMAGES.teamLab} alt={lang === 'fr' ? 'L’équipe de recherche de Responsive Utility et de l’UPJV réunie dans un laboratoire, à côté d’armoires d’électronique de puissance' : 'The Responsive Utility and UPJV research team gathered in a lab, next to power-electronics cabinets'} reveal sizes="(min-width: 1000px) 38vw, 100vw" class="research__photo" widths={[480, 768, 1080, 1200]} />
+          <figcaption class="caption">{lang === 'fr' ? 'L’équipe du LabCom PE4A. Photo : Responsive Utility.' : 'The LabCom PE4A team. Photo: Responsive Utility.'}</figcaption>
+        </figure>
       </div>
       <ul class="projects" role="list">
         {[
@@ -320,7 +326,10 @@ const cesPast = CES.mode === 'past';
   .research__grid { display: grid; gap: clamp(48px, 6vw, 96px); }
   .research__head > * + * { margin-block-start: 22px; }
   .research__head h2 { color: var(--white); max-inline-size: 14ch; }
-  .research__head :global(.research__photo) { aspect-ratio: 16 / 10; margin-block-start: 40px; }
+  .research__fig { margin: 40px 0 0; }
+  .research__head :global(.research__photo) { aspect-ratio: 4 / 3; }
+  .ces-strip__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .ces-strip__btn { --btn-bg: var(--navy-950); --btn-bd: var(--navy-950); }
   .projects { border-block-start: 1px solid var(--line-dark-strong); align-self: start; }
   .project {
     position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: center;
