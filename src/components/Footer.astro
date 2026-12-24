@@ -1,0 +1,84 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Isolines from './Isolines.astro';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { COMPANY, CES } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = t(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer section--deep on-dark">
+  <Isolines class="site-footer__iso" seed={7} density={11} />
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a href={ROUTES.home[lang]} class="site-footer__logo" aria-label="Responsive Utility"><Logo tone="light" id="ft" /></a>
+      <p class="site-footer__tagline">{ui.tagline}</p>
+      <p class="site-footer__about">{ui.footer.about}</p>
+    </div>
+    <nav class="site-footer__col" aria-label={ui.footer.explore}>
+      <p class="mono site-footer__h">{ui.footer.explore}</p>
+      <ul role="list">
+        <li><a href={ROUTES.solutions[lang]}>{ui.nav.solutions}</a></li>
+        <li><a href={ROUTES.sectors[lang]}>{ui.nav.sectors}</a></li>
+        <li><a href={ROUTES.health[lang]}>{lang === 'fr' ? 'Santé et infrastructures critiques' : 'Healthcare and critical infrastructure'}</a></li>
+        <li><a href={ROUTES.research[lang]}>{ui.nav.research}</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__col" aria-label={ui.footer.company}>
+      <p class="mono site-footer__h">{ui.footer.company}</p>
+      <ul role="list">
+        <li><a href={ROUTES.about[lang]}>{ui.nav.about}</a></li>
+        <li><a href={ROUTES.news[lang]}>{ui.nav.news}</a></li>
+        {CES.mode !== 'off' && <li><a href={ROUTES.ces[lang]}>{ui.nav.ces}</a></li>}
+        <li><a href={ROUTES.contact[lang]}>{ui.nav.contact}</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__col">
+      <p class="mono site-footer__h">{ui.footer.follow}</p>
+      <ul role="list">
+        <li><a href={`mailto:${COMPANY.email}`} class="with-icon"><Icon name="mail" />{COMPANY.email}</a></li>
+        <li><a href={COMPANY.linkedin} class="with-icon" rel="noopener" target="_blank"><Icon name="linkedin" />LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© {year} Responsive Utility. {ui.footer.rights}</p>
+    <ul role="list">
+      <li><a href={ROUTES.legal[lang]}>{ui.footer.legal}</a></li>
+      <li><a href={ROUTES.privacy[lang]}>{ui.footer.privacy}</a></li>
+      <li><a href="#main" data-back-top>{ui.cta.backTop}</a></li>
+    </ul>
+  </div>
+</footer>
+<style>
+  .site-footer { position: relative; overflow: hidden; padding-block: clamp(72px, 9vw, 120px) 32px; }
+  .site-footer :global(.site-footer__iso) { position: absolute; inset: 0; opacity: 0.35; pointer-events: none; }
+  .site-footer__inner {
+    position: relative;
+    display: grid; gap: 48px 32px;
+    grid-template-columns: 1fr;
+  }
+  .site-footer__logo { display: inline-flex; font-size: 1rem; text-decoration: none; }
+  .site-footer__tagline { margin-block-start: 28px; font-family: var(--font-display); font-size: clamp(1.3rem, 1rem + 1vw, 1.7rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; max-inline-size: 22ch; color: var(--white); }
+  .site-footer__about { margin-block-start: 16px; max-inline-size: 42ch; color: var(--steel-400); font-size: 0.95rem; }
+  .site-footer__h { color: var(--mint-400); margin-block-end: 18px; }
+  .site-footer__col ul { display: grid; gap: 10px; }
+  .site-footer__col a { color: var(--steel-300); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; overflow-wrap: anywhere; }
+  .site-footer__col a:hover { color: var(--white); }
+  .with-icon { display: inline-flex; align-items: center; gap: 10px; }
+  .with-icon :global(svg) { inline-size: 18px; block-size: 18px; flex: none; }
+  .site-footer__bottom {
+    position: relative;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
+    margin-block-start: 72px; padding-block-start: 24px; border-block-start: 1px solid var(--line-dark);
+    font-size: 0.82rem; color: var(--steel-400);
+  }
+  .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .site-footer__bottom a { color: var(--steel-300); text-decoration: none; }
+  .site-footer__bottom a:hover { color: var(--white); text-decoration: underline; }
+  @media (min-width: 720px) { .site-footer__inner { grid-template-columns: 1fr 1fr; } .site-footer__brand { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .site-footer__inner { grid-template-columns: 2fr 1fr 1fr 1.3fr; } .site-footer__brand { grid-column: auto; } }
+</style>

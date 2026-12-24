@@ -1,0 +1,105 @@
+---
+interface Props { sources: readonly string[]; core: readonly string[]; outputs: readonly string[]; label: string }
+const { sources, core, outputs, label } = Astro.props;
+
+// Horizontal layout (desktop)
+const H = { w: 1000, h: 440 };
+const srcY = (i: number) => 50 + i * ((H.h - 100) / (sources.length - 1));
+const outY = (i: number) => 80 + i * ((H.h - 160) / (outputs.length - 1));
+const coreBox = { x: 380, y: 120, w: 240, h: 200 };
+
+// Vertical layout (mobile)
+const V = { w: 360, h: 720 };
+const srcX = (i: number) => 36 + i * ((V.w - 72) / (sources.length - 1));
+const outX = (i: number) => 54 + i * ((V.w - 108) / (outputs.length - 1));
+const vCore = { x: 40, y: 250, w: 280, h: 170 };
+---
+<figure class="approach" data-diagram>
+  <svg class="approach__h" viewBox={`0 0 ${H.w} ${H.h}`} role="img" aria-label={label}>
+    <g class="flows">
+      {sources.map((_, i) => (
+        <path class="flow" style={`--i:${i}`} d={`M140 ${srcY(i)} C 260 ${srcY(i)}, 280 ${H.h / 2}, ${coreBox.x} ${H.h / 2}`} />
+      ))}
+      {outputs.map((_, i) => (
+        <path class="flow flow--out" style={`--i:${i + 5}`} d={`M${coreBox.x + coreBox.w} ${H.h / 2} C 720 ${H.h / 2}, 740 ${outY(i)}, 850 ${outY(i)}`} />
+      ))}
+    </g>
+    <g class="nodes">
+      {sources.map((s, i) => (
+        <g class="node" style={`--i:${i}`}>
+          <circle cx="140" cy={srcY(i)} r="5" />
+          <text x="122" y={srcY(i) + 5} text-anchor="end">{s}</text>
+        </g>
+      ))}
+      {outputs.map((s, i) => (
+        <g class="node node--out" style={`--i:${i + 6}`}>
+          <circle cx="850" cy={outY(i)} r="5" />
+          <text x="868" y={outY(i) + 5}>{s}</text>
+        </g>
+      ))}
+    </g>
+    <g class="core">
+      <rect x={coreBox.x} y={coreBox.y} width={coreBox.w} height={coreBox.h} />
+      <rect class="core__inner" x={coreBox.x + 14} y={coreBox.y + 14} width={coreBox.w - 28} height={coreBox.h - 28} />
+      <text class="core__t" x={H.w / 2} y={H.h / 2 - 12} text-anchor="middle">{core[0]}</text>
+      <line x1={coreBox.x + 60} x2={coreBox.x + coreBox.w - 60} y1={H.h / 2 + 4} y2={H.h / 2 + 4} />
+      <text class="core__t core__t--2" x={H.w / 2} y={H.h / 2 + 34} text-anchor="middle">{core[1]}</text>
+    </g>
+  </svg>
+
+  <svg class="approach__v" viewBox={`0 0 ${V.w} ${V.h}`} role="img" aria-label={label}>
+    <g class="flows">
+      {sources.map((_, i) => (
+        <path class="flow" style={`--i:${i}`} d={`M${srcX(i)} 90 C ${srcX(i)} 170, ${V.w / 2} 170, ${V.w / 2} ${vCore.y}`} />
+      ))}
+      {outputs.map((_, i) => (
+        <path class="flow flow--out" style={`--i:${i + 5}`} d={`M${V.w / 2} ${vCore.y + vCore.h} C ${V.w / 2} 500, ${outX(i)} 500, ${outX(i)} 580`} />
+      ))}
+    </g>
+    <g class="nodes">
+      {sources.map((s, i) => (
+        <g class="node" style={`--i:${i}`}>
+          <circle cx={srcX(i)} cy="90" r="5" />
+          <text x={srcX(i)} y={i % 2 ? 50 : 70} text-anchor="middle">{s}</text>
+        </g>
+      ))}
+      {outputs.map((s, i) => (
+        <g class="node node--out" style={`--i:${i + 6}`}>
+          <circle cx={outX(i)} cy="580" r="5" />
+          <text x={outX(i)} y={i % 2 ? 630 : 610} text-anchor="middle">{s}</text>
+        </g>
+      ))}
+    </g>
+    <g class="core">
+      <rect x={vCore.x} y={vCore.y} width={vCore.w} height={vCore.h} />
+      <rect class="core__inner" x={vCore.x + 12} y={vCore.y + 12} width={vCore.w - 24} height={vCore.h - 24} />
+      <text class="core__t" x={V.w / 2} y={vCore.y + 72} text-anchor="middle">{core[0]}</text>
+      <line x1={vCore.x + 70} x2={vCore.x + vCore.w - 70} y1={vCore.y + 88} y2={vCore.y + 88} />
+      <text class="core__t core__t--2" x={V.w / 2} y={vCore.y + 120} text-anchor="middle">{core[1]}</text>
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .approach { margin: 0; }
+  .approach svg { inline-size: 100%; block-size: auto; overflow: visible; }
+  .approach__h { display: none; }
+  @media (min-width: 820px) { .approach__h { display: block; } .approach__v { display: none; } }
+
+  .flow { fill: none; stroke: rgba(107, 221, 206, 0.35); stroke-width: 1.2; }
+  .flow--out { stroke: rgba(95, 159, 211, 0.45); }
+  .node circle { fill: var(--navy-950); stroke: var(--mint-400); stroke-width: 1.5; }
+  .node--out circle { stroke: var(--logo-blue); fill: var(--logo-blue); }
+  .node text { fill: var(--steel-300); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .core rect { fill: rgba(0, 143, 136, 0.08); stroke: var(--mint-400); stroke-width: 1.2; }
+  .core .core__inner { fill: none; stroke: rgba(107, 221, 206, 0.3); stroke-dasharray: 4 6; }
+  .core line { stroke: rgba(107, 221, 206, 0.4); }
+  .core__t { fill: var(--white); font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+  .core__t--2 { fill: var(--mint-300); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flow { stroke-dasharray: 6 10; animation: dash 2.6s linear infinite; animation-delay: calc(var(--i) * -0.35s); }
+    .core .core__inner { animation: dash 8s linear infinite; }
+  }
+  @keyframes dash { to { stroke-dashoffset: -64; } }
+</style>

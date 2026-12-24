@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import { ROUTES, type Lang, type RouteKey } from '../i18n/routes';
+import { getContent } from '../content';
+import { CES } from '../config/site';
+interface Props { lang: Lang; limit?: number; headingLevel?: 'h2' | 'h3' }
+const { lang, limit, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const all = getContent(lang).news.items.filter((n) => !(n.href === 'ces' && CES.mode === 'off'));
+const items = limit ? all.slice(0, limit) : all;
+const resolve = (href: string) => (href.startsWith('http') ? href : ROUTES[href as RouteKey][lang]);
+---
+<ul class="news" role="list">
+  {items.map((n) => {
+    const ext = n.href.startsWith('http');
+    return (
+      <li class="news__item" data-reveal>
+        <a class="news__link" href={resolve(n.href)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
+          <span class="news__meta"><span class="mono news__tag">{n.tag}</span><time datetime={n.date}>{n.dateLabel}</time></span>
+          <H class="news__t">{n.title}</H>
+          <p class="news__d">{n.text}</p>
+          <span class="news__go" aria-hidden="true"><Icon name={ext ? 'arrow-up-right' : 'arrow'} /></span>
+          {ext && <span class="visually-hidden">{lang === 'fr' ? '(ouvre un nouvel onglet)' : '(opens in a new tab)'}</span>}
+        </a>
+      </li>
+    );
+  })}
+</ul>
+<style>
+  .news { display: grid; border-block-start: 1px solid var(--line-strong); }
+  @media (min-width: 900px) { .news { grid-template-columns: repeat(3, 1fr); border-block-start: 0; gap: 0; } }
+  .news__link {
+    position: relative; display: grid; gap: 14px; align-content: start; block-size: 100%;
+    padding-block: 28px; border-block-end: 1px solid var(--line-strong); text-decoration: none; color: inherit;
+  }
+  @media (min-width: 900px) {
+    .news__link { padding: 32px 32px 72px 0; border-block-end: 0; border-block-start: 1px solid var(--line-strong); }
+    .news__item + .news__item .news__link { padding-inline-start: 32px; border-inline-start: 1px solid var(--line); }
+  }
+  .news__meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 0.85rem; color: var(--ink-soft); }
+  .news__tag { color: var(--teal-700); }
+  .news__t { font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem); line-height: 1.25; letter-spacing: -0.015em; transition: color 0.3s; }
+  .news__d { color: var(--ink-soft); font-size: 0.96rem; }
+  .news__go { inline-size: 24px; block-size: 24px; color: var(--teal-700); transition: transform 0.35s var(--ease-out); }
+  @media (min-width: 900px) { .news__go { position: absolute; inset-block-end: 28px; } }
+  .news__link:hover .news__t { color: var(--teal-700); }
+  .news__link:hover .news__go { transform: translate(4px, -2px); }
+</style>

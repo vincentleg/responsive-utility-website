@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import Isolines from './Isolines.astro';
+import SplitTitle from './SplitTitle.astro';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { COMPANY } from '../config/site';
+interface Props { lang: Lang; eyebrow?: string; title: string; text: string; button: string; href?: string }
+const { lang, eyebrow, title, text, button, href = ROUTES.contact[lang] } = Astro.props;
+---
+<section class="cta section section--dark on-dark">
+  <Isolines class="cta__iso" seed={21} density={12} animated />
+  <div class="container cta__inner">
+    {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+    <SplitTitle as="h2" text={title} class="cta__title display" />
+    <div class="cta__row">
+      <p class="lead" data-reveal>{text}</p>
+      <div class="cta__actions" data-reveal>
+        <a class="btn btn--mint" href={href}>{button}<Icon name="arrow" /></a>
+        <a class="cta__mail" href={`mailto:${COMPANY.email}`}><Icon name="mail" />{COMPANY.email}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { overflow: hidden; isolation: isolate; background: radial-gradient(800px 500px at 100% 100%, rgba(0, 143, 136, 0.3), transparent 60%), var(--navy-900); }
+  .cta :global(.cta__iso) { position: absolute; inset: 0; z-index: -1; opacity: 0.32; }
+  .cta__inner > * + * { margin-block-start: 28px; }
+  .cta :global(.cta__title) { max-inline-size: 16ch; color: var(--white); font-size: clamp(2.1rem, 1.1rem + 4.2vw, 5rem); }
+  .cta__row { display: grid; gap: 32px; margin-block-start: 40px; }
+  .cta__row .lead { max-inline-size: 52ch; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; }
+  .cta__mail { display: inline-flex; align-items: center; gap: 10px; color: var(--steel-300); text-decoration: none; overflow-wrap: anywhere; }
+  .cta__mail :global(svg) { inline-size: 20px; block-size: 20px; flex: none; }
+  .cta__mail:hover { color: var(--mint-400); }
+  @media (min-width: 1000px) { .cta__row { grid-template-columns: 1fr auto; align-items: end; } }
+</style>

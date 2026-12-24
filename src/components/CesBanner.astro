@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { ROUTES, type Lang, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { CES } from '../config/site';
+interface Props { lang: Lang; routeKey?: RouteKey }
+const { lang, routeKey } = Astro.props;
+const ui = t(lang);
+const show = CES.mode === 'upcoming' && routeKey !== 'ces';
+---
+{show && (
+  <aside class="ces-banner" aria-label={ui.cesBanner.label}>
+    <a class="container ces-banner__inner" href={ROUTES.ces[lang]}>
+      <span class="ces-banner__label">{ui.cesBanner.label}</span>
+      <span class="ces-banner__text">{ui.cesBanner.text}</span>
+      <span class="ces-banner__link">{ui.cesBanner.link}<Icon name="arrow" /></span>
+    </a>
+  </aside>
+)}
+<style>
+  .ces-banner { position: relative; z-index: 101; background: var(--mint-400); color: var(--navy-950); }
+  .ces-banner__inner {
+    display: flex; align-items: center; gap: 10px 18px; min-block-size: 40px; padding-block: 8px;
+    text-decoration: none; font-size: 0.85rem; line-height: 1.35;
+  }
+  .ces-banner__label { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.1em; font-size: 0.74rem; white-space: nowrap; }
+  .ces-banner__text { flex: 1; min-inline-size: 0; }
+  .ces-banner__link { display: none; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+  .ces-banner__link :global(svg) { inline-size: 16px; block-size: 16px; transition: transform 0.3s var(--ease-out); }
+  .ces-banner__inner:hover .ces-banner__link :global(svg) { transform: translateX(4px); }
+  .ces-banner__inner:hover .ces-banner__text { text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 720px) { .ces-banner__link { display: inline-flex; } }
+</style>

@@ -1,0 +1,206 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { ROUTES, otherLang, type Lang, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { CES } from '../config/site';
+
+interface Props { lang: Lang; routeKey?: RouteKey; darkHero?: boolean }
+const { lang, routeKey } = Astro.props;
+const ui = t(lang);
+const alt = otherLang(lang);
+const altHref = routeKey ? ROUTES[routeKey][alt] : ROUTES.home[alt];
+
+const parentOf: Partial<Record<RouteKey, RouteKey>> = { health: 'sectors', pe4a: 'research', energyBank: 'research' };
+const activeKey = routeKey ? parentOf[routeKey] ?? routeKey : undefined;
+
+const links: { key: RouteKey; label: string }[] = [
+  { key: 'solutions', label: ui.nav.solutions },
+  { key: 'sectors', label: ui.nav.sectors },
+  { key: 'research', label: ui.nav.research },
+  { key: 'about', label: ui.nav.about },
+  { key: 'news', label: ui.nav.news },
+];
+const showCes = CES.mode !== 'off';
+---
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href={ROUTES.home[lang]} aria-label={`Responsive Utility, ${ui.nav.home}`}>
+      <Logo tone="light" id="hd" />
+    </a>
+
+    <nav class="site-nav" aria-label={ui.mainNav}>
+      <ul role="list" class="site-nav__list">
+        {links.map((l) => (
+          <li>
+            <a class="site-nav__link" href={ROUTES[l.key][lang]} aria-current={activeKey === l.key ? 'page' : undefined}>{l.label}</a>
+          </li>
+        ))}
+        {showCes && (
+          <li>
+            <a class="site-nav__link site-nav__ces" href={ROUTES.ces[lang]} aria-current={activeKey === 'ces' ? 'page' : undefined}>
+              <span class="pulse" aria-hidden="true"></span>{ui.nav.ces}
+            </a>
+          </li>
+        )}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="lang-switch" href={altHref} hreflang={alt} lang={alt} aria-label={ui.langSwitch}>
+        <span class="lang-switch__cur" aria-hidden="true">{ui.langCurrent}</span>
+        <span class="lang-switch__sep" aria-hidden="true">/</span>
+        <span class="lang-switch__alt" aria-hidden="true">{ui.langShort}</span>
+      </a>
+      <a class="btn btn--mint site-header__cta" href={ROUTES.contact[lang]} aria-current={activeKey === 'contact' ? 'page' : undefined}>{ui.nav.contact}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="menu-toggle__label" data-label-open={ui.menu} data-label-close={ui.close}>{ui.menu}</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <nav class="container mobile-menu__inner" aria-label={ui.mainNav}>
+      <ul role="list" class="mobile-menu__list">
+        <li><a href={ROUTES.home[lang]} aria-current={activeKey === 'home' ? 'page' : undefined}>{ui.nav.home}</a></li>
+        {links.map((l) => (
+          <li><a href={ROUTES[l.key][lang]} aria-current={activeKey === l.key ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+        <li><a href={ROUTES.contact[lang]} aria-current={activeKey === 'contact' ? 'page' : undefined}>{ui.nav.contact}</a></li>
+      </ul>
+      {showCes && (
+        <a class="mobile-menu__ces" href={ROUTES.ces[lang]}>
+          <span class="mono">{ui.cesBanner.label}</span>
+          <span>{ui.cesBanner.text}</span>
+          <Icon name="arrow" />
+        </a>
+      )}
+      <a class="mobile-menu__lang" href={altHref} hreflang={alt} lang={alt}>{ui.langSwitch}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 100;
+    color: var(--off-white);
+    transition: background-color 0.4s var(--ease-out), box-shadow 0.4s, transform 0.45s var(--ease-out);
+  }
+  /* Header overlays the dark hero: pull hero up underneath it */
+  :global(body[data-dark-hero='true']) .site-header { margin-block-end: calc(var(--header-h) * -1); }
+  .site-header.is-scrolled,
+  .site-header.is-open,
+  :global(body[data-dark-hero='false']) .site-header {
+    background: color-mix(in srgb, var(--navy-950) 90%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 1px 0 var(--line-dark);
+  }
+  .site-header.is-hidden { transform: translateY(-100%); }
+  .site-header__inner { display: flex; align-items: center; gap: 24px; block-size: var(--header-h); }
+  .site-header__brand { display: inline-flex; text-decoration: none; font-size: 0.86rem; margin-inline-end: auto; }
+  .site-nav { display: none; }
+  .site-nav__list { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 28px); }
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 8px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--steel-300);
+    transition: color 0.25s;
+    white-space: nowrap;
+  }
+  .site-nav__link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 2px;
+    block-size: 1px;
+    background: var(--mint-400);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .site-nav__link:hover, .site-nav__link[aria-current='page'] { color: var(--white); }
+  .site-nav__link:hover::after, .site-nav__link[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+  .site-nav__ces { color: var(--mint-300); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; }
+  .pulse { position: relative; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--mint-400); }
+  .pulse::after {
+    content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--mint-400);
+    animation: pulse 2.4s var(--ease-out) infinite;
+  }
+  @keyframes pulse { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+
+  .site-header__actions { display: flex; align-items: center; gap: 10px; }
+  .lang-switch {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-block-size: 44px; padding-inline: 10px;
+    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
+    text-decoration: none; color: var(--steel-400);
+  }
+  .lang-switch__cur { color: var(--white); }
+  .lang-switch__sep { opacity: 0.4; }
+  .lang-switch:hover .lang-switch__alt { color: var(--mint-400); }
+  .site-header__cta { display: none; min-block-size: 42px; padding: 0.6rem 1.1rem; font-size: 0.9rem; }
+
+  .menu-toggle {
+    display: inline-flex; align-items: center; gap: 12px;
+    min-block-size: 44px; padding-inline: 12px;
+    border: 1px solid var(--line-dark-strong); border-radius: var(--radius-s);
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em;
+  }
+  @media (max-width: 379px) {
+    .site-header__actions { gap: 6px; }
+    .menu-toggle { padding-inline: 12px; }
+    .menu-toggle__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .site-header__brand :global(svg) { max-inline-size: 150px; }
+  }
+  .menu-toggle__icon { position: relative; inline-size: 18px; block-size: 10px; }
+  .menu-toggle__icon span { position: absolute; inset-inline: 0; block-size: 1.5px; background: currentColor; transition: transform 0.35s var(--ease-out), top 0.35s var(--ease-out); }
+  .menu-toggle__icon span:first-child { top: 0; }
+  .menu-toggle__icon span:last-child { top: 8.5px; }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:first-child { top: 4.25px; transform: rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:last-child { top: 4.25px; transform: rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: var(--navy-950);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu__inner { display: flex; flex-direction: column; gap: 32px; padding-block: 24px 48px; min-block-size: 100%; }
+  .mobile-menu__list { border-block-start: 1px solid var(--line-dark); }
+  .mobile-menu__list a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-block: 16px; border-block-end: 1px solid var(--line-dark);
+    font-family: var(--font-display); font-size: clamp(1.4rem, 6vw, 2rem); font-weight: 650; letter-spacing: -0.02em;
+    text-decoration: none; color: var(--off-white);
+  }
+  .mobile-menu__list a[aria-current='page'] { color: var(--mint-400); }
+  .mobile-menu__ces {
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center;
+    padding: 18px; border: 1px solid var(--line-dark-strong); text-decoration: none; color: var(--off-white);
+  }
+  .mobile-menu__ces .mono { color: var(--mint-400); grid-column: 1; }
+  .mobile-menu__ces span:nth-child(2) { grid-column: 1; font-size: 0.95rem; color: var(--steel-300); }
+  .mobile-menu__ces :global(svg) { grid-column: 2; grid-row: 1 / span 2; inline-size: 22px; color: var(--mint-400); }
+  .mobile-menu__lang { color: var(--steel-300); font-size: 0.95rem; }
+
+  @media (min-width: 640px) { .site-header__cta { display: inline-flex; } }
+  @media (min-width: 1200px) {
+    .site-nav { display: block; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none !important; }
+    .site-header__brand { margin-inline-end: 0; }
+    .site-nav { margin-inline: auto; }
+  }
+</style>

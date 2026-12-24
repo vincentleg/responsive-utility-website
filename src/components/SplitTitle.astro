@@ -1,0 +1,17 @@
+---
+/**
+ * Heading whose words are wrapped so they can rise one by one.
+ * The accessible name is the plain text; the spans are presentational.
+ */
+interface Props { as?: 'h1' | 'h2' | 'h3' | 'p'; text: string; class?: string; id?: string }
+const { as: Tag = 'h2', text, class: cls, id } = Astro.props;
+const words = text.split(' ');
+---
+<Tag class={cls} id={id} data-split aria-label={text}>
+  {words.map((w, i) => (
+    <Fragment><span class="split-line" aria-hidden="true"><span style={`--d:${i}`}>{w}</span></span>{i < words.length - 1 && ' '}</Fragment>
+  ))}
+</Tag>
+<style>
+  [data-split] .split-line { display: inline-block; vertical-align: top; }
+</style>

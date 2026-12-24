@@ -1,0 +1,140 @@
+---
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CesBanner from '../components/CesBanner.astro';
+import { ROUTES, type Lang, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { SITE_URL, INDEXABLE, COMPANY } from '../config/site';
+import ogDefault from '../assets/og/og-default.jpg';
+
+interface Crumb { name: string; key: RouteKey }
+interface Props {
+  lang: Lang;
+  routeKey?: RouteKey;
+  title: string;
+  description: string;
+  /** Absolute or root-relative image for social sharing. */
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: Crumb[];
+  /** Hero is dark: header starts transparent with light text. */
+  darkHero?: boolean;
+  noindex?: boolean;
+}
+
+const { lang, routeKey, title, description, ogImage, jsonLd = [], breadcrumbs, darkHero = true, noindex = false } = Astro.props;
+const ui = t(lang);
+const path = routeKey ? ROUTES[routeKey][lang] : Astro.url.pathname;
+const canonical = SITE_URL + path;
+const fullTitle = title.includes('Responsive Utility') ? title : `${title} · Responsive Utility`;
+const og = ogImage ? (ogImage.startsWith('http') ? ogImage : SITE_URL + ogImage) : SITE_URL + ogDefault.src;
+const robots = !INDEXABLE || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: COMPANY.name,
+  legalName: COMPANY.legalName,
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/responsive-utility-logo.png`,
+  email: COMPANY.email,
+  description: ui.footer.about,
+  founder: { '@type': 'Person', name: 'Flavie Lorre', sameAs: [COMPANY.founderLinkedin] },
+  sameAs: [COMPANY.linkedin],
+  knowsAbout: lang === 'fr'
+    ? ['Intelligence énergétique', 'Jumeau numérique énergétique', 'Intelligence artificielle prédictive', 'Résilience énergétique', 'Flexibilité énergétique', 'Bâtiments intelligents', 'Infrastructures critiques']
+    : ['Energy intelligence', 'Energy digital twin', 'Predictive AI for energy', 'Energy resilience', 'Energy flexibility', 'Smart building management', 'Critical infrastructure resilience'],
+  identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: COMPANY.siren },
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: COMPANY.name,
+  inLanguage: ['fr-FR', 'en'],
+  publisher: { '@id': `${SITE_URL}/#organization` },
+};
+const crumbLd = breadcrumbs?.length
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: ui.nav.home, key: 'home' as RouteKey }, ...breadcrumbs].map((c, i) => ({
+        '@type': 'ListItem', position: i + 1, name: c.name, item: SITE_URL + ROUTES[c.key][lang],
+      })),
+    }]
+  : [];
+const ld = [organization, ...(routeKey === 'home' ? [website] : []), ...crumbLd, ...jsonLd];
+---
+<!doctype html>
+<html lang={ui.htmlLang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    {routeKey && (
+      <>
+        <link rel="alternate" hreflang="fr" href={SITE_URL + ROUTES[routeKey].fr} />
+        <link rel="alternate" hreflang="en" href={SITE_URL + ROUTES[routeKey].en} />
+        <link rel="alternate" hreflang="x-default" href={SITE_URL + ROUTES[routeKey].en} />
+      </>
+    )}
+    <meta name="theme-color" content="#081c2c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Responsive Utility" />
+    <meta property="og:locale" content={ui.ogLocale} />
+    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_US' : 'fr_FR'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        // Safety net: never leave content hidden if animation scripts fail to load.
+        window.__motionTimeout = setTimeout(function () { document.documentElement.classList.remove('motion'); }, 3500);
+      }
+    </script>
+  </head>
+  <body data-dark-hero={darkHero ? 'true' : 'false'}>
+    <a class="skip-link" href="#main">{ui.skip}</a>
+    <CesBanner lang={lang} routeKey={routeKey} />
+    <Header lang={lang} routeKey={routeKey} darkHero={darkHero} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { img } from '../lib/images';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { getContent } from '../content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items = getContent(lang).solutions.items;
+---
+<div class="sol-index" data-sol-index>
+  <ol class="sol-index__list" role="list">
+    {items.map((s, i) => (
+      <li data-reveal>
+        <a class="sol-row" href={ROUTES.solutions[lang] + '#' + s.id} data-sol={i}>
+          <span class="sol-row__t">{s.title}</span>
+          <span class="sol-row__d">{s.short}</span>
+          <Icon name="arrow" class="sol-row__i" />
+        </a>
+      </li>
+    ))}
+  </ol>
+  <div class="sol-index__media" aria-hidden="true">
+    {items.map((s, i) => (
+      <div class:list={['sol-index__img', i === 0 && 'is-active']} data-sol-img={i}>
+        <Photo src={img(s.image)} alt="" sizes="(min-width: 1100px) 34vw, 0px" widths={[480, 720, 960]} />
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .sol-index { display: grid; gap: 48px; }
+  .sol-index__list { border-block-start: 1px solid var(--line-strong); }
+  .sol-row {
+    position: relative;
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: center;
+    padding-block: 22px; border-block-end: 1px solid var(--line-strong);
+    text-decoration: none; color: var(--ink);
+  }
+  .sol-row::before {
+    content: ''; position: absolute; inset-inline-start: 0; inset-block-end: -1px; block-size: 2px; inline-size: 100%;
+    background: var(--teal-600); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease-out);
+  }
+  .sol-row__t { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 1rem + 0.9vw, 1.65rem); letter-spacing: -0.02em; line-height: 1.2; transition: transform 0.5s var(--ease-out), color 0.3s; }
+  .sol-row__d { grid-column: 1; color: var(--ink-soft); font-size: 0.97rem; }
+  .sol-row :global(.sol-row__i) { grid-column: 2; grid-row: 1 / span 2; inline-size: 26px; block-size: 26px; color: var(--teal-700); transition: transform 0.4s var(--ease-out); }
+  .sol-row:hover::before, .sol-row:focus-visible::before, .sol-row.is-active::before { transform: scaleX(1); }
+  .sol-row:hover .sol-row__t, .sol-row.is-active .sol-row__t { color: var(--teal-700); transform: translateX(8px); }
+  .sol-row:hover :global(.sol-row__i) { transform: translateX(6px); }
+  .sol-index__media { display: none; }
+  @media (min-width: 1100px) {
+    .sol-index { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+    .sol-index__media { display: block; position: sticky; inset-block-start: calc(var(--header-h) + 32px); aspect-ratio: 4 / 5; }
+    .sol-index__img { position: absolute; inset: 0; opacity: 0; clip-path: inset(8% 8% 8% 8%); transition: opacity 0.6s var(--ease-out), clip-path 0.8s var(--ease-out); }
+    .sol-index__img :global(.photo) { position: absolute; inset: 0; }
+    .sol-index__img.is-active { opacity: 1; clip-path: inset(0 0 0 0); }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sol-index]').forEach((root) => {
+    const rows = root.querySelectorAll<HTMLElement>('[data-sol]');
+    const imgs = root.querySelectorAll<HTMLElement>('[data-sol-img]');
+    const activate = (i: string) => {
+      imgs.forEach((im) => im.classList.toggle('is-active', im.dataset.solImg === i));
+      rows.forEach((r) => r.classList.toggle('is-active', r.dataset.sol === i));
+    };
+    rows.forEach((r) => {
+      r.addEventListener('mouseenter', () => activate(r.dataset.sol!));
+      r.addEventListener('focus', () => activate(r.dataset.sol!));
+    });
+  });
+</script>

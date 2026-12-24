@@ -1,0 +1,389 @@
+---
+/**
+ * Educational, conceptual digital twin of a hospital.
+ * Pure SVG generated at build time (isometric projection) + a small script for interactions.
+ * No real data, no numbers: qualitative states only.
+ */
+import type { Lang } from '../i18n/routes';
+import { getContent } from '../content';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang; id?: string; compact?: boolean }
+const { lang, id = 'twin', compact = false } = Astro.props;
+const c = getContent(lang).health.twin;
+const ui = t(lang);
+
+/* ---------- isometric helpers ---------- */
+const S = 30, OX = 352, OY = 222;
+type P3 = [number, number, number];
+const pt = ([x, y, z]: P3): [number, number] => [OX + (x - y) * 0.866 * S, OY + (x + y) * 0.5 * S - z * S];
+const poly = (pts: P3[]) => pts.map((p) => pt(p).map((n) => n.toFixed(1)).join(',')).join(' ');
+const line = (pts: P3[]) => 'M' + pts.map((p) => pt(p).map((n) => n.toFixed(1)).join(' ')).join('L');
+function box(x0: number, y0: number, z0: number, dx: number, dy: number, dz: number) {
+  const x1 = x0 + dx, y1 = y0 + dy, z1 = z0 + dz;
+  return {
+    top: poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]),
+    right: poly([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]]),
+    left: poly([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]]),
+  };
+}
+/** window strips on the left (y = y1) face and right (x = x1) face */
+function windows(x0: number, y0: number, z0: number, dx: number, dy: number, floors: number, fh = 1) {
+  const x1 = x0 + dx, y1 = y0 + dy;
+  const out: { d: string; side: 'l' | 'r' }[] = [];
+  for (let f = 0; f < floors; f++) {
+    const zb = z0 + f * fh + fh * 0.32, zt = z0 + f * fh + fh * 0.72;
+    for (let i = x0 + 0.25; i < x1 - 0.3; i += 0.75) {
+      const w = Math.min(0.5, x1 - 0.25 - i);
+      out.push({ d: poly([[i, y1, zb], [i + w, y1, zb], [i + w, y1, zt], [i, y1, zt]]), side: 'l' });
+    }
+    for (let j = y0 + 0.25; j < y1 - 0.3; j += 0.75) {
+      const w = Math.min(0.5, y1 - 0.25 - j);
+      out.push({ d: poly([[x1, j, zb], [x1, j + w, zb], [x1, j + w, zt], [x1, j, zt]]), side: 'r' });
+    }
+  }
+  return out;
+}
+
+const ground = poly([[-4.5, -1.2, 0], [12.3, -1.2, 0], [12.3, 6.2, 0], [-4.5, 6.2, 0]]);
+const gridLines: string[] = [];
+for (let x = -4.5; x <= 12.3; x += 1.2) gridLines.push(line([[x, -1.2, 0], [x, 6.2, 0]]));
+for (let y = -1.2; y <= 6.2; y += 0.925) gridLines.push(line([[-4.5, y, 0], [12.3, y, 0]]));
+
+const podium = box(0, 0, 0, 7, 4, 2);
+const podiumWin = windows(0, 0, 0, 7, 4, 2);
+const tower = box(0.8, 0.6, 2, 3.4, 2.8, 4);
+const towerWin = windows(0.8, 0.6, 2, 3.4, 2.8, 4);
+const ahu = box(1.4, 1.2, 6, 1.8, 1.4, 0.55);
+const chillers = [0.5, 1.6, 2.7].map((y) => ({ b: box(5.1, y, 2, 1.5, 0.85, 0.5), c: pt([5.85, y + 0.42, 2.5]) }));
+const pvRows = [0, 0.9, 1.8].map((y) => poly([[8.6, y, 0.9], [11.4, y, 0.9], [11.4, y + 0.6, 0.55], [8.6, y + 0.6, 0.55]]));
+const pvLegs = [8.8, 11.2].flatMap((x) => [0.3, 2.1].map((y) => line([[x, y, 0], [x, y, 0.72]])));
+const storage = box(8.6, 3.3, 0, 1.6, 1, 0.9);
+const genset = box(10.6, 3.3, 0, 1.1, 1, 0.75);
+const substation = box(-3.2, 3.6, 0, 1.3, 1.1, 1);
+const pylon = [line([[-4.2, 5.6, 0], [-4, 5.6, 3.2]]), line([[-3.8, 5.6, 0], [-4, 5.6, 3.2]]), line([[-4.6, 5.6, 2.6], [-3.4, 5.6, 2.6]])];
+const hvLine = line([[-4.6, 5.6, 2.6], [-3.4, 4.9, 1.8], [-2.6, 4.2, 1]]);
+
+const flows = {
+  grid: line([[-1.9, 4.1, 0.05], [-0.6, 4.1, 0.05], [-0.6, 3.6, 0.05], [0, 3.6, 0.05]]),
+  pv: line([[8.6, 1.2, 0.05], [7.8, 1.2, 0.05], [7.8, 2.2, 0.05], [7, 2.2, 0.05]]),
+  storage: line([[8.6, 3.7, 0.05], [7.6, 3.7, 0.05], [7.6, 3.1, 0.05], [7, 3.1, 0.05]]),
+  genset: line([[10.6, 4.3, 0.05], [10.3, 4.6, 0.05], [7.4, 4.6, 0.05], [7.4, 3.5, 0.05], [7, 3.5, 0.05]]),
+  chilled: line([[5.1, 2.1, 2.05], [4.4, 2.1, 2.05], [4.4, 2.6, 2.05]]),
+};
+const haze = [0, 1, 2, 3].map((i) => {
+  const y = 330 + i * 26;
+  return `M40 ${y} q 30 -8 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0`;
+});
+
+const VB = { w: 760, h: 520 };
+const pct = (p: [number, number]) => ({ left: ((p[0] / VB.w) * 100).toFixed(2) + '%', top: ((p[1] / VB.h) * 100).toFixed(2) + '%' });
+const hotspots = [
+  { key: 'envelope', at: pt([2.5, 3.4, 4.5]) },
+  { key: 'chillers', at: pt([5.85, 2, 2.9]) },
+  { key: 'ahu', at: pt([2.3, 1.9, 6.9]) },
+  { key: 'care', at: pt([5, 4, 1]) },
+  { key: 'pv', at: pt([10, 0.9, 1.4]) },
+  { key: 'storage', at: pt([9.9, 3.8, 1.5]) },
+  { key: 'grid', at: pt([-2.55, 4.15, 1.6]) },
+] as const;
+
+const scenarioKeys = ['normal', 'heat', 'grid'] as const;
+const indicatorKeys = ['cooling', 'equipment', 'grid', 'margin'] as const;
+const LEVELS: Record<(typeof scenarioKeys)[number], number[]> = {
+  normal: [1, 0, 1, 0],
+  heat: [3, 2, 2, 2],
+  grid: [1, 2, 3, 3],
+};
+---
+<div class:list={['twin', compact && 'twin--compact']} data-twin id={id} data-scenario="normal">
+  <div class="twin__stage">
+    <svg class="twin__svg" viewBox={`0 0 ${VB.w} ${VB.h}`} role="img" aria-labelledby={`${id}-title`}>
+      <title id={`${id}-title`}>{c.title} {c.disclaimer}</title>
+      <defs>
+        <radialGradient id={`${id}-sun`}>
+          <stop offset="0" stop-color="#ffd27a" />
+          <stop offset="0.5" stop-color="#ff9a62" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#ff7a59" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop class="sky-a" offset="0" />
+          <stop class="sky-b" offset="1" />
+        </linearGradient>
+      </defs>
+      <rect class="sky" width={VB.w} height={VB.h} fill={`url(#${id}-sky)`} />
+      <circle class="sun" cx="680" cy="70" r="120" fill={`url(#${id}-sun)`} />
+      <g class="haze">{haze.map((d) => <path d={d} />)}</g>
+
+      <polygon class="ground" points={ground} />
+      <g class="ground-grid">{gridLines.map((d) => <path d={d} />)}</g>
+
+      <g class="flows">
+        <path class="flow flow--grid" d={flows.grid} />
+        <path class="flow flow--pv" d={flows.pv} />
+        <path class="flow flow--storage" d={flows.storage} />
+        <path class="flow flow--genset" d={flows.genset} />
+      </g>
+
+      <g class="grid-asset">
+        {pylon.map((d) => <path class="pylon" d={d} />)}
+        <path class="hv" d={hvLine} />
+        <polygon class="f-top" points={substation.top} /><polygon class="f-left" points={substation.left} /><polygon class="f-right" points={substation.right} />
+      </g>
+
+      <g class="building">
+        <polygon class="f-top podium-top" points={podium.top} />
+        <polygon class="f-left envelope" points={podium.left} />
+        <polygon class="f-right envelope" points={podium.right} />
+        {podiumWin.map((w) => <polygon class={`win win--care win--${w.side}`} points={w.d} />)}
+        <path class="flow flow--chilled" d={flows.chilled} />
+        {chillers.map((ch, i) => (
+          <g class="chiller" style={`--i:${i}`}>
+            <polygon class="f-top" points={ch.b.top} /><polygon class="f-left" points={ch.b.left} /><polygon class="f-right" points={ch.b.right} />
+            <ellipse class="fan" cx={ch.c[0]} cy={ch.c[1]} rx="9" ry="5" />
+            <ellipse class="chiller-ring" cx={ch.c[0]} cy={ch.c[1]} rx="16" ry="9" />
+          </g>
+        ))}
+        <polygon class="f-left envelope" points={tower.left} />
+        <polygon class="f-right envelope" points={tower.right} />
+        <polygon class="f-top" points={tower.top} />
+        {towerWin.map((w, i) => <polygon class={`win win--ward win--${w.side}`} style={`--i:${i % 7}`} points={w.d} />)}
+        <g class="ahu">
+          <polygon class="f-top" points={ahu.top} /><polygon class="f-left" points={ahu.left} /><polygon class="f-right" points={ahu.right} />
+        </g>
+      </g>
+
+      <g class="pv">
+        {pvLegs.map((d) => <path class="leg" d={d} />)}
+        {pvRows.map((d) => <polygon class="panel" points={d} />)}
+      </g>
+      <g class="backup">
+        <g class="storage"><polygon class="f-top" points={storage.top} /><polygon class="f-left" points={storage.left} /><polygon class="f-right" points={storage.right} /></g>
+        <g class="genset"><polygon class="f-top" points={genset.top} /><polygon class="f-left" points={genset.left} /><polygon class="f-right" points={genset.right} /></g>
+      </g>
+    </svg>
+
+    <ul class="twin__hotspots" role="list" aria-label={c.hotspotsLabel}>
+      {hotspots.map((h) => {
+        const pos = pct(h.at as [number, number]);
+        const hs = c.hotspots[h.key];
+        return (
+          <li style={`left:${pos.left};top:${pos.top}`}>
+            <button type="button" class="hotspot" data-hotspot={h.key} aria-pressed="false" aria-controls={`${id}-info`}>
+              <span class="visually-hidden">{hs.t}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="twin__concept mono">{ui.concept}</p>
+  </div>
+
+  <div class="twin__panel">
+    <fieldset class="twin__scenarios">
+      <legend class="mono">{c.scenariosLabel}</legend>
+      <div class="seg">
+        {scenarioKeys.map((k, i) => (
+          <label class="seg__opt">
+            <input type="radio" name={`${id}-scenario`} value={k} checked={i === 0} />
+            <span>{c.scenarios[k].label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="twin__summaries" aria-live="polite">
+      {scenarioKeys.map((k) => <p class="twin__summary" data-for={k}>{c.scenarios[k].summary}</p>)}
+    </div>
+
+    <div class="twin__indicators">
+      <p class="mono twin__ind-title">{c.indicatorsLabel}</p>
+      <dl>
+        {indicatorKeys.map((ik, idx) => (
+          <div class="ind">
+            <dt>{c.indicators[ik]}</dt>
+            {scenarioKeys.map((sk) => {
+              const lv = LEVELS[sk][idx];
+              return (
+                <dd data-for={sk} data-level={lv}>
+                  <span class="ind__bar" aria-hidden="true">{[0, 1, 2, 3].map((n) => <i class={n <= lv ? 'on' : ''} />)}</span>
+                  <span class="ind__val">{c.levels[lv]}</span>
+                </dd>
+              );
+            })}
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="twin__info" id={`${id}-info`} aria-live="polite">
+      <p class="mono">{c.hotspotsLabel}</p>
+      <p class="twin__info-t" data-info-title>{c.hotspots.envelope.t}</p>
+      <p class="twin__info-d" data-info-desc>{c.hotspots.envelope.d}</p>
+      <script is:inline type="application/json" data-hotspot-data set:html={JSON.stringify(c.hotspots)} />
+    </div>
+    <p class="twin__disclaimer">{c.disclaimer}</p>
+  </div>
+</div>
+
+<style>
+  .twin { display: grid; gap: clamp(28px, 4vw, 56px); align-items: start; }
+  @media (min-width: 1080px) { .twin { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); } }
+
+  .twin__stage { position: relative; border: 1px solid var(--line-dark); background: var(--navy-950); overflow: hidden; }
+  .twin__svg { inline-size: 100%; block-size: auto; display: block; }
+  .twin__concept { position: absolute; inset-block-start: 12px; inset-inline-start: 12px; font-size: 0.62rem; color: var(--steel-400); }
+
+  /* palette */
+  .sky-a { stop-color: #061826; transition: stop-color 0.8s; }
+  .sky-b { stop-color: #0a2536; transition: stop-color 0.8s; }
+  .sun { opacity: 0; transform-origin: 680px 70px; transition: opacity 0.8s, transform 0.8s var(--ease-out); transform: scale(0.6); }
+  .haze path { fill: none; stroke: rgba(255, 154, 98, 0.35); stroke-width: 1; opacity: 0; transition: opacity 0.8s; }
+  .ground { fill: #0b2436; stroke: rgba(107, 221, 206, 0.15); }
+  .ground-grid path { stroke: rgba(107, 221, 206, 0.08); stroke-width: 1; fill: none; }
+  .f-top { fill: #1d4a63; }
+  .f-left { fill: #12364c; }
+  .f-right { fill: #0e2b3e; }
+  .f-top, .f-left, .f-right { stroke: rgba(151, 231, 220, 0.25); stroke-width: 0.8; transition: fill 0.8s; }
+  .podium-top { fill: #1a4560; }
+  .win { fill: rgba(151, 231, 220, 0.55); transition: fill 0.6s, opacity 0.6s; }
+  .win--r { fill: rgba(151, 231, 220, 0.4); }
+  .fan { fill: #0a1f2e; stroke: var(--mint-400); stroke-width: 1; }
+  .chiller-ring { fill: none; stroke: var(--mint-400); stroke-width: 1; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .panel { fill: #1f4f86; stroke: var(--logo-blue); stroke-width: 0.8; transition: fill 0.8s; }
+  .leg, .pylon { stroke: var(--steel-400); stroke-width: 1.2; fill: none; }
+  .hv { stroke: var(--steel-400); stroke-width: 1; fill: none; stroke-dasharray: none; }
+  .flow { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 7; opacity: 0.9; transition: opacity 0.6s, stroke 0.6s; }
+  .flow--grid { stroke: var(--logo-blue); }
+  .flow--pv { stroke: var(--amber-400); }
+  .flow--storage { stroke: var(--mint-400); opacity: 0.25; }
+  .flow--genset { stroke: var(--mint-400); opacity: 0; }
+  .flow--chilled { stroke: #8ec9ff; stroke-width: 2.6; }
+  .storage .f-top, .genset .f-top { fill: #24506a; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flow { animation: flow 1.6s linear infinite; }
+    .chiller-ring { animation: chill 2.4s var(--ease-out) infinite; animation-delay: calc(var(--i) * 0.4s); }
+    .haze path { animation: haze 3s var(--ease-in-out) infinite alternate; }
+  }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+  @keyframes chill { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+  @keyframes haze { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+
+  /* ---- scenario: heat ---- */
+  [data-scenario='heat'] .sky-a { stop-color: #2a1a1f; }
+  [data-scenario='heat'] .sky-b { stop-color: #3a2324; }
+  [data-scenario='heat'] .sun { opacity: 1; transform: scale(1); }
+  [data-scenario='heat'] .haze path { opacity: 1; }
+  [data-scenario='heat'] .ground { fill: #2b2124; }
+  [data-scenario='heat'] .envelope { fill: #5a2f2c; }
+  [data-scenario='heat'] .f-top { fill: #6b3a32; }
+  [data-scenario='heat'] .win { fill: rgba(255, 181, 155, 0.75); }
+  [data-scenario='heat'] .fan { stroke: var(--heat-500); }
+  [data-scenario='heat'] .chiller-ring { stroke: var(--heat-500); }
+  [data-scenario='heat'] .flow { animation-duration: 0.7s; }
+  [data-scenario='heat'] .flow--chilled { stroke: #b9e1ff; stroke-width: 3.2; }
+  [data-scenario='heat'] .flow--grid { stroke-width: 3; }
+  [data-scenario='heat'] .panel { fill: #2c64a6; }
+
+  /* ---- scenario: grid disturbance ---- */
+  [data-scenario='grid'] .sky-a { stop-color: #050f18; }
+  [data-scenario='grid'] .sky-b { stop-color: #081723; }
+  [data-scenario='grid'] .flow--grid { stroke: var(--heat-500); stroke-dasharray: 2 14; animation: flicker 0.9s steps(2) infinite; }
+  [data-scenario='grid'] .hv { stroke: var(--heat-500); stroke-dasharray: 6 8; }
+  [data-scenario='grid'] .grid-asset .f-top, [data-scenario='grid'] .grid-asset .f-left, [data-scenario='grid'] .grid-asset .f-right { fill: #4a3320; stroke: var(--amber-400); }
+  [data-scenario='grid'] .flow--storage { opacity: 1; }
+  [data-scenario='grid'] .flow--genset { opacity: 1; }
+  [data-scenario='grid'] .storage .f-top, [data-scenario='grid'] .genset .f-top { fill: #1f6f69; stroke: var(--mint-400); }
+  [data-scenario='grid'] .win--ward { opacity: 0.25; }
+  [data-scenario='grid'] .win--ward:nth-child(3n) { opacity: 0.8; }
+  [data-scenario='grid'] .win--care { fill: rgba(151, 231, 220, 0.85); }
+  @keyframes flicker { 50% { opacity: 0.2; } }
+
+  /* hotspots */
+  .twin__hotspots { position: absolute; inset: 0; pointer-events: none; }
+  .twin__hotspots li { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; }
+  .hotspot {
+    position: relative; display: grid; place-items: center;
+    inline-size: 36px; block-size: 36px; border-radius: 50%;
+  }
+  .hotspot::before { content: ''; inline-size: 12px; block-size: 12px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 4px rgba(107, 221, 206, 0.35); transition: transform 0.25s var(--ease-out), background 0.25s; }
+  .hotspot::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid var(--mint-400); opacity: 0.6; }
+  .hotspot:hover::before, .hotspot[aria-pressed='true']::before { transform: scale(1.25); background: var(--mint-400); }
+  @media (prefers-reduced-motion: no-preference) { .hotspot::after { animation: hs 2.6s var(--ease-out) infinite; } }
+  @keyframes hs { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+
+  /* panel */
+  .twin__panel { display: grid; gap: 24px; }
+  .twin__scenarios { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+  .twin__scenarios legend { color: var(--mint-400); margin-block-end: 12px; padding: 0; }
+  .seg { display: grid; gap: 6px; }
+  @media (min-width: 560px) { .seg { grid-template-columns: repeat(3, 1fr); } }
+  .seg__opt { position: relative; display: block; cursor: pointer; }
+  .seg__opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg__opt span {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--line-dark-strong);
+    font-size: 0.9rem; font-weight: 600; color: var(--steel-300); line-height: 1.25;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .seg__opt:hover span { color: var(--white); border-color: var(--mint-400); }
+  .seg__opt input:checked + span { background: var(--mint-400); border-color: var(--mint-400); color: var(--navy-950); }
+  .seg__opt input:focus-visible + span { outline: 2px solid var(--mint-400); outline-offset: 3px; }
+  .twin:has(input[value='heat']:checked) .seg__opt input[value='heat']:checked + span { background: var(--heat-300); border-color: var(--heat-300); }
+  .twin:has(input[value='grid']:checked) .seg__opt input[value='grid']:checked + span { background: var(--amber-400); border-color: var(--amber-400); }
+
+  .twin__summaries { min-block-size: 5.5em; }
+  .twin__summary { display: none; color: var(--off-white); font-size: 1.02rem; line-height: 1.6; }
+  [data-scenario='normal'] .twin__summary[data-for='normal'],
+  [data-scenario='heat'] .twin__summary[data-for='heat'],
+  [data-scenario='grid'] .twin__summary[data-for='grid'] { display: block; }
+
+  .twin__ind-title { color: var(--steel-400); margin-block-end: 10px; }
+  .twin__indicators dl { display: grid; gap: 0; border-block-start: 1px solid var(--line-dark); }
+  .ind { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding-block: 12px; border-block-end: 1px solid var(--line-dark); }
+  .ind dt { font-size: 0.92rem; color: var(--steel-300); }
+  .ind dd { display: none; align-items: center; gap: 12px; }
+  [data-scenario='normal'] .ind dd[data-for='normal'],
+  [data-scenario='heat'] .ind dd[data-for='heat'],
+  [data-scenario='grid'] .ind dd[data-for='grid'] { display: inline-flex; }
+  .ind__bar { display: inline-flex; gap: 3px; }
+  .ind__bar i { inline-size: 14px; block-size: 6px; background: rgba(195, 225, 230, 0.15); transition: background 0.4s; }
+  .ind dd[data-level='0'] .on { background: var(--mint-400); }
+  .ind dd[data-level='1'] .on { background: var(--mint-300); }
+  .ind dd[data-level='2'] .on { background: var(--amber-400); }
+  .ind dd[data-level='3'] .on { background: var(--heat-500); }
+  .ind__val { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); min-inline-size: 7.5em; text-align: end; }
+
+  .twin__info { padding: 18px 20px; background: rgba(107, 221, 206, 0.06); border-inline-start: 2px solid var(--mint-400); }
+  .twin__info .mono { color: var(--mint-400); font-size: 0.68rem; }
+  .twin__info-t { margin-block-start: 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--white); }
+  .twin__info-d { margin-block-start: 6px; font-size: 0.94rem; color: var(--steel-300); }
+  .twin__disclaimer { font-size: 0.8rem; color: var(--steel-400); line-height: 1.5; }
+</style>
+
+<script>
+  function initTwin(root: HTMLElement) {
+    const radios = root.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+    radios.forEach((r) => r.addEventListener('change', () => { if (r.checked) root.dataset.scenario = r.value; }));
+    const checked = root.querySelector<HTMLInputElement>('input[type="radio"]:checked');
+    if (checked) root.dataset.scenario = checked.value;
+
+    const tpl = root.querySelector<HTMLScriptElement>('[data-hotspot-data]');
+    const data: Record<string, { t: string; d: string }> = tpl?.textContent ? JSON.parse(tpl.textContent) : {};
+    const title = root.querySelector<HTMLElement>('[data-info-title]');
+    const desc = root.querySelector<HTMLElement>('[data-info-desc]');
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-hotspot]');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const item = data[b.dataset.hotspot || ''];
+        if (!item || !title || !desc) return;
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        title.textContent = item.t;
+        desc.textContent = item.d;
+      }),
+    );
+    buttons[0]?.setAttribute('aria-pressed', 'true');
+  }
+  document.querySelectorAll<HTMLElement>('[data-twin]').forEach(initTwin);
+</script>

@@ -1,0 +1,35 @@
+---
+import { isolines } from '../lib/isolines';
+interface Props {
+  seed?: number;
+  density?: number;
+  class?: string;
+  tone?: 'mint' | 'heat' | 'ink';
+  animated?: boolean;
+  width?: number;
+  height?: number;
+}
+const { seed = 1, density = 10, class: cls = '', tone = 'mint', animated = false, width = 1200, height = 700 } = Astro.props;
+const paths = isolines({ seed, levels: density, width: width + 120, height: height + 120 });
+---
+<svg class:list={['iso', `iso--${tone}`, animated && 'iso--animated', cls]} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g class="iso__g">
+    {paths.map((d, i) => (
+      <path d={d} style={`--i:${i}; --o:${(0.25 + (i / paths.length) * 0.75).toFixed(2)}`} />
+    ))}
+  </g>
+</svg>
+<style>
+  .iso { inline-size: 100%; block-size: 100%; }
+  .iso { contain: strict; }
+  .iso path { fill: none; stroke-width: 1; stroke-opacity: var(--o); }
+  .iso--mint path { stroke: var(--mint-400); }
+  .iso--ink path { stroke: var(--navy-900); stroke-opacity: calc(var(--o) * 0.35); }
+  .iso--heat path:nth-child(-n + 4) { stroke: var(--mint-400); }
+  .iso--heat path:nth-child(n + 5) { stroke: var(--amber-400); }
+  .iso--heat path:nth-child(n + 8) { stroke: var(--heat-500); }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    .iso--animated { will-change: transform; animation: iso-drift 40s var(--ease-in-out) infinite alternate; transform-origin: center; }
+  }
+  @keyframes iso-drift { from { transform: translate3d(-2%, -1.5%, 0) scale(1.08); } to { transform: translate3d(2%, 1.5%, 0) scale(1.08); } }
+</style>

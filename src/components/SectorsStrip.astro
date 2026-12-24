@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { img } from '../lib/images';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { getContent } from '../content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items = getContent(lang).sectors.items;
+const href = (id: string) => (id === 'sante' ? ROUTES.health[lang] : ROUTES.sectors[lang] + '#' + id);
+---
+<ul class="sectors" role="list">
+  {items.map((s, i) => (
+    <li class="sector" data-reveal style={`--i:${i}`}>
+      <a href={href(s.id)} class="sector__link">
+        <Photo src={img(s.image)} alt={s.imageAlt} sizes="(min-width: 1000px) 25vw, (min-width: 640px) 50vw, 100vw" widths={[480, 720, 960]} class="sector__img" />
+        <span class="sector__shade" aria-hidden="true"></span>
+        <span class="sector__body">
+          <span class="sector__t">{s.title}</span>
+          <span class="sector__d">{s.short}</span>
+          <span class="sector__go" aria-hidden="true"><Icon name="arrow" /></span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .sectors { display: grid; gap: 2px; }
+  @media (min-width: 640px) { .sectors { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .sectors { grid-template-columns: repeat(4, 1fr); } }
+  .sector__link { position: relative; display: block; block-size: clamp(380px, 56vw, 560px); overflow: hidden; color: var(--white); text-decoration: none; isolation: isolate; }
+  .sector__link :global(.sector__img) { position: absolute; inset: 0; z-index: -2; }
+  .sector__link :global(.sector__img img) { transition: transform 1.2s var(--ease-out), filter 0.8s; filter: saturate(0.75); }
+  .sector__link:hover :global(.sector__img img), .sector__link:focus-visible :global(.sector__img img) { transform: scale(1.06); filter: saturate(1); }
+  .sector__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 17, 27, 0.05) 20%, rgba(4, 17, 27, 0.92) 100%); transition: background 0.6s; }
+  .sector__link:hover .sector__shade { background: linear-gradient(180deg, rgba(0, 72, 68, 0.2) 0%, rgba(4, 17, 27, 0.95) 100%); }
+  .sector__body { position: absolute; inset-inline: 0; inset-block-end: 0; display: grid; gap: 10px; padding: clamp(20px, 2.4vw, 32px); }
+  .sector__t { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem); letter-spacing: -0.02em; line-height: 1.15; }
+  .sector__d { font-size: 0.95rem; color: var(--steel-300); line-height: 1.5; }
+  .sector__go { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; border: 1px solid var(--line-dark-strong); margin-block-start: 8px; transition: background 0.35s, border-color 0.35s, color 0.35s; }
+  .sector__go :global(svg) { inline-size: 20px; block-size: 20px; }
+  .sector__link:hover .sector__go { background: var(--mint-400); border-color: var(--mint-400); color: var(--navy-950); }
+</style>

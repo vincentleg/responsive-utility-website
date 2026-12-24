@@ -1,0 +1,25 @@
+---
+import { ROUTES, type Lang, type RouteKey } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang; items: { name: string; key: RouteKey }[] }
+const { lang, items } = Astro.props;
+const ui = t(lang);
+const all = [{ name: ui.nav.home, key: 'home' as RouteKey }, ...items];
+---
+<nav class="crumbs" aria-label={ui.breadcrumb}>
+  <ol role="list">
+    {all.map((c, i) => (
+      <li>
+        {i < all.length - 1 ? <a href={ROUTES[c.key][lang]}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel-400); }
+  .crumbs li { display: inline-flex; align-items: center; }
+  .crumbs li + li::before { content: '/'; margin-inline: 10px; opacity: 0.5; }
+  .crumbs a { color: var(--steel-300); text-decoration: none; }
+  .crumbs a:hover { color: var(--mint-400); }
+  .crumbs [aria-current] { color: var(--mint-400); }
+</style>

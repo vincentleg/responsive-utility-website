@@ -1,0 +1,48 @@
+---
+/**
+ * Vector reconstruction of the Responsive Utility mark (three nested crescents)
+ * with a typographic wordmark. Replace with the official vector files once supplied (see VALIDATION.md).
+ */
+interface Props { tone?: 'light' | 'dark'; compact?: boolean; class?: string; id?: string }
+const { tone = 'dark', compact = false, class: cls = '', id = 'm' } = Astro.props;
+const uid = `ru-${id}`;
+---
+<span class:list={['logo', `logo--${tone}`, compact && 'logo--compact', cls]}>
+  <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id={`${uid}-a`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <rect width="100" height="100" fill="#fff" />
+        <circle cx="52.6" cy="52.6" r="43" fill="#000" />
+      </mask>
+      <mask id={`${uid}-b`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <rect width="100" height="100" fill="#fff" />
+        <circle cx="54.4" cy="63.4" r="33" fill="#000" />
+      </mask>
+      <mask id={`${uid}-c`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <rect width="100" height="100" fill="#fff" />
+        <circle cx="62.5" cy="51" r="22.5" fill="#000" />
+      </mask>
+    </defs>
+    <circle cx="50" cy="50" r="50" fill="#8fd0c1" mask={`url(#${uid}-a)`} />
+    <circle cx="52.6" cy="52.6" r="41" fill="#5f9fd3" mask={`url(#${uid}-b)`} />
+    <circle cx="54.4" cy="63.4" r="31" class="logo__core" mask={`url(#${uid}-c)`} />
+  </svg>
+  {!compact && (
+    <span class="logo__word" aria-hidden="true">
+      <span class="logo__l1">RESPONSIVE</span>
+      <span class="logo__l2">UTILITY</span>
+    </span>
+  )}
+  <span class="visually-hidden">Responsive Utility</span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.55em; line-height: 1; }
+  .logo__mark { inline-size: 2.35em; block-size: 2.35em; flex: none; }
+  .logo__core { fill: #0b3f5c; }
+  .logo--light .logo__core { fill: #e9f2f4; }
+  .logo__word { display: flex; flex-direction: column; gap: 0.12em; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.17em; font-size: 1em; }
+  .logo__l1 { color: #8fd0c1; }
+  .logo__l2 { color: #0b3f5c; letter-spacing: 0.3em; }
+  .logo--light .logo__l2 { color: #f3f6f5; }
+</style>
