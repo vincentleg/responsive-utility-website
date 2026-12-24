@@ -4,7 +4,7 @@
 // Redirects of old URLs and Heat Check links are checked only when QA_BASE is a deployed (https) site.
 //
 // What it checks, for real, in a browser:
-//  1. No duplicate HTML ids; language switchers point to the hreflang equivalent page.
+//  1. No page scrolls by itself on load; no duplicate HTML ids; language switchers point to the hreflang equivalent page.
 //  2. Every internal link on every page resolves (no 4xx), and every #anchor exists.
 //  3. Every #anchor, loaded directly, lands with its section heading fully visible just under the sticky header,
 //     and the heading matches the link label.
@@ -61,7 +61,10 @@ const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
 const links = new Map(); // href -> { label, from }
 for (const path of paths) {
   const page = await ctx.newPage();
-  await page.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+  await page.goto(BASE + path, { waitUntil: 'load' });
+  await page.waitForTimeout(1200);
+  const y = await page.evaluate(() => window.scrollY);
+  ok(y === 0, `${path}: page scrolled by itself to y=${y} on load (no anchor in the URL)`);
   const info = await page.evaluate(() => {
     const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
     const dup = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];

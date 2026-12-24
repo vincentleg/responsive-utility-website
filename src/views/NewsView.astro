@@ -50,7 +50,7 @@ const jsonLd = items.map((i) => ({
                   : <div class="art__panel" aria-hidden="true"><span class="mono">{i.tag}</span><span class="art__panel-date">{i.dateLabel}</span></div>}
               </div>
               <div class="art__body">
-                <p class="art__meta"><span class="mono art__tag">{i.tag}</span><time datetime={i.date}>{i.dateLabel}</time>{'publishedLabel' in i && i.publishedLabel && <span class="art__pub">· <time datetime={i.published}>{i.publishedLabel}</time></span>}</p>
+                <p class="art__meta"><span class="mono art__tag">{i.tag}</span><time datetime={i.date}>{i.dateLabel}</time>{'publishedLabel' in i && i.publishedLabel && <span class="art__pub"><time datetime={i.published}>{i.publishedLabel}</time></span>}</p>
                 <h3 id={`${i.id}-t`} class="art__t">{i.title}</h3>
                 <p class="art__lead">{i.text}</p>
                 <p class="art__p">{i.body}</p>

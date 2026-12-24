@@ -8,7 +8,7 @@ export const fr = {
     home: {
       title: 'Responsive Utility · Intelligence et résilience énergétiques',
       description:
-        'IA prédictive et jumeaux numériques fondés sur la physique pour soumettre hôpitaux, bâtiments et réseaux à des stress tests : canicule, coupure, capacité.',
+        'IA prédictive et jumeaux numériques fondés sur la physique pour soumettre hôpitaux, bâtiments et réseaux à des stress tests : canicule, coupure, capacité.',
     },
     solutions: {
       title: 'Solutions d’intelligence énergétique',
@@ -18,15 +18,15 @@ export const fr = {
     sectors: {
       title: 'Secteurs d’intervention',
       description:
-        'Résilience énergétique et climatique des hôpitaux, collectivités, sites industriels, réseaux et bâtiments : enjeux, méthodes et bénéfices attendus.',
+        'Résilience énergétique et climatique des hôpitaux, collectivités, sites industriels, réseaux et bâtiments : enjeux, méthodes et bénéfices attendus.',
     },
     health: {
       title: 'Résilience thermique des hôpitaux',
       description:
-        'Canicules, besoins de froid, équipements sollicités : comment l’IA prédictive et les jumeaux numériques aident les hôpitaux à anticiper leurs fragilités.',
+        'Canicules, besoins de froid, équipements sollicités : comment l’IA prédictive et les jumeaux numériques aident les hôpitaux à anticiper leurs fragilités.',
     },
     research: {
-      title: 'Recherche et innovation énergétique : PE4A',
+      title: 'Recherche et innovation énergétique : PE4A',
       description:
         'Recherche appliquée en flexibilité électrique, émulation de réseau, détection des pertes et modélisation énergétique, avec l’Université de Picardie Jules Verne.',
     },
@@ -36,7 +36,7 @@ export const fr = {
         'PE4A (Positive Energy For All), laboratoire de recherche public-privé de Responsive Utility et de l’Université de Picardie Jules Verne, lancé le 13 octobre 2025.',
     },
     energyBank: {
-      title: 'Banque de l’énergie® : plateforme de recherche',
+      title: 'Banque de l’énergie® : plateforme de recherche',
       description:
         'La Banque de l’énergie® émule un réseau basse tension pour tester la coordination de la production, de la demande et du stockage avant tout déploiement.',
     },
@@ -48,12 +48,12 @@ export const fr = {
     news: {
       title: 'Actualités et tribunes',
       description:
-        'Actualités datées et sourcées de Responsive Utility : CES 2027, VivaTech 2026, lancement de PE4A, Mariannes du Climat, et tribunes de sa fondatrice.',
+        'Actualités datées et sourcées de Responsive Utility : CES 2027, VivaTech 2026, lancement de PE4A, Mariannes du Climat, et tribunes de sa fondatrice.',
     },
     ces: {
       title: 'Responsive Utility au CES 2027, Las Vegas',
       description:
-        'Responsive Utility expose au CES 2027 du 6 au 9 janvier, Eureka Park, Pavillon France : stress tests hospitaliers, FlexinGrid® et démonstration Heat Check.',
+        'Responsive Utility expose au CES 2027 du 6 au 9 janvier, Eureka Park, Pavillon France : stress tests hospitaliers, FlexinGrid® et démonstration Heat Check.',
     },
     contact: {
       title: 'Contacter Responsive Utility',
@@ -62,11 +62,11 @@ export const fr = {
     },
     legal: {
       title: 'Mentions légales',
-      description: 'Mentions légales du site Responsive Utility : éditeur, hébergeur, propriété intellectuelle et crédits.',
+      description: 'Mentions légales du site Responsive Utility : éditeur, hébergeur, propriété intellectuelle et crédits.',
     },
     privacy: {
       title: 'Politique de confidentialité',
-      description: 'Comment Responsive Utility traite les données personnelles transmises via ce site : finalités, base légale, durée de conservation, destinataires et droits.',
+      description: 'Comment Responsive Utility traite les données personnelles transmises via ce site : finalités, base légale, durée de conservation, destinataires et droits.',
     },
   },
 
@@ -76,7 +76,7 @@ export const fr = {
       eyebrow: 'Prévoir. Optimiser. Protéger.',
       title: 'Transformer les données énergétiques en décisions concrètes.',
       lead:
-        'Responsive Utility conçoit des solutions d’intelligence énergétique pour les établissements de santé, les industriels, les collectivités et les gestionnaires de bâtiments : comprendre les consommations, anticiper les tensions et renforcer la résilience des infrastructures.',
+        'Responsive Utility conçoit des solutions d’intelligence énergétique pour les établissements de santé, les industriels, les collectivités et les gestionnaires de bâtiments : comprendre les consommations, anticiper les tensions et renforcer la résilience des infrastructures.',
       primary: 'Découvrir nos solutions',
       secondary: 'Nous contacter',
       imageAlt: 'Façade vitrée d’un bâtiment tertiaire éclairée de nuit, étages visibles à travers les vitres',
@@ -105,7 +105,7 @@ export const fr = {
       eyebrow: 'Vision',
       title: 'L’énergie est devenue une question de résilience.',
       p1:
-        'Épisodes de chaleur plus fréquents, réseaux plus sollicités, équipements vieillissants, obligations réglementaires : les exploitants d’infrastructures doivent désormais décider avec un temps d’avance. Réduire les consommations reste indispensable. Il faut aussi anticiper.',
+        'Épisodes de chaleur plus fréquents, réseaux plus sollicités, équipements vieillissants, obligations réglementaires : les exploitants d’infrastructures doivent désormais décider avec un temps d’avance. Réduire les consommations reste indispensable. Il faut aussi anticiper.',
       p2:
         'Responsive Utility réunit données, modélisation scientifique et intelligence artificielle pour rendre lisible le comportement énergétique d’un bâtiment, d’un site ou d’un territoire, identifier ses fragilités et éclairer les arbitrages, de l’exploitation quotidienne aux investissements de long terme.',
       figure: '+4 °C',
@@ -133,7 +133,7 @@ export const fr = {
         {
           k: 'Mesurer',
           title: 'Collecter et unifier',
-          text: 'Compteurs multi-fluides, capteurs, gestion technique du bâtiment, météo et réseau : les données sont rassemblées dans un référentiel cohérent.',
+          text: 'Compteurs multi-fluides, capteurs, gestion technique du bâtiment, météo et réseau : les données sont rassemblées dans un référentiel cohérent.',
         },
         {
           k: 'Modéliser',
@@ -155,7 +155,7 @@ export const fr = {
         sources: ['Compteurs', 'Capteurs', 'GTB', 'Météo', 'Réseau'],
         core: ['Jumeau numérique', 'IA prédictive'],
         outputs: ['Pilotage', 'Flexibilité', 'Maintenance', 'Investissement'],
-        label: 'Schéma : les sources de données alimentent un jumeau numérique et des modèles prédictifs, qui éclairent quatre familles de décisions.',
+        label: 'Schéma : les sources de données alimentent un jumeau numérique et des modèles prédictifs, qui éclairent quatre familles de décisions.',
       },
     },
     health: {
@@ -164,15 +164,15 @@ export const fr = {
       lead:
         'Un établissement de santé fonctionne sans interruption. Lors d’un épisode de chaleur extrême, les besoins de refroidissement augmentent, les équipements techniques sont davantage sollicités et la moindre fragilité du système énergétique pèse sur l’organisation.',
       questions: [
-        'Comment anticiper les effets d’une vague de chaleur sur les besoins énergétiques ?',
-        'Quels équipements seront les plus sollicités, et à quel moment ?',
-        'Où se situent les vulnérabilités, avant qu’une situation critique ne survienne ?',
-        'Quels investissements prioriser pour adapter durablement le site ?',
+        'Comment anticiper les effets d’une vague de chaleur sur les besoins énergétiques ?',
+        'Quels équipements seront les plus sollicités, et à quel moment ?',
+        'Où se situent les vulnérabilités, avant qu’une situation critique ne survienne ?',
+        'Quels investissements prioriser pour adapter durablement le site ?',
       ],
       mapAlt:
-        'Carte des températures de surface de Paris le 1er juillet 2025 au matin : les quartiers denses apparaissent en rouge, le bois de Boulogne en bleu',
+        'Carte des températures de surface de Paris le 1er juillet 2025 au matin : les quartiers denses apparaissent en rouge, le bois de Boulogne en bleu',
       mapCaption:
-        'Paris, 1er juillet 2025, 6 h 57, pendant la vague de chaleur européenne : plusieurs îlots dépassaient déjà 27 °C en surface avant 7 heures. Données NASA/JPL-Caltech, instrument ECOSTRESS.',
+        'Paris, 1er juillet 2025, 6 h 57, pendant la vague de chaleur européenne : plusieurs îlots dépassaient déjà 27 °C en surface avant 7 heures. Données NASA/JPL-Caltech, instrument ECOSTRESS.',
       legendMin: '15 °C',
       legendMax: '28 °C',
       legendLabel: 'Température de surface',
@@ -182,7 +182,7 @@ export const fr = {
       eyebrow: 'Solutions',
       title: 'Un socle technologique, sept domaines d’intervention.',
       lead:
-        'Les activités historiques de Responsive Utility, de la supervision à la mobilité électrique, s’organisent autour d’un même cœur : l’intelligence des données énergétiques.',
+        'Les activités historiques de Responsive Utility, de la supervision à la mobilité électrique, s’organisent autour d’un même cœur : l’intelligence des données énergétiques.',
     },
     sectors: {
       eyebrow: 'Secteurs',
@@ -199,7 +199,7 @@ export const fr = {
       eyebrow: 'L’entreprise',
       title: 'Fondée par Flavie Lorre.',
       text:
-        'Flavie Lorre a fondé Responsive Utility avec une conviction : la transition énergétique se joue autant dans la donnée et le pilotage que dans les équipements. Engagée dans les Hauts-de-France, elle fédère autour de ses projets des PME, des établissements de santé, des collectivités et des équipes académiques.',
+        'Flavie Lorre a fondé Responsive Utility avec une conviction : la transition énergétique se joue autant dans la donnée et le pilotage que dans les équipements. Engagée dans les Hauts-de-France, elle fédère autour de ses projets des PME, des établissements de santé, des collectivités et des équipes académiques.',
       quote:
         'Transition énergétique, ce ne sont pas toujours les moyens qui manquent. Souvent, c’est la vision, les données… et le pilotage.',
       quoteSource: 'Flavie Lorre, tribune publiée sur LinkedIn, mai 2025',
@@ -215,7 +215,7 @@ export const fr = {
       eyebrow: 'Contact',
       title: 'Parlons de vos infrastructures.',
       text:
-        'Un site à fiabiliser, un patrimoine à piloter, un projet de recherche à construire : décrivez-nous votre contexte, nous revenons vers vous pour un premier échange.',
+        'Un site à fiabiliser, un patrimoine à piloter, un projet de recherche à construire : décrivez-nous votre contexte, nous revenons vers vous pour un premier échange.',
       primary: 'Écrire à l’équipe',
     },
   },
@@ -226,7 +226,7 @@ export const fr = {
       eyebrow: 'Solutions',
       title: 'L’intelligence énergétique, de la mesure à l’anticipation.',
       lead:
-        'Sept domaines d’intervention, un même objectif : donner aux exploitants une vision claire de leur système énergétique et les moyens d’agir avant que les contraintes ne s’imposent.',
+        'Sept domaines d’intervention, un même objectif : donner aux exploitants une vision claire de leur système énergétique et les moyens d’agir avant que les contraintes ne s’imposent.',
     },
     items: [
       {
@@ -234,7 +234,7 @@ export const fr = {
         title: 'Intelligence énergétique et supervision',
         short: 'Suivi multi-fluides, détection des dérives, tableaux de bord pour piloter.',
         lead:
-          'Première étape de toute stratégie énergétique : savoir précisément ce qui est consommé, où, quand et pourquoi.',
+          'Première étape de toute stratégie énergétique : savoir précisément ce qui est consommé, où, quand et pourquoi.',
         points: [
           'Suivi en temps réel des consommations d’électricité, de gaz et d’eau',
           'Identification des gaspillages et des anomalies par analyse avancée des données',
@@ -268,7 +268,7 @@ export const fr = {
           'Un jumeau numérique énergétique reproduit un bâtiment, ses zones et ses équipements pour tester des situations avant qu’elles ne se produisent.',
         points: [
           'Représentation du bâtiment, de ses zones et de ses équipements techniques',
-          'Simulation de scénarios : chaleur extrême, perturbation du réseau, évolution des usages',
+          'Simulation de scénarios : chaleur extrême, perturbation du réseau, évolution des usages',
           'Évaluation des vulnérabilités et des marges de manœuvre',
           'Comparaison d’options d’investissement avant tout engagement',
         ],
@@ -280,7 +280,7 @@ export const fr = {
         title: 'Flexibilité énergétique et renouvelables',
         short: 'Autoconsommation, stockage et pilotage des flux pour mieux intégrer les ENR.',
         lead:
-          'Adapter la consommation à la production renouvelable, lisser les charges et anticiper les pics : la flexibilité devient une ressource à part entière.',
+          'Adapter la consommation à la production renouvelable, lisser les charges et anticiper les pics : la flexibilité devient une ressource à part entière.',
         points: [
           'Solutions d’autoconsommation solaire pour bâtiments tertiaires et industriels',
           'Modélisation des besoins énergétiques et recommandations stratégiques',
@@ -321,7 +321,7 @@ export const fr = {
       {
         id: 'reglementaire',
         title: 'Accompagnement réglementaire',
-        short: 'Décret tertiaire, décret BACS, financements : sécuriser la conformité.',
+        short: 'Décret tertiaire, décret BACS, financements : sécuriser la conformité.',
         lead:
           'Les obligations se multiplient et évoluent. Elles peuvent aussi devenir un levier pour financer la transformation.',
         points: [
@@ -334,7 +334,7 @@ export const fr = {
       },
     ],
     closing: {
-      title: 'Un besoin qui ne rentre dans aucune case ?',
+      title: 'Un besoin qui ne rentre dans aucune case ?',
       text: 'La plupart des projets combinent plusieurs de ces briques. Parlons de votre situation.',
     },
   },
@@ -345,7 +345,7 @@ export const fr = {
       eyebrow: 'Secteurs',
       title: 'Des infrastructures différentes, une même exigence de fiabilité.',
       lead:
-        'Responsive Utility accompagne les organisations qui exploitent des bâtiments et des réseaux : là où l’énergie conditionne la continuité de l’activité, la maîtrise des coûts et l’adaptation au climat.',
+        'Responsive Utility accompagne les organisations qui exploitent des bâtiments et des réseaux : là où l’énergie conditionne la continuité de l’activité, la maîtrise des coûts et l’adaptation au climat.',
     },
     items: [
       {
@@ -377,7 +377,7 @@ export const fr = {
           'Comparaison des réglages rapides avec les options de rénovation',
           'Étude du solaire local, du stockage et de la flexibilité à l’échelle d’un quartier',
         ],
-        how: 'Les données existantes (factures, courbes de charge, fiches patrimoniales) sont analysées d’abord ; les bâtiments prioritaires sont ensuite mesurés et modélisés pour comparer les options avec leurs plages d’incertitude.',
+        how: 'Les données existantes (factures, courbes de charge, fiches patrimoniales) sont analysées d’abord ; les bâtiments prioritaires sont ensuite mesurés et modélisés pour comparer les options avec leurs plages d’incertitude.',
         benefits: ['Un ordre de rénovation argumenté', 'Moins de fermetures et d’inconfort pendant les canicules', 'Des plans d’investissement prêts pour les demandes de financement'],
         image: 'nightLights',
         imageAlt: 'Territoires éclairés la nuit, vus depuis l’espace',
@@ -395,7 +395,7 @@ export const fr = {
           'Vérification de la capacité de raccordement avant un projet d’électrification',
           'Repérage des consommations déplaçables ou réductibles pendant les pics',
         ],
-        how: 'Courbes de charge et sous-comptage alimentent des modèles prédictifs de la demande et de la production locale ; un jumeau numérique teste les plannings de fonctionnement avant leur application sur site.',
+        how: 'Courbes de charge et sous-comptage alimentent des modèles prédictifs de la demande et de la production locale ; un jumeau numérique teste les plannings de fonctionnement avant leur application sur site.',
         benefits: ['Éviter ou reporter une augmentation de puissance coûteuse', 'Réduire les pics sans perturber la production', 'Prioriser les travaux d’isolation, de ventilation et de froid'],
         image: 'industry',
         imageAlt: 'Tuyauteries et structures métalliques d’un site industriel',
@@ -446,16 +446,16 @@ export const fr = {
       eyebrow: 'Santé et infrastructures critiques',
       title: 'Résilience thermique et énergétique des établissements de santé.',
       lead:
-        'Comprendre les besoins, mesurer la sollicitation des équipements et évaluer les vulnérabilités avant qu’une situation critique ne survienne : l’IA prédictive et les jumeaux numériques au service des décisions hospitalières.',
+        'Comprendre les besoins, mesurer la sollicitation des équipements et évaluer les vulnérabilités avant qu’une situation critique ne survienne : l’IA prédictive et les jumeaux numériques au service des décisions hospitalières.',
       imageAlt: 'Bâtiment de santé contemporain photographié en contre-plongée au crépuscule',
     },
     context: {
       eyebrow: 'Le constat',
       title: 'Une infrastructure qui ne s’arrête jamais, face à un climat qui change.',
       p1:
-        'Un hôpital associe des espaces aux besoins très différents : hébergement, blocs, imagerie, laboratoires, locaux techniques. Tous dépendent d’installations de production de chaleur, de froid, de traitement d’air et d’alimentation électrique qui doivent fonctionner jour et nuit.',
+        'Un hôpital associe des espaces aux besoins très différents : hébergement, blocs, imagerie, laboratoires, locaux techniques. Tous dépendent d’installations de production de chaleur, de froid, de traitement d’air et d’alimentation électrique qui doivent fonctionner jour et nuit.',
       p2:
-        'Les épisodes de chaleur extrême combinent plusieurs contraintes à la fois : hausse des besoins de refroidissement, équipements poussés vers leurs limites, réseau électrique plus sollicité. Les anticiper suppose de comprendre le bâtiment comme un système.',
+        'Les épisodes de chaleur extrême combinent plusieurs contraintes à la fois : hausse des besoins de refroidissement, équipements poussés vers leurs limites, réseau électrique plus sollicité. Les anticiper suppose de comprendre le bâtiment comme un système.',
     },
     stakes: {
       eyebrow: 'Les enjeux',
@@ -466,7 +466,7 @@ export const fr = {
         { t: 'Pression sur les équipements', d: 'Groupes froids, centrales de traitement d’air et distribution sollicités au plus près de leurs limites.' },
         { t: 'Disponibilité énergétique', d: 'Un réseau plus tendu lors des pics, des moyens de secours à dimensionner correctement.' },
         { t: 'Continuité des activités', d: 'Des services qui ne peuvent pas être interrompus et doivent être hiérarchisés.' },
-        { t: 'Adaptation des infrastructures', d: 'Isolation, protections solaires, production de froid : des choix structurants à long terme.' },
+        { t: 'Adaptation des infrastructures', d: 'Isolation, protections solaires, production de froid : des choix structurants à long terme.' },
         { t: 'Priorisation des investissements', d: 'Des budgets contraints, qui imposent de cibler les actions les plus utiles en premier.' },
       ],
     },
@@ -485,7 +485,7 @@ export const fr = {
         },
         heat: {
           label: 'Chaleur extrême',
-          summary: 'Les apports solaires et la température extérieure font grimper les besoins de froid. Les groupes froids et le traitement d’air sont fortement sollicités : le jumeau aide à anticiper les heures critiques.',
+          summary: 'Les apports solaires et la température extérieure font grimper les besoins de froid. Les groupes froids et le traitement d’air sont fortement sollicités : le jumeau aide à anticiper les heures critiques.',
         },
         grid: {
           label: 'Perturbation réseau',
@@ -528,7 +528,7 @@ export const fr = {
     },
     cta: {
       title: 'Évaluer la résilience de votre établissement.',
-      text: 'Directions techniques, directions générales, groupements hospitaliers : échangeons sur votre contexte.',
+      text: 'Directions techniques, directions générales, groupements hospitaliers : échangeons sur votre contexte.',
       button: 'Prendre contact',
     },
   },
@@ -542,9 +542,9 @@ export const fr = {
         'Responsive Utility construit ses technologies avec des laboratoires universitaires et des partenaires industriels. Chaque projet vise des résultats concrets, transférables aux exploitants d’infrastructures.',
     },
     principles: [
-      { t: 'Pluridisciplinarité', d: 'Énergie, intelligence artificielle, cybersécurité, sciences sociales et droit : les enjeux énergétiques se traitent comme des systèmes.' },
+      { t: 'Pluridisciplinarité', d: 'Énergie, intelligence artificielle, cybersécurité, sciences sociales et droit : les enjeux énergétiques se traitent comme des systèmes.' },
       { t: 'Ancrage territorial', d: 'Les Hauts-de-France comme territoire démonstrateur, avec l’ambition de solutions réplicables ailleurs.' },
-      { t: 'Transparence', d: 'Les projets sont présentés à leur stade réel de maturité : recherche, développement ou déploiement.' },
+      { t: 'Transparence', d: 'Les projets sont présentés à leur stade réel de maturité : recherche, développement ou déploiement.' },
     ],
     projects: {
       pe4a: {
@@ -560,7 +560,7 @@ export const fr = {
         full: 'Flexibilité énergétique et capacité des réseaux',
         status: 'Programme de R&D financé par l’UE',
         text:
-          'Mené par Responsive Utility avec Gazelec et l’Université de Picardie Jules Verne, avec le soutien du FEDER, FlexinGrid® étudie comment les sites et les réseaux locaux peuvent adapter la demande à la production renouvelable et à la capacité disponible : prévision, réduction des pics et déplacement des consommations, testés dans des jumeaux numériques avant tout déploiement. Le programme fonde le stress test de flexibilité énergétique et de capacité FlexinGrid®.',
+          'Mené par Responsive Utility avec Gazelec et l’Université de Picardie Jules Verne, avec le soutien du FEDER, FlexinGrid® étudie comment les sites et les réseaux locaux peuvent adapter la demande à la production renouvelable et à la capacité disponible : prévision, réduction des pics et déplacement des consommations, testés dans des jumeaux numériques avant tout déploiement. Le programme fonde le stress test de flexibilité énergétique et de capacité FlexinGrid®.',
         cta: 'Découvrir FlexinGrid®',
         ces: 'Présenté au CES 2027.',
         imageAlt: 'Pylônes de lignes à haute tension se découpant sur un ciel de crépuscule',
@@ -571,7 +571,7 @@ export const fr = {
         status: 'Projet de R&D',
         text:
           'PowerLost vise à identifier les pertes d’énergie sur les réseaux électriques. Le projet combine modélisation avancée, capteurs intelligents et intelligence artificielle pour détecter les anomalies et orienter les actions correctives. Il est mené avec des partenaires industriel et académique.',
-        imageAlt: 'Équipements d’un poste électrique haute tension : isolateurs, sectionneurs et structures métalliques',
+        imageAlt: 'Équipements d’un poste électrique haute tension : isolateurs, sectionneurs et structures métalliques',
       },
       bank: {
         name: 'Banque de l’énergie®',
@@ -586,9 +586,9 @@ export const fr = {
     mapLead: 'Programmes de recherche, plateformes, offres et démonstrations ne sont pas la même chose. Voici le rôle et le stade réel de chacun.',
     mapHead: ['Nom', 'Nature', 'Stade', 'Usage'],
     map: [
-      { n: 'PE4A', k: 'pe4a', w: 'Laboratoire commun de recherche public-privé avec l’Université de Picardie Jules Verne', s: 'Recherche appliquée, lancée le 13 octobre 2025', u: 'Résilience énergétique régionale ; PE4A Santé pour les hôpitaux' },
-      { n: 'PE4A® Healthcare', k: 'pe4aHealthcare', w: 'Offre de service : stress test énergétique et thermique des établissements de santé', s: 'Offre présentée au CES 2027, fondée sur les méthodes de PE4A', u: 'Hôpitaux, cliniques, EHPAD' },
-      { n: 'FlexinGrid®', k: 'flexingrid', w: 'Programme de R&D et stress test de flexibilité énergétique et de capacité', s: 'Programme de R&D cofinancé par le FEDER ; offre présentée au CES 2027', u: 'Industriels, collectivités, producteurs, gestionnaires de réseaux' },
+      { n: 'PE4A', k: 'pe4a', w: 'Laboratoire commun de recherche public-privé avec l’Université de Picardie Jules Verne', s: 'Recherche appliquée, lancée le 13 octobre 2025', u: 'Résilience énergétique régionale ; PE4A Santé pour les hôpitaux' },
+      { n: 'PE4A® Healthcare', k: 'pe4aHealthcare', w: 'Offre de service : stress test énergétique et thermique des établissements de santé', s: 'Offre présentée au CES 2027, fondée sur les méthodes de PE4A', u: 'Hôpitaux, cliniques, EHPAD' },
+      { n: 'FlexinGrid®', k: 'flexingrid', w: 'Programme de R&D et stress test de flexibilité énergétique et de capacité', s: 'Programme de R&D cofinancé par le FEDER ; offre présentée au CES 2027', u: 'Industriels, collectivités, producteurs, gestionnaires de réseaux' },
       { n: 'Banque de l’énergie®', k: 'energyBank', w: 'Plateforme de recherche qui émule un réseau basse tension', s: 'Plateforme de recherche, dans la continuité du démonstrateur VERTPOM', u: 'Tester des stratégies de gestion de l’énergie avant déploiement' },
       { n: 'GridFlow', k: null, w: 'Orchestration de la production, de la demande et du stockage, construite sur la Banque de l’énergie®', s: 'En développement', u: 'Coordonner les moyens flexibles d’un réseau local' },
       { n: 'PowerLost', k: null, w: 'Projet de R&D sur les pertes énergétiques des réseaux électriques', s: 'Projet de R&D', u: 'Détecter et analyser les pertes réseau' },
@@ -596,12 +596,12 @@ export const fr = {
     ],
     faqTitle: 'Questions et définitions',
     faq: [
-      { q: 'Qu’est-ce que l’intelligence énergétique ?', a: 'L’exploitation des données énergétiques et des bâtiments, de modèles physiques et d’IA prédictive pour comprendre le comportement d’une infrastructure et anticiper les risques, au lieu de seulement constater les consommations passées.' },
-      { q: 'Qu’est-ce qu’un jumeau numérique fondé sur la physique ?', a: 'Un modèle du bâtiment et de ses installations dont les paramètres ont un sens physique (déperditions, inertie, apports solaires, puissance frigorifique). Il montre ainsi où se situe la faiblesse, pas seulement combien d’énergie est consommée.' },
-      { q: 'Qu’apporte la calibration bayésienne ?', a: 'Elle ajuste le modèle sur les mesures de terrain en conservant l’incertitude. Les résultats, heures de surchauffe ou économies, sont donnés sous forme de plages, et les paramètres que les données ne permettent pas d’établir sont signalés plutôt que masqués.' },
-      { q: 'Qu’est-ce qu’un stress test énergétique ou thermique ?', a: 'Soumettre un modèle calibré à des scénarios exigeants, comme une canicule de cinq jours en 2050 ou une coupure du réseau, pour voir ce qui lâche en premier, à quel moment, et quelles mesures réduisent le plus le risque.' },
-      { q: 'Qu’est-ce que la flexibilité de la demande ?', a: 'Déplacer ou réduire certaines consommations (recharge de véhicules, eau chaude, pompes à chaleur, stockage, certains procédés) pour suivre la production locale ou rester dans la capacité du réseau, sans enfreindre les contraintes d’exploitation.' },
-      { q: 'Quelle différence avec un tableau de bord ou un audit énergétique ?', a: 'Un tableau de bord montre ce qui a été consommé ; un audit classique décrit l’état actuel. Responsive Utility modélise la réponse de l’infrastructure à des conditions futures et compare les options d’investissement avant de les engager.' },
+      { q: 'Qu’est-ce que l’intelligence énergétique ?', a: 'L’exploitation des données énergétiques et des bâtiments, de modèles physiques et d’IA prédictive pour comprendre le comportement d’une infrastructure et anticiper les risques, au lieu de seulement constater les consommations passées.' },
+      { q: 'Qu’est-ce qu’un jumeau numérique fondé sur la physique ?', a: 'Un modèle du bâtiment et de ses installations dont les paramètres ont un sens physique (déperditions, inertie, apports solaires, puissance frigorifique). Il montre ainsi où se situe la faiblesse, pas seulement combien d’énergie est consommée.' },
+      { q: 'Qu’apporte la calibration bayésienne ?', a: 'Elle ajuste le modèle sur les mesures de terrain en conservant l’incertitude. Les résultats, heures de surchauffe ou économies, sont donnés sous forme de plages, et les paramètres que les données ne permettent pas d’établir sont signalés plutôt que masqués.' },
+      { q: 'Qu’est-ce qu’un stress test énergétique ou thermique ?', a: 'Soumettre un modèle calibré à des scénarios exigeants, comme une canicule de cinq jours en 2050 ou une coupure du réseau, pour voir ce qui lâche en premier, à quel moment, et quelles mesures réduisent le plus le risque.' },
+      { q: 'Qu’est-ce que la flexibilité de la demande ?', a: 'Déplacer ou réduire certaines consommations (recharge de véhicules, eau chaude, pompes à chaleur, stockage, certains procédés) pour suivre la production locale ou rester dans la capacité du réseau, sans enfreindre les contraintes d’exploitation.' },
+      { q: 'Quelle différence avec un tableau de bord ou un audit énergétique ?', a: 'Un tableau de bord montre ce qui a été consommé ; un audit classique décrit l’état actuel. Responsive Utility modélise la réponse de l’infrastructure à des conditions futures et compare les options d’investissement avant de les engager.' },
     ],
     partnersTitle: 'Environnement scientifique',
     partnersText:
@@ -634,15 +634,15 @@ export const fr = {
         { k: 'LTI', t: 'Laboratoire des Technologies Innovantes', d: 'Porteur scientifique du projet.' },
         { k: 'MIS', t: 'Modélisation, Information et Systèmes', d: 'Modélisation et systèmes d’information.' },
         { k: 'CURAPP-ESS', t: 'Centre Universitaire de Recherches sur l’Action Publique et le Politique', d: 'Action publique et dimensions sociales.' },
-        { k: 'CRP-CPO', t: 'Centre de Recherche en Psychologie : Cognition, Psychisme et Organisation', d: 'Comportements, cognition et organisations.' },
+        { k: 'CRP-CPO', t: 'Centre de Recherche en Psychologie : Cognition, Psychisme et Organisation', d: 'Comportements, cognition et organisations.' },
       ],
     },
     why: {
-      title: 'Pourquoi un partenariat public-privé ?',
+      title: 'Pourquoi un partenariat public-privé ?',
       text:
         'Associer une entreprise et une université permet de confronter les travaux de recherche aux contraintes réelles du terrain, et de transformer plus rapidement les résultats en solutions utilisables par les acteurs du territoire.',
     },
-    source: 'Source : Université de Picardie Jules Verne, annonce du lancement du projet PE4A.',
+    source: 'Source : Université de Picardie Jules Verne, annonce du lancement du projet PE4A.',
     imageAlt: 'Chercheurs dans un laboratoire d’électronique équipé d’oscilloscopes',
   },
 
@@ -667,22 +667,22 @@ export const fr = {
     origin: {
       title: 'Dans la continuité de VERTPOM.',
       text:
-        'VERTPOM est un démonstrateur smart grid porté par le gestionnaire de réseaux Gazélec de Péronne, lancé en septembre 2018 et référencé par la Commission de régulation de l’énergie. Son objectif : accompagner le territoire dans son ambition de devenir un territoire à énergie positive, grâce à un outil appelé Banque de l’Énergie, fondé sur les données de consommation d’électricité, de gaz et d’eau.',
+        'VERTPOM est un démonstrateur smart grid porté par le gestionnaire de réseaux Gazélec de Péronne, lancé en septembre 2018 et référencé par la Commission de régulation de l’énergie. Son objectif : accompagner le territoire dans son ambition de devenir un territoire à énergie positive, grâce à un outil appelé Banque de l’Énergie, fondé sur les données de consommation d’électricité, de gaz et d’eau.',
       points: [
         'Déploiement de compteurs communicants multi-fluides (électricité, gaz, eau)',
         'Architecture de systèmes d’information pour remonter et stocker les données de façon sécurisée',
         'Algorithmes pour mieux piloter le réseau',
         'Services aux usagers, du suivi de consommation au pilotage de bâtiments communaux et de l’éclairage public',
       ],
-      source: 'Source : CRE, fiche démonstrateur smart grid VERTPOM.',
+      source: 'Source : CRE, fiche démonstrateur smart grid VERTPOM.',
     },
     status: {
-      title: 'Où en est la plateforme ?',
+      title: 'Où en est la plateforme ?',
       text:
-        'La Banque de l’énergie® est en cours de développement. Les visuels de cette page sont des schémas conceptuels : ils ne représentent pas l’interface de la plateforme.',
+        'La Banque de l’énergie® est en cours de développement. Les visuels de cette page sont des schémas conceptuels : ils ne représentent pas l’interface de la plateforme.',
     },
     diagramLabel:
-      'Schéma conceptuel : compteurs, production renouvelable, stockage et bâtiments alimentent la plateforme, qui restitue des actions d’anticipation, de lissage et d’autoconsommation.',
+      'Schéma conceptuel : compteurs, production renouvelable, stockage et bâtiments alimentent la plateforme, qui restitue des actions d’anticipation, de lissage et d’autoconsommation.',
     diagram: {
       inputs: ['Compteurs multi-fluides', 'Production solaire', 'Stockage', 'Bâtiments'],
       core: 'Banque de l’énergie®',
@@ -740,7 +740,7 @@ export const fr = {
     },
     expertise: {
       eyebrow: 'Équipe et expertises',
-      title: 'Des ingénieurs et des chercheurs autour d’une même question : que devient une infrastructure sous contrainte ?',
+      title: 'Des ingénieurs et des chercheurs autour d’une même question : que devient une infrastructure sous contrainte ?',
       lead: 'Les ingénieurs de Responsive Utility travaillent avec des chercheurs de quatre unités de l’Université de Picardie Jules Verne au sein du LabCom PE4A. Ensemble, ils couvrent les disciplines qu’exige un stress test d’infrastructure.',
       items: [
         { t: 'Énergie et réseaux électriques', d: 'Réseaux basse tension, flexibilité, stockage, infrastructures de recharge et plateforme de recherche Banque de l’énergie®.' },
@@ -749,7 +749,7 @@ export const fr = {
         { t: 'Instrumentation de terrain', d: 'Kits de capteurs sans fil temporaires (température, humidité, CO₂) reliés à leur propre routeur 4G, sans accès au réseau informatique du client.' },
         { t: 'Sciences sociales', d: 'Occupation, pratiques et contraintes d’exploitation, avec les unités de recherche CURAPP-ESS et CRP-CPO.' },
       ],
-      units: 'Unités de recherche mobilisées dans PE4A : LTI (technologies innovantes), MIS (modélisation, information et systèmes), CURAPP-ESS et CRP-CPO.',
+      units: 'Unités de recherche mobilisées dans PE4A : LTI (technologies innovantes), MIS (modélisation, information et systèmes), CURAPP-ESS et CRP-CPO.',
     },
   },
 
@@ -776,7 +776,7 @@ export const fr = {
         body: 'L’entreprise figure dans la liste officielle des exposants du CES 2027, sur l’îlot 60400 du Pavillon France organisé par Business France à Eureka Park (Venetian Expo, Hall G). Les visiteurs y découvrent comment l’IA prédictive et des jumeaux numériques fondés sur la physique révèlent les services hospitaliers qui surchaufferaient en premier lors d’une canicule prolongée, et comment un site peut adapter sa demande d’électricité à la production locale.',
         image: 'demo',
         imageAlt: 'Une personne présente la démonstration Heat Check sur grand écran devant un public assis',
-        imageCaption: 'Présentation de Heat Check avant le salon, et non au CES. Photo : Responsive Utility.',
+        imageCaption: 'Présentation de Heat Check avant le salon, et non au CES. Photo : Responsive Utility.',
         sources: [{ label: 'Annonce de Responsive Utility sur LinkedIn, 23 décembre 2026', href: 'https://www.linkedin.com/posts/responsive-utility_ces2027-energyresilience-deeptech-activity-7541490936263106560-51o_' }, { label: 'Liste officielle des exposants du CES 2027', href: 'https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-list.cfm' }],
         link: 'ces',
         linkLabel: 'Découvrir nos pages CES 2027',
@@ -807,7 +807,7 @@ export const fr = {
         body: 'PE4A est un projet de recherche appliquée public-privé consacré à l’autonomie énergétique des territoires. Il réunit quatre unités de recherche de l’UPJV (LTI, MIS, CURAPP-ESS et CRP-CPO) et Responsive Utility au sein d’un laboratoire commun, sous la direction scientifique du professeur Humberto Henao. Il est soutenu par la Région Hauts-de-France et cofinancé par le Fonds européen de développement régional (FEDER).',
         image: 'teamLab',
         imageAlt: 'Une équipe de recherche en laboratoire, à côté d’armoires d’électronique de puissance',
-        imageCaption: 'L’équipe de recherche au laboratoire (illustration, photo non prise lors du lancement). Photo : Responsive Utility.',
+        imageCaption: 'L’équipe de recherche au laboratoire (illustration, photo non prise lors du lancement). Photo : Responsive Utility.',
         sources: [{ label: 'Université de Picardie Jules Verne', href: 'https://www.u-picardie.fr/agenda/lancement-projet-pe4a-positive-energy-all' }],
         link: 'pe4a',
         linkLabel: 'Découvrir PE4A',
@@ -832,14 +832,14 @@ export const fr = {
       {
         date: '2025-05-09',
         dateLabel: 'Mai 2025',
-        title: 'Transition énergétique : ce ne sont pas toujours les moyens qui manquent',
-        text: 'Vision, données et pilotage : à partir du rapport du Secrétariat général à la planification écologique de mars 2025.',
+        title: 'Transition énergétique : ce ne sont pas toujours les moyens qui manquent',
+        text: 'Vision, données et pilotage : à partir du rapport du Secrétariat général à la planification écologique de mars 2025.',
         href: 'https://www.linkedin.com/posts/flavielorre_%F0%9D%90%93%F0%9D%90%AB%F0%9D%90%9A%F0%9D%90%A7%F0%9D%90%AC%F0%9D%90%A2%F0%9D%90%AD%F0%9D%90%A2%F0%9D%90%A8%F0%9D%90%A7-%F0%9D%90%9E%F0%9D%90%A7%F0%9D%90%9E%F0%9D%90%AB%F0%9D%90%A0%F0%9D%90%9E%F0%9D%90%AD%F0%9D%90%A2%F0%9D%90%AA-activity-7326482310546055168-mlfG',
       },
       {
         date: '2025-03-19',
         dateLabel: 'Mars 2025',
-        title: '+4 °C en 2100 : s’adapter',
+        title: '+4 °C en 2100 : s’adapter',
         text: 'Ce que la trajectoire retenue par le PNACC-3 implique pour les bâtiments et les infrastructures.',
         href: 'https://www.linkedin.com/posts/flavielorre_%F0%9D%9F%92%F0%9D%90%82-%F0%9D%90%9E%F0%9D%90%A7-%F0%9D%9F%90%F0%9D%9F%8F%F0%9D%9F%8E%F0%9D%9F%8E-%F0%9D%90%8E%F0%9D%90%A7-%F0%9D%90%AC%F0%9D%90%9A%F0%9D%90%9D%F0%9D%90%9A%F0%9D%90%A9%F0%9D%90%AD%F0%9D%90%9E-activity-7308019514904854528-fHlz',
       },
@@ -881,9 +881,9 @@ export const fr = {
         h: 'Éditeur du site',
         p: [
           'Responsive Utility, société par actions simplifiée.',
-          'SIREN : 908 027 345.',
-          'Siège social et informations d’immatriculation : consultables sur l’Annuaire des entreprises de l’État.',
-          'Directrice de la publication : Flavie Lorre.',
+          'SIREN : 908 027 345.',
+          'Siège social et informations d’immatriculation : consultables sur l’Annuaire des entreprises de l’État.',
+          'Directrice de la publication : Flavie Lorre.',
         ],
         link: { label: 'Fiche Responsive Utility sur l’Annuaire des entreprises', href: 'https://annuaire-entreprises.data.gouv.fr/entreprise/908027345' },
       },
@@ -910,16 +910,16 @@ export const fr = {
 
   privacy: {
     title: 'Politique de confidentialité',
-    updated: 'Dernière mise à jour : décembre 2026',
+    updated: 'Dernière mise à jour : décembre 2026',
     sections: [
       {
         h: 'Responsable du traitement',
-        p: ['Responsive Utility SAS (SIREN 908 027 345). Contact : flavielorre@responsiveutility.com.'],
+        p: ['Responsive Utility SAS (SIREN 908 027 345). Contact : flavielorre@responsiveutility.com.'],
       },
       {
         h: 'Données collectées',
         p: [
-          'Via le formulaire de contact : prénom et nom, organisation, email professionnel, secteur, sujet et contenu du message.',
+          'Via le formulaire de contact : prénom et nom, organisation, email professionnel, secteur, sujet et contenu du message.',
           'Aucune donnée n’est collectée à votre insu. Ce site n’utilise ni cookie publicitaire, ni outil de mesure d’audience, ni traceur tiers. Les polices de caractères sont hébergées sur le site lui-même.',
         ],
       },

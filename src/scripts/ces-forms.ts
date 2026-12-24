@@ -114,7 +114,8 @@ document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) =>
   }
 
   /* -------- steps -------- */
-  function goTo(n: number) {
+  /** Shows step n. `move` is false on page load: no focus change and no scrolling until the visitor acts. */
+  function goTo(n: number, move = true) {
     current = n;
     steps.forEach((s) => (s.hidden = Number(s.dataset.step) !== n));
     if (prev) prev.hidden = n === 1;
@@ -129,9 +130,12 @@ document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) =>
     });
     if (n === steps.length) buildReview();
     errsum.hidden = true;
+    if (!move) return;
     const legend = steps[n - 1].querySelector<HTMLElement>('legend');
     if (legend) { legend.tabIndex = -1; legend.focus({ preventScroll: true }); }
-    form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    // Bring the form back into view only if its top has scrolled out of sight.
+    const top = form.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 
   function answersText(): [string, string][] {
@@ -163,7 +167,7 @@ document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) =>
   if (steps.length) {
     next?.addEventListener('click', () => { if (show(rulesFor(steps[current - 1]), steps[current - 1])) goTo(current + 1); });
     prev?.addEventListener('click', () => goTo(current - 1));
-    goTo(1);
+    goTo(1, false);
     // Do not move focus on first paint
     (document.activeElement as HTMLElement | null)?.blur?.();
   }
