@@ -11,6 +11,8 @@ import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Isolines from '../components/Isolines.astro';
 import SplitTitle from '../components/SplitTitle.astro';
+import OffersBand from '../components/OffersBand.astro';
+import Partners from '../components/ces/Partners.astro';
 import { IMAGES } from '../lib/images';
 import { ROUTES, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
@@ -48,6 +50,9 @@ const cesPast = CES.mode === 'past';
     </section>
   )}
 
+  <!-- Offers -->
+  <OffersBand lang={lang} />
+
   <!-- Vision -->
   <section class="section section--paper vision" aria-labelledby="vision-title">
     <div class="container vision__grid">
@@ -58,13 +63,21 @@ const cesPast = CES.mode === 'past';
         <p data-reveal class="muted">{h.vision.p2}</p>
       </div>
       <figure class="vision__figure">
-        <Photo src={IMAGES.parisMist} alt={h.vision.imageAlt} reveal parallax={5} position="center 80%" sizes="(min-width: 1000px) 42vw, 100vw" class="vision__photo" />
+        <Photo src={IMAGES.parisMist} alt={h.vision.imageAlt} reveal parallax={5} position="center 88%" sizes="(min-width: 1000px) 42vw, 100vw" class="vision__photo" />
         <figcaption class="vision__stat" data-reveal>
           <span class="vision__num" data-drift>{h.vision.figure}</span>
           <span class="vision__stat-text">{h.vision.figureText}</span>
           <a class="text-link vision__src" href={pnaccUrl} rel="noopener" target="_blank">{h.vision.figureSource}</a>
         </figcaption>
       </figure>
+    </div>
+    <div class="container compare" data-reveal>
+      <h3 class="compare__t">{h.vision.compare.title}</h3>
+      <table class="compare__table">
+        <caption class="visually-hidden">{h.vision.compare.title}</caption>
+        <thead><tr><th scope="col">{h.vision.compare.head[0]}</th><th scope="col">{h.vision.compare.head[1]}</th></tr></thead>
+        <tbody>{h.vision.compare.rows.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody>
+      </table>
     </div>
   </section>
 
@@ -92,6 +105,36 @@ const cesPast = CES.mode === 'past';
         ))}
       </ol>
       </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section class="section section--paper" aria-labelledby="sol-title">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>{h.solutions.eyebrow}</p>
+          <SplitTitle id="sol-title" text={h.solutions.title} />
+        </div>
+        <p class="lead" data-reveal>{h.solutions.lead}</p>
+      </div>
+      <SolutionsIndex lang={lang} />
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="section section--light sectors-sec" aria-labelledby="sectors-title">
+    <div class="container">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow" data-reveal>{h.sectors.eyebrow}</p>
+          <SplitTitle id="sectors-title" text={h.sectors.title} />
+        </div>
+        <a class="link-arrow" href={ROUTES.sectors[lang]} data-reveal>{ui.cta.allSectors}<Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="sectors-sec__strip">
+      <SectorsStrip lang={lang} />
     </div>
   </section>
 
@@ -130,36 +173,6 @@ const cesPast = CES.mode === 'past';
     </div>
   </section>
 
-  <!-- Solutions -->
-  <section class="section section--paper" aria-labelledby="sol-title">
-    <div class="container">
-      <div class="sec-head sec-head--split">
-        <div>
-          <p class="eyebrow" data-reveal>{h.solutions.eyebrow}</p>
-          <SplitTitle id="sol-title" text={h.solutions.title} />
-        </div>
-        <p class="lead" data-reveal>{h.solutions.lead}</p>
-      </div>
-      <SolutionsIndex lang={lang} />
-    </div>
-  </section>
-
-  <!-- Sectors -->
-  <section class="section section--light sectors-sec" aria-labelledby="sectors-title">
-    <div class="container">
-      <div class="sec-head sec-head--row">
-        <div>
-          <p class="eyebrow" data-reveal>{h.sectors.eyebrow}</p>
-          <SplitTitle id="sectors-title" text={h.sectors.title} />
-        </div>
-        <a class="link-arrow" href={ROUTES.sectors[lang]} data-reveal>{ui.cta.allSectors}<Icon name="arrow" /></a>
-      </div>
-    </div>
-    <div class="sectors-sec__strip">
-      <SectorsStrip lang={lang} />
-    </div>
-  </section>
-
   <!-- Research -->
   <section class="section section--deep on-dark research" aria-labelledby="research-title">
     <div class="container research__grid">
@@ -192,13 +205,30 @@ const cesPast = CES.mode === 'past';
     </div>
   </section>
 
+  <!-- Partners -->
+  <Partners lang={lang} />
+
+  <!-- News -->
+  <section class="section section--paper" aria-labelledby="news-title">
+    <div class="container">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow" data-reveal>{h.news.eyebrow}</p>
+          <SplitTitle id="news-title" text={h.news.title} />
+        </div>
+        <a class="link-arrow" href={ROUTES.news[lang]} data-reveal>{h.news.cta}<Icon name="arrow" /></a>
+      </div>
+      <NewsList lang={lang} limit={3} />
+    </div>
+  </section>
+
   <!-- Founder -->
   <section class="section section--white founder" aria-labelledby="founder-title">
     <div class="container founder__grid">
-      <div class="founder__mark" aria-hidden="true">
-        <Isolines seed={33} density={9} tone="ink" />
-        <span class="founder__initials">FL</span>
-      </div>
+      <figure class="founder__fig">
+        <Photo src={IMAGES.meeting} alt={lang === 'fr' ? 'Réunion de travail de l’équipe Responsive Utility autour d’une table' : 'Responsive Utility team working session around a table'} reveal sizes="(min-width: 1000px) 40vw, 100vw" class="founder__photo" />
+        <figcaption class="caption">{lang === 'fr' ? 'L’équipe Responsive Utility en séance de travail. Photo : Responsive Utility.' : 'The Responsive Utility team in a working session. Photo: Responsive Utility.'}</figcaption>
+      </figure>
       <div class="founder__text">
         <p class="eyebrow" data-reveal>{h.founder.eyebrow}</p>
         <SplitTitle id="founder-title" text={h.founder.title} />
@@ -216,20 +246,6 @@ const cesPast = CES.mode === 'past';
     </div>
   </section>
 
-  <!-- News -->
-  <section class="section section--paper" aria-labelledby="news-title">
-    <div class="container">
-      <div class="sec-head sec-head--row">
-        <div>
-          <p class="eyebrow" data-reveal>{h.news.eyebrow}</p>
-          <SplitTitle id="news-title" text={h.news.title} />
-        </div>
-        <a class="link-arrow" href={ROUTES.news[lang]} data-reveal>{h.news.cta}<Icon name="arrow" /></a>
-      </div>
-      <NewsList lang={lang} limit={3} />
-    </div>
-  </section>
-
   <CtaBand lang={lang} eyebrow={h.contact.eyebrow} title={h.contact.title} text={h.contact.text} button={h.contact.primary} />
 </Base>
 
@@ -237,21 +253,21 @@ const cesPast = CES.mode === 'past';
   /* CES strip */
   .ces-strip { background: var(--mint-400); color: var(--navy-950); padding-block: clamp(36px, 5vw, 56px); }
   .ces-strip .eyebrow { color: var(--navy-900); }
-  .ces-strip__inner { display: grid; gap: 20px 48px; align-items: end; }
-  .ces-strip__title { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); }
+  .ces-strip__inner { display: grid; gap: 18px 48px; align-items: center; }
+  @media (min-width: 1000px) {
+    .ces-strip__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: 'head facts' 'text ctas'; }
+    .ces-strip__head { grid-area: head; } .ces-strip__text { grid-area: text; } .ces-strip__facts { grid-area: facts; } .ces-strip__ctas { grid-area: ctas; }
+  }
+  .ces-strip__title { margin-block-start: 10px; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); }
   .ces-strip__text { max-inline-size: 54ch; }
   .ces-strip__facts { display: flex; flex-wrap: wrap; gap: 16px 36px; }
   .ces-strip__facts dt { font-size: 0.68rem; opacity: 0.75; }
   .ces-strip__facts dd { font-weight: 600; }
   .ces-strip__cta:hover { color: var(--navy-950) !important; }
-  @media (min-width: 1100px) {
-    .ces-strip__inner { grid-template-columns: 1fr 1.35fr auto; grid-template-areas: 'head text cta' 'head facts cta'; align-items: center; }
-    .ces-strip__head { grid-area: head; } .ces-strip__text { grid-area: text; } .ces-strip__facts { grid-area: facts; } .ces-strip__cta { grid-area: cta; justify-self: end; }
-  }
 
   /* section heads */
-  .sec-head { display: grid; gap: 24px; margin-block-end: clamp(40px, 6vw, 80px); }
-  .sec-head > div > * + * { margin-block-start: 20px; }
+  .sec-head { display: grid; gap: 24px; margin-block-end: clamp(28px, 3.5vw, 48px); }
+  .sec-head > div > * + * { margin-block-start: 14px; }
   .sec-head h2 { max-inline-size: 18ch; }
   @media (min-width: 1000px) {
     .sec-head--split { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 64px; }
@@ -259,17 +275,17 @@ const cesPast = CES.mode === 'past';
   }
 
   /* Vision */
-  .vision__grid { display: grid; gap: clamp(48px, 7vw, 96px); align-items: center; }
+  .vision__grid { display: grid; gap: clamp(32px, 4vw, 56px); align-items: center; }
   .vision__text > * + * { margin-block-start: 24px; }
   .vision__text h2 { max-inline-size: 15ch; }
   .vision__figure { position: relative; margin: 0; }
-  .vision__figure :global(.vision__photo) { aspect-ratio: 4 / 5; max-block-size: 640px; inline-size: 100%; }
+  .vision__figure :global(.vision__photo) { aspect-ratio: 5 / 4; inline-size: 100%; }
   .vision__stat {
     position: relative; display: grid; gap: 10px;
     margin: -72px 0 0 clamp(16px, 6vw, 64px); padding: clamp(24px, 3vw, 36px);
     background: var(--navy-900); color: var(--off-white); max-inline-size: 440px;
   }
-  .vision__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.2rem, 2rem + 5vw, 6rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--mint-400); }
+  .vision__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 1.8rem + 3vw, 4.2rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--mint-400); }
   .vision__stat-text { font-size: 0.95rem; color: var(--steel-300); }
   .vision__src { font-size: 0.8rem; color: var(--steel-400); justify-self: start; }
   @media (min-width: 1000px) { .vision__grid { grid-template-columns: 1fr 1fr; } }
@@ -279,7 +295,7 @@ const cesPast = CES.mode === 'past';
   .approach-sec :global(.approach-sec__iso) { position: absolute; inset: 0; z-index: -1; opacity: 0.14; }
   .approach-sec__head { display: grid; gap: 22px; max-inline-size: 820px; }
   .approach-sec :global(.approach-sec__title) { color: var(--white); }
-  .approach-sec__diagram { margin-block: clamp(48px, 7vw, 96px); padding: clamp(20px, 3vw, 48px); border: 1px solid var(--line-dark); background: rgba(8, 28, 44, 0.6); }
+  .approach-sec__diagram { margin-block: clamp(32px, 4vw, 56px); padding: clamp(20px, 3vw, 48px); border: 1px solid var(--line-dark); background: rgba(8, 28, 44, 0.6); }
   .steps-wrap { position: relative; }
   .steps { display: grid; gap: 36px; }
   .steps__line { display: none; }
@@ -296,10 +312,10 @@ const cesPast = CES.mode === 'past';
 
   /* Health */
   .health { overflow: hidden; }
-  .health__intro { display: grid; gap: 28px; margin-block-end: clamp(48px, 6vw, 80px); }
+  .health__intro { display: grid; gap: 28px; margin-block-end: clamp(28px, 3.5vw, 48px); }
   .health__intro > div > * + * { margin-block-start: 20px; }
-  .health :global(.health__title) { font-size: clamp(2rem, 1.2rem + 3.4vw, 4.2rem); color: var(--white); max-inline-size: 15ch; }
-  .health__grid { display: grid; gap: clamp(40px, 5vw, 72px); align-items: start; }
+  .health :global(.health__title) { font-size: var(--fs-h2); color: var(--white); max-inline-size: 20ch; }
+  .health__grid { display: grid; gap: clamp(24px, 3vw, 44px); align-items: start; }
   .health__qs { display: grid; counter-reset: q; border-block-start: 1px solid var(--line-dark-strong); }
   .health__qs li {
     padding-block: 22px; border-block-end: 1px solid var(--line-dark-strong);
@@ -312,7 +328,7 @@ const cesPast = CES.mode === 'past';
   .legend .mono { font-size: 0.6rem; color: var(--steel-300); }
   .legend__bar { block-size: 6px; background: linear-gradient(90deg, #2b7bc4, #8fd6a8, #f6f1a8, #f39a55, #d7262b); }
   .legend__vals { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--white); }
-  .health__twin { margin-block: clamp(64px, 8vw, 112px) 40px; padding-block-start: clamp(48px, 6vw, 72px); border-block-start: 1px solid var(--line-dark); }
+  .health__twin { margin-block: clamp(40px, 5vw, 72px) 40px; padding-block-start: clamp(24px, 3vw, 44px); border-block-start: 1px solid var(--line-dark); }
   @media (min-width: 1000px) {
     .health__intro { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 64px; }
     .health__grid { grid-template-columns: 0.85fr 1.15fr; }
@@ -323,7 +339,7 @@ const cesPast = CES.mode === 'past';
   .sectors-sec__strip { margin-block-start: 8px; }
 
   /* Research */
-  .research__grid { display: grid; gap: clamp(48px, 6vw, 96px); }
+  .research__grid { display: grid; gap: clamp(32px, 4vw, 56px); }
   .research__head > * + * { margin-block-start: 22px; }
   .research__head h2 { color: var(--white); max-inline-size: 14ch; }
   .research__fig { margin: 40px 0 0; }
@@ -337,7 +353,7 @@ const cesPast = CES.mode === 'past';
     text-decoration: none; color: var(--off-white);
   }
   .project__status { grid-column: 1; color: var(--mint-400); font-size: 0.68rem; }
-  .project__name { grid-column: 1; font-family: var(--font-display); font-weight: 750; font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); letter-spacing: -0.035em; line-height: 1.05; transition: color 0.3s, transform 0.5s var(--ease-out); }
+  .project__name { grid-column: 1; font-family: var(--font-display); font-weight: 750; font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.3rem); letter-spacing: -0.035em; line-height: 1.05; transition: color 0.3s, transform 0.5s var(--ease-out); }
   .project__full { grid-column: 1; color: var(--steel-300); }
   .project :global(.project__go) { grid-column: 2; grid-row: 1 / span 3; inline-size: 30px; block-size: 30px; color: var(--mint-400); transition: transform 0.4s var(--ease-out); }
   .project:hover .project__name { color: var(--mint-400); transform: translateX(10px); }
@@ -345,11 +361,7 @@ const cesPast = CES.mode === 'past';
   @media (min-width: 1000px) { .research__grid { grid-template-columns: 0.9fr 1.1fr; } }
 
   /* Founder */
-  .founder__grid { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
-  .founder__mark { position: relative; aspect-ratio: 1; max-inline-size: 520px; background: var(--off-white); overflow: hidden; display: grid; place-items: center; }
-  .founder__mark :global(svg) { position: absolute; inset: 0; }
-  .founder__initials { position: relative; font-family: var(--font-display); font-weight: 800; font-size: clamp(6rem, 4rem + 10vw, 13rem); letter-spacing: -0.06em; color: var(--navy-900); line-height: 1; }
-  .founder__initials::after { content: ''; position: absolute; inset-inline-end: -0.12em; inset-block-end: 0.18em; inline-size: 0.16em; block-size: 0.16em; background: var(--teal-600); }
+  .founder__grid { display: grid; gap: clamp(28px, 3.5vw, 52px); align-items: center; }
   .founder__text > * + * { margin-block-start: 24px; }
   .founder__quote { margin-inline: 0; padding-inline-start: 24px; border-inline-start: 2px solid var(--teal-600); }
   .founder__quote p { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); line-height: 1.4; letter-spacing: -0.01em; }
@@ -358,4 +370,14 @@ const cesPast = CES.mode === 'past';
   .founder__award .mono { color: var(--teal-700); }
   .founder__li { align-self: center; }
   @media (min-width: 1000px) { .founder__grid { grid-template-columns: 0.8fr 1.2fr; } }
+  .compare { margin-block-start: clamp(32px, 4vw, 56px); }
+  .compare__t { margin-block-end: 18px; max-inline-size: 36ch; }
+  .compare__table { inline-size: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  .compare__table th { padding: 12px 16px; text-align: start; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); border-block-end: 1px solid var(--line-strong, var(--line)); }
+  .compare__table th + th { color: var(--teal-700); }
+  .compare__table td { padding: 14px 16px; vertical-align: top; border-block-end: 1px solid var(--line); color: var(--ink-soft); inline-size: 50%; }
+  .compare__table td + td { color: var(--ink); font-weight: 500; background: rgba(0, 143, 136, 0.06); border-inline-start: 2px solid var(--teal-600, #008f88); }
+  @media (max-width: 640px) { .compare__table th, .compare__table td { padding: 10px; font-size: 0.9rem; } }
+  .founder__fig { margin: 0; }
+  .founder__photo { aspect-ratio: 4 / 3; }
 </style>

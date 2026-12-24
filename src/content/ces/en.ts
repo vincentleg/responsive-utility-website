@@ -5,7 +5,7 @@
  */
 export const cesEn = {
   meta: {
-    home: { title: 'Responsive Utility at CES 2027 | Predict energy risks. Protect what matters.', description: 'Predictive AI and physics-based digital twins to anticipate how extreme heat and energy disruptions affect buildings, equipment and critical operations. Meet us at CES 2027, Eureka Park, booth 60400.' },
+    home: { title: 'Responsive Utility at CES 2027 | Predict energy risks. Protect what matters.', description: 'Predictive AI and physics-based digital twins to anticipate how extreme heat and energy disruptions affect buildings, equipment and critical operations. Meet us at CES 2027 in Eureka Park, on the French Pavilion (island 60400).' },
     health: { title: 'Hospital thermal resilience: find what fails first in a heat wave', description: 'Zone-by-zone heat-risk map for hospitals and nursing homes, cooling capacity stress test for today and 2050, and ranked fixes. Energy and thermal stress testing with calibrated digital twins.' },
     city: { title: 'Public buildings: rank your portfolio for heat and energy waste', description: 'Schools, libraries, gyms, town halls: one ranked view of your public portfolio, climate stress tests and the right fix for each building.' },
     industry: { title: 'Industrial buildings: separate production heat from building losses', description: 'Factories and warehouses: measure building losses, check cooling capacity in heat waves and rank insulation, heat recovery and heat pump investments.' },
@@ -32,7 +32,7 @@ export const cesEn = {
     home: 'CES 2027 home',
   },
 
-  eventBar: ['CES 2027', 'French Pavilion by Business France', 'Eureka Park', 'Booth 60400', 'Venetian Expo, Hall G', 'January 6–9, 2027'],
+  eventBar: ['CES 2027', 'French Pavilion by Business France', 'Eureka Park', 'Pavilion island 60400', 'Venetian Expo, Hall G', 'January 6–9, 2027'],
 
   common: {
     tagline: ['Predict energy risks.', 'Protect what matters.'],
@@ -61,15 +61,15 @@ export const cesEn = {
     title: 'Buildings are designed for the climate of the past.',
     text: 'Pick a hospital, a care home, a school or a production line. Set the year to today, 2030, 2050 or 2100, run a five-day heat wave and see which zones fail first. Then choose the fixes and compare your plan with ours.',
     cta: 'Launch Heat Check',
-    tablet: 'Works on tablets, also offline once loaded.',
+    tablet: 'Designed for tablets and touch screens.',
     note: 'Illustrative scenarios based on France’s reference warming trajectory (TRACC), not a simulation of a specific building.',
     english: 'The demo is in English.',
   },
 
   hero: {
     title: ['Predict energy risks.', 'Protect what matters.'],
-    lead: 'Using predictive AI and physics-based digital twins, we identify how extreme heat and energy disruptions could affect your buildings, equipment and critical operations.',
-    lead2: 'We help you anticipate vulnerabilities, protect people and prioritize investments in a changing climate.',
+    eyebrow: 'Energy and thermal stress tests for critical buildings',
+    lead: 'We combine predictive AI and physics-based digital twins to show how extreme heat and power disruptions could affect hospitals, public buildings and industrial sites, and which investments reduce the risk first.',
     chips: ['Top floor · overheating risk', 'Roof · heat loss', 'Night cooling · quick win'],
   },
 
@@ -169,9 +169,9 @@ export const cesEn = {
       { k: 'Venue', v: 'Venetian Expo, Hall G' },
       { k: 'Area', v: 'Eureka Park' },
       { k: 'Pavilion', v: 'French Pavilion by Business France' },
-      { k: 'Booth', v: '60400' },
+      { k: 'Pavilion island', v: '60400' },
     ],
-    boothNote: 'Booth 60400 is the French Pavilion island. Our exact position within it will be shown here once confirmed.',
+    boothNote: '60400 is the number of the French Pavilion island, shared by several exhibitors. Our exact spot within it will be added here once confirmed.',
     book: 'Book a meeting at CES',
   },
 

@@ -7,7 +7,7 @@ import type { CesContent } from './en';
 
 export const cesFr: CesContent = {
   meta: {
-    home: { title: 'Responsive Utility au CES 2027 | Anticiper les risques énergétiques. Protéger l’essentiel.', description: 'IA prédictive et jumeaux numériques fondés sur la physique pour anticiper les effets de la chaleur extrême et des perturbations énergétiques sur les bâtiments et les activités critiques. Au CES 2027, Eureka Park, stand 60400.' },
+    home: { title: 'Responsive Utility au CES 2027 | Anticiper les risques énergétiques. Protéger l’essentiel.', description: 'IA prédictive et jumeaux numériques fondés sur la physique pour anticiper les effets de la chaleur extrême et des perturbations énergétiques sur les bâtiments et les activités critiques. Au CES 2027, à Eureka Park, sur le Pavillon France (îlot 60400).' },
     health: { title: 'Résilience thermique des hôpitaux : ce qui lâche en premier en canicule', description: 'Carte du risque de chaleur zone par zone pour hôpitaux et EHPAD, test de résistance des installations de froid aujourd’hui et en 2050, solutions classées. Stress test énergétique et thermique par jumeaux numériques calibrés.' },
     city: { title: 'Bâtiments publics : classez votre patrimoine face à la chaleur et au gaspillage', description: 'Écoles, bibliothèques, gymnases, mairies : une vue hiérarchisée de votre patrimoine public, des tests de résistance au climat futur et la bonne solution pour chaque bâtiment.' },
     industry: { title: 'Bâtiments industriels : séparer la chaleur de production des pertes du bâti', description: 'Usines et entrepôts : mesurer les pertes du bâtiment, vérifier la capacité du froid en canicule et classer isolation, récupération de chaleur et pompes à chaleur.' },
@@ -34,7 +34,7 @@ export const cesFr: CesContent = {
     home: 'Accueil CES 2027',
   },
 
-  eventBar: ['CES 2027', 'Pavillon France de Business France', 'Eureka Park', 'Stand 60400', 'Venetian Expo, Hall G', '6–9 janvier 2027'],
+  eventBar: ['CES 2027', 'Pavillon France de Business France', 'Eureka Park', 'Îlot 60400', 'Venetian Expo, Hall G', '6–9 janvier 2027'],
 
   common: {
     tagline: ['Anticiper les risques énergétiques.', 'Protéger l’essentiel.'],
@@ -63,15 +63,15 @@ export const cesFr: CesContent = {
     title: 'Les bâtiments sont conçus pour le climat d’hier.',
     text: 'Choisissez un hôpital, un EHPAD, une école ou une ligne de production. Réglez l’année sur aujourd’hui, 2030, 2050 ou 2100, lancez une canicule de cinq jours et voyez quelles zones lâchent en premier. Choisissez ensuite les mesures et comparez votre plan au nôtre.',
     cta: 'Lancer Heat Check',
-    tablet: 'Fonctionne sur tablette, et hors ligne une fois chargé.',
+    tablet: 'Conçu pour les tablettes et les écrans tactiles.',
     note: 'Scénarios illustratifs fondés sur la trajectoire de réchauffement de référence (TRACC), et non simulation d’un bâtiment réel.',
     english: 'La démonstration est en anglais.',
   },
 
   hero: {
     title: ['Anticipez les risques énergétiques.', 'Protégez l’essentiel.'],
-    lead: 'Grâce à l’IA prédictive et à des jumeaux numériques fondés sur la physique, nous identifions les effets possibles de la chaleur extrême et des perturbations énergétiques sur vos bâtiments, vos équipements et vos activités critiques.',
-    lead2: 'Nous vous aidons à anticiper les vulnérabilités, à protéger les personnes et à hiérarchiser vos investissements dans un climat qui change.',
+    eyebrow: 'Stress tests énergétiques et thermiques des bâtiments critiques',
+    lead: 'Nous associons IA prédictive et jumeaux numériques fondés sur la physique pour montrer comment la chaleur extrême et les coupures d’électricité pourraient affecter hôpitaux, bâtiments publics et sites industriels, et quels investissements réduisent le risque en priorité.',
     chips: ['Dernier étage · risque de surchauffe', 'Toiture · pertes de chaleur', 'Fraîcheur nocturne · gain rapide'],
   },
 
@@ -171,9 +171,9 @@ export const cesFr: CesContent = {
       { k: 'Lieu', v: 'Venetian Expo, Hall G' },
       { k: 'Zone', v: 'Eureka Park' },
       { k: 'Pavillon', v: 'Pavillon France de Business France' },
-      { k: 'Stand', v: '60400' },
+      { k: 'Îlot du Pavillon', v: '60400' },
     ],
-    boothNote: 'Le stand 60400 correspond à l’îlot du Pavillon France. Notre emplacement exact au sein de l’îlot sera indiqué ici dès sa confirmation.',
+    boothNote: '60400 est le numéro de l’îlot du Pavillon France, partagé par plusieurs exposants. Notre emplacement exact y sera indiqué dès sa confirmation.',
     book: 'Prendre rendez-vous au CES',
   },
 

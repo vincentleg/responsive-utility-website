@@ -33,7 +33,7 @@ const event = {
   endDate: CES.endDate,
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: { '@type': 'Place', name: 'Venetian Expo, Eureka Park (Hall G), booth 60400', address: { '@type': 'PostalAddress', streetAddress: '201 Sands Ave', addressLocality: 'Las Vegas', addressRegion: 'NV', addressCountry: 'US' } },
+  location: { '@type': 'Place', name: 'Venetian Expo, Eureka Park (Hall G), French Pavilion island 60400', address: { '@type': 'PostalAddress', streetAddress: '201 Sands Ave', addressLocality: 'Las Vegas', addressRegion: 'NV', addressCountry: 'US' } },
   organizer: { '@id': `${SITE_URL}/#organization` },
   url: SITE_URL + ROUTES.ces[lang],
   inLanguage: fr ? 'fr-FR' : 'en',
@@ -45,7 +45,7 @@ const event = {
   <section class="ces-hero on-dark" data-hero>
     <div class="container ces-hero__grid">
       <div>
-        <p class="ces-hero__badge" data-reveal style="--delay:0.1s">CES 2027 · Eureka Park · {fr ? 'Stand' : 'Booth'} 60400</p>
+        <p class="eyebrow" data-reveal style="--delay:0.1s">{c.hero.eyebrow}</p>
         <h1 data-split aria-label={c.hero.title.join(' ')}>
           {c.hero.title.map((line, li) => (
             <span class:list={['hero-line', { 'accent-line': li === 1 }]} aria-hidden="true">
@@ -54,7 +54,6 @@ const event = {
           ))}
         </h1>
         <p class="lead" data-reveal>{c.hero.lead}</p>
-        <p class="lead lead--2" data-reveal style="--delay:0.55s">{c.hero.lead2}</p>
         <div class="btn-row" data-reveal style="--delay:0.65s">
           <a class="btn btn--mint" href={`${ROUTES.cesContact[lang]}#assessment`}>{c.common.ctaAssess}<Icon name="arrow" /></a>
           {CES.bookingUrl && <a class="btn btn--ghost-light" href={CES.bookingUrl} target="_blank" rel="noopener">{c.common.ctaCall}<span class="visually-hidden"> {c.common.newTab}</span><Icon name="calendar" /></a>}
@@ -202,7 +201,7 @@ const event = {
   <MeetCes lang={lang} />
 
   <!-- 12. Partners -->
-  <Partners lang={lang} note={fr ? 'Partenaires de recherche, industriels et institutionnels de Responsive Utility. Leur présence ne vaut pas référence client.' : 'Responsive Utility’s research, industry and institutional partners. Their presence does not imply a client relationship.'} />
+  <Partners lang={lang} />
 
   <!-- 13. Contact -->
   <section class="section section--deep cta-final" aria-labelledby="cta-h">
@@ -249,12 +248,12 @@ const event = {
   .sci__facts dd { color: var(--ink-soft); }
   .sci__fig { margin: 0; }
   .sci__fig :global(.photo) { aspect-ratio: 4 / 3; }
-  .sci__pillars { margin-block-start: clamp(48px, 6vw, 80px); }
+  .sci__pillars { margin-block-start: clamp(28px, 3.5vw, 48px); }
   .sci__more { margin-block-start: 32px; }
 
   :global(.mission__h) { max-inline-size: 24ch !important; }
-  .stat { display: grid; gap: 16px 40px; align-items: center; margin-block-start: clamp(48px, 6vw, 88px); padding-block-start: 40px; border-block-start: 1px solid var(--line-dark); }
-  .stat__v { font-family: var(--font-display); font-weight: 750; font-size: clamp(3.6rem, 2rem + 8vw, 9rem); line-height: 0.95; letter-spacing: -0.045em; color: var(--mint-400); white-space: nowrap; }
+  .stat { display: grid; gap: 16px 40px; align-items: center; margin-block-start: clamp(28px, 3.5vw, 48px); padding-block-start: 40px; border-block-start: 1px solid var(--line-dark); }
+  .stat__v { font-family: var(--font-display); font-weight: 750; font-size: clamp(3rem, 2rem + 4.5vw, 5.75rem); line-height: 0.95; letter-spacing: -0.045em; color: var(--mint-400); white-space: nowrap; }
   .stat__t { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; max-inline-size: 26ch; }
   .stat__s { margin-block-start: 10px; color: var(--steel-400); }
   @media (min-width: 900px) { .stat { grid-template-columns: auto 1fr; } }

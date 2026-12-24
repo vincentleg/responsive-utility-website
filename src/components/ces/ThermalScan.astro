@@ -39,7 +39,7 @@ const V: Record<string, { blocks: Block[]; spots: Spot[]; chipAt: Chip[]; extras
       { cx: 720, cy: 300, rx: 150, ry: 50, heat: 0.55 },
       { cx: 300, cy: 470, rx: 160, ry: 40, heat: 0.2 },
     ],
-    chipAt: [{ x: 36, y: 33 }, { x: 37, y: 22 }, { x: 72, y: 66 }],
+    chipAt: [{ x: 18, y: 36 }, { x: 44, y: 19 }, { x: 76, y: 68 }],
   },
   hospital: {
     blocks: [
@@ -194,7 +194,7 @@ function roofPath(b: Block) {
     {chips.length > 0 && (
       <ul class="tscan__chips" role="list" aria-hidden="true">
         {chips.map((c, i) => (
-          <li class="tscan__chip" style={`--cx:${cfg.chipAt[i]?.x ?? 50}%;--cy:${cfg.chipAt[i]?.y ?? 50}%;--ci:${i}`}>
+          <li class="tscan__chip" style={`--cx:${cfg.chipAt[i]?.x ?? 50}%;--cxn:${cfg.chipAt[i]?.x ?? 50};--cy:${cfg.chipAt[i]?.y ?? 50}%;--ci:${i}`}>
             <span class="tscan__dot" aria-hidden="true"></span><span>{c}</span>
           </li>
         ))}
@@ -321,10 +321,11 @@ function roofPath(b: Block) {
     padding: 6px 10px 6px 8px;
     background: rgba(3, 24, 32, 0.84); border: 1px solid var(--line-dark-strong);
     font-size: 0.78rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
-    transform: translate(-10%, -50%);
+    /* anchor proportionally to the x position so a chip never leaves the frame */
+    transform: translate(calc(var(--cxn) * -1%), -50%);
   }
   html.motion .tscan__chip { opacity: 0; animation: chip-in 0.7s var(--ease-out) forwards; animation-delay: calc(2.2s + var(--ci) * 0.25s); }
-  @keyframes chip-in { from { opacity: 0; transform: translate(-10%, -30%); } to { opacity: 1; transform: translate(-10%, -50%); } }
+  @keyframes chip-in { from { opacity: 0; transform: translate(calc(var(--cxn) * -1%), -30%); } to { opacity: 1; transform: translate(calc(var(--cxn) * -1%), -50%); } }
   .tscan__dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--heat-500); box-shadow: 0 0 0 4px rgba(255, 122, 89, 0.25); flex: none; }
   .tscan__chip:nth-child(3) .tscan__dot { background: var(--mint-400); box-shadow: 0 0 0 4px rgba(151, 216, 196, 0.25); }
 
