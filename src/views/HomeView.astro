@@ -1,0 +1,352 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeHero from '../components/HomeHero.astro';
+import ApproachDiagram from '../components/ApproachDiagram.astro';
+import DigitalTwin from '../components/DigitalTwin.astro';
+import SolutionsIndex from '../components/SolutionsIndex.astro';
+import SectorsStrip from '../components/SectorsStrip.astro';
+import NewsList from '../components/NewsList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Isolines from '../components/Isolines.astro';
+import SplitTitle from '../components/SplitTitle.astro';
+import { IMAGES } from '../lib/images';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getContent } from '../content';
+import { CES, COMPANY } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = getContent(lang);
+const h = C.home;
+const ui = t(lang);
+const R = C.research.projects;
+const pnaccUrl = 'https://www.ecologie.gouv.fr/dossiers/france-sadapte/3e-plan-national-dadaptation-changement-climatique';
+const cesPast = CES.mode === 'past';
+---
+<Base lang={lang} routeKey="home" title={C.meta.home.title} description={C.meta.home.description}>
+  <HomeHero lang={lang} />
+
+  {CES.mode !== 'off' && (
+    <section class="ces-strip" aria-labelledby="ces-title">
+      <div class="container ces-strip__inner">
+        <div class="ces-strip__head">
+          <p class="eyebrow" data-reveal>{h.ces.eyebrow}</p>
+          <h2 id="ces-title" class="ces-strip__title" data-reveal>{cesPast ? h.ces.pastTitle : h.ces.title}</h2>
+        </div>
+        <p class="ces-strip__text" data-reveal>{cesPast ? h.ces.pastText : h.ces.text}</p>
+        <dl class="ces-strip__facts" data-reveal>
+          {h.ces.facts.map((f) => <div><dt class="mono">{f.k}</dt><dd>{f.v}</dd></div>)}
+        </dl>
+        <a class="link-arrow ces-strip__cta" href={ROUTES.ces[lang]} data-reveal>{h.ces.cta}<Icon name="arrow" /></a>
+      </div>
+    </section>
+  )}
+
+  <!-- Vision -->
+  <section class="section section--paper vision" aria-labelledby="vision-title">
+    <div class="container vision__grid">
+      <div class="vision__text">
+        <p class="eyebrow" data-reveal>{h.vision.eyebrow}</p>
+        <SplitTitle id="vision-title" text={h.vision.title} />
+        <p class="lead" data-reveal>{h.vision.p1}</p>
+        <p data-reveal class="muted">{h.vision.p2}</p>
+      </div>
+      <figure class="vision__figure">
+        <Photo src={IMAGES.parisMist} alt={h.vision.imageAlt} reveal parallax={5} position="center 80%" sizes="(min-width: 1000px) 42vw, 100vw" class="vision__photo" />
+        <figcaption class="vision__stat" data-reveal>
+          <span class="vision__num" data-drift>{h.vision.figure}</span>
+          <span class="vision__stat-text">{h.vision.figureText}</span>
+          <a class="text-link vision__src" href={pnaccUrl} rel="noopener" target="_blank">{h.vision.figureSource}</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="section section--deep on-dark approach-sec" aria-labelledby="approach-title">
+    <Isolines class="approach-sec__iso" seed={5} density={9} />
+    <div class="container">
+      <div class="approach-sec__head">
+        <p class="eyebrow" data-reveal>{h.approach.eyebrow}</p>
+        <SplitTitle id="approach-title" text={h.approach.title} class="display approach-sec__title" />
+        <p class="lead" data-reveal>{h.approach.lead}</p>
+      </div>
+      <div class="approach-sec__diagram">
+        <ApproachDiagram {...h.approach.diagram} />
+      </div>
+      <div class="steps-wrap">
+      <span class="steps__line" aria-hidden="true"><span data-progress></span></span>
+      <ol class="steps" role="list">
+        {h.approach.steps.map((s) => (
+          <li class="step" data-reveal>
+            <p class="mono step__k">{s.k}</p>
+            <h3 class="step__t">{s.title}</h3>
+            <p class="step__d">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Healthcare -->
+  <section class="section section--dark on-dark health" aria-labelledby="health-title">
+    <div class="container">
+      <div class="health__intro">
+        <div>
+          <p class="eyebrow" data-reveal>{h.health.eyebrow}</p>
+          <SplitTitle id="health-title" text={h.health.title} class="health__title" />
+        </div>
+        <p class="lead" data-reveal>{h.health.lead}</p>
+      </div>
+
+      <div class="health__grid">
+        <ul class="health__qs" role="list">
+          {h.health.questions.map((q) => <li data-reveal>{q}</li>)}
+        </ul>
+        <figure class="health__map">
+          <div class="health__map-img">
+            <Photo src={IMAGES.heatMap} alt={h.health.mapAlt} reveal sizes="(min-width: 1000px) 55vw, 100vw" widths={[480, 768, 1080, 1440, 1876]} />
+            <div class="legend" aria-hidden="true">
+              <span class="mono">{h.health.legendLabel}</span>
+              <span class="legend__bar"></span>
+              <span class="legend__vals"><span>{h.health.legendMin}</span><span>{h.health.legendMax}</span></span>
+            </div>
+          </div>
+          <figcaption class="caption">{h.health.mapCaption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="health__twin">
+        <DigitalTwin lang={lang} id="twin-home" />
+      </div>
+      <a class="link-arrow" href={ROUTES.health[lang]} data-reveal>{h.health.cta}<Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section class="section section--paper" aria-labelledby="sol-title">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>{h.solutions.eyebrow}</p>
+          <SplitTitle id="sol-title" text={h.solutions.title} />
+        </div>
+        <p class="lead" data-reveal>{h.solutions.lead}</p>
+      </div>
+      <SolutionsIndex lang={lang} />
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="section section--light sectors-sec" aria-labelledby="sectors-title">
+    <div class="container">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow" data-reveal>{h.sectors.eyebrow}</p>
+          <SplitTitle id="sectors-title" text={h.sectors.title} />
+        </div>
+        <a class="link-arrow" href={ROUTES.sectors[lang]} data-reveal>{ui.cta.allSectors}<Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="sectors-sec__strip">
+      <SectorsStrip lang={lang} />
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="section section--deep on-dark research" aria-labelledby="research-title">
+    <div class="container research__grid">
+      <div class="research__head">
+        <p class="eyebrow" data-reveal>{h.research.eyebrow}</p>
+        <SplitTitle id="research-title" text={h.research.title} />
+        <p class="lead" data-reveal>{h.research.lead}</p>
+        <Photo src={IMAGES.lab} alt={h.research.imageAlt} reveal sizes="(min-width: 1000px) 38vw, 100vw" class="research__photo" widths={[480, 768, 1080]} />
+      </div>
+      <ul class="projects" role="list">
+        {[
+          { p: R.pe4a, href: ROUTES.pe4a[lang], extra: R.pe4a.full },
+          { p: R.flexingrid, href: ROUTES.research[lang] + '#flexingrid', extra: R.flexingrid.full },
+          { p: R.powerlost, href: ROUTES.research[lang] + '#powerlost', extra: R.powerlost.full },
+          { p: R.bank, href: ROUTES.energyBank[lang], extra: R.bank.full },
+        ].map(({ p, href, extra }) => (
+          <li data-reveal>
+            <a class="project" href={href}>
+              <span class="mono project__status">{p.status}</span>
+              <span class="project__name">{p.name}</span>
+              <span class="project__full">{extra}</span>
+              <Icon name="arrow" class="project__go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="section section--white founder" aria-labelledby="founder-title">
+    <div class="container founder__grid">
+      <div class="founder__mark" aria-hidden="true">
+        <Isolines seed={33} density={9} tone="ink" />
+        <span class="founder__initials">FL</span>
+      </div>
+      <div class="founder__text">
+        <p class="eyebrow" data-reveal>{h.founder.eyebrow}</p>
+        <SplitTitle id="founder-title" text={h.founder.title} />
+        <p class="lead" data-reveal>{h.founder.text}</p>
+        <blockquote class="founder__quote" data-reveal>
+          <p>{lang === 'fr' ? `« ${h.founder.quote} »` : `“${h.founder.quote}”`}</p>
+          <footer>{h.founder.quoteSource}</footer>
+        </blockquote>
+        <p class="founder__award" data-reveal><span class="mono">Mariannes du Climat</span>{h.founder.award}</p>
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--ghost" href={ROUTES.about[lang]}>{h.founder.cta}<Icon name="arrow" /></a>
+          <a class="link-arrow founder__li" href={COMPANY.founderLinkedin} rel="noopener" target="_blank">LinkedIn<Icon name="arrow-up-right" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section section--paper" aria-labelledby="news-title">
+    <div class="container">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow" data-reveal>{h.news.eyebrow}</p>
+          <SplitTitle id="news-title" text={h.news.title} />
+        </div>
+        <a class="link-arrow" href={ROUTES.news[lang]} data-reveal>{h.news.cta}<Icon name="arrow" /></a>
+      </div>
+      <NewsList lang={lang} limit={3} />
+    </div>
+  </section>
+
+  <CtaBand lang={lang} eyebrow={h.contact.eyebrow} title={h.contact.title} text={h.contact.text} button={h.contact.primary} />
+</Base>
+
+<style>
+  /* CES strip */
+  .ces-strip { background: var(--mint-400); color: var(--navy-950); padding-block: clamp(36px, 5vw, 56px); }
+  .ces-strip .eyebrow { color: var(--navy-900); }
+  .ces-strip__inner { display: grid; gap: 20px 48px; align-items: end; }
+  .ces-strip__title { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); }
+  .ces-strip__text { max-inline-size: 54ch; }
+  .ces-strip__facts { display: flex; flex-wrap: wrap; gap: 16px 36px; }
+  .ces-strip__facts dt { font-size: 0.68rem; opacity: 0.75; }
+  .ces-strip__facts dd { font-weight: 600; }
+  .ces-strip__cta:hover { color: var(--navy-950) !important; }
+  @media (min-width: 1100px) {
+    .ces-strip__inner { grid-template-columns: 1fr 1.35fr auto; grid-template-areas: 'head text cta' 'head facts cta'; align-items: center; }
+    .ces-strip__head { grid-area: head; } .ces-strip__text { grid-area: text; } .ces-strip__facts { grid-area: facts; } .ces-strip__cta { grid-area: cta; justify-self: end; }
+  }
+
+  /* section heads */
+  .sec-head { display: grid; gap: 24px; margin-block-end: clamp(40px, 6vw, 80px); }
+  .sec-head > div > * + * { margin-block-start: 20px; }
+  .sec-head h2 { max-inline-size: 18ch; }
+  @media (min-width: 1000px) {
+    .sec-head--split { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 64px; }
+    .sec-head--row { grid-template-columns: 1fr auto; align-items: end; }
+  }
+
+  /* Vision */
+  .vision__grid { display: grid; gap: clamp(48px, 7vw, 96px); align-items: center; }
+  .vision__text > * + * { margin-block-start: 24px; }
+  .vision__text h2 { max-inline-size: 15ch; }
+  .vision__figure { position: relative; margin: 0; }
+  .vision__figure :global(.vision__photo) { aspect-ratio: 4 / 5; max-block-size: 640px; inline-size: 100%; }
+  .vision__stat {
+    position: relative; display: grid; gap: 10px;
+    margin: -72px 0 0 clamp(16px, 6vw, 64px); padding: clamp(24px, 3vw, 36px);
+    background: var(--navy-900); color: var(--off-white); max-inline-size: 440px;
+  }
+  .vision__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.2rem, 2rem + 5vw, 6rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--mint-400); }
+  .vision__stat-text { font-size: 0.95rem; color: var(--steel-300); }
+  .vision__src { font-size: 0.8rem; color: var(--steel-400); justify-self: start; }
+  @media (min-width: 1000px) { .vision__grid { grid-template-columns: 1fr 1fr; } }
+
+  /* Approach */
+  .approach-sec { overflow: hidden; isolation: isolate; }
+  .approach-sec :global(.approach-sec__iso) { position: absolute; inset: 0; z-index: -1; opacity: 0.14; }
+  .approach-sec__head { display: grid; gap: 22px; max-inline-size: 820px; }
+  .approach-sec :global(.approach-sec__title) { color: var(--white); }
+  .approach-sec__diagram { margin-block: clamp(48px, 7vw, 96px); padding: clamp(20px, 3vw, 48px); border: 1px solid var(--line-dark); background: rgba(8, 28, 44, 0.6); }
+  .steps-wrap { position: relative; }
+  .steps { display: grid; gap: 36px; }
+  .steps__line { display: none; }
+  .step { display: grid; gap: 10px; padding-inline-start: 20px; border-inline-start: 1px solid var(--line-dark-strong); }
+  .step__k { color: var(--mint-400); }
+  .step__t { color: var(--white); font-size: 1.25rem; }
+  .step__d { color: var(--steel-300); font-size: 0.97rem; }
+  @media (min-width: 900px) {
+    .steps { grid-template-columns: repeat(4, 1fr); gap: 32px; padding-block-start: 32px; }
+    .steps__line { display: block; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 1px; background: var(--line-dark-strong); }
+    .steps__line span { position: absolute; inset: 0; background: var(--mint-400); transform-origin: left; }
+    .step { padding-inline-start: 0; border-inline-start: 0; }
+  }
+
+  /* Health */
+  .health { overflow: hidden; }
+  .health__intro { display: grid; gap: 28px; margin-block-end: clamp(48px, 6vw, 80px); }
+  .health__intro > div > * + * { margin-block-start: 20px; }
+  .health :global(.health__title) { font-size: clamp(2rem, 1.2rem + 3.4vw, 4.2rem); color: var(--white); max-inline-size: 15ch; }
+  .health__grid { display: grid; gap: clamp(40px, 5vw, 72px); align-items: start; }
+  .health__qs { display: grid; counter-reset: q; border-block-start: 1px solid var(--line-dark-strong); }
+  .health__qs li {
+    padding-block: 22px; border-block-end: 1px solid var(--line-dark-strong);
+    font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1rem + 0.6vw, 1.45rem); line-height: 1.3; letter-spacing: -0.015em; color: var(--white);
+  }
+  .health__map { margin: 0; }
+  .health__map-img { position: relative; aspect-ratio: 1876 / 1078; }
+  .health__map-img :global(.photo) { position: absolute; inset: 0; }
+  .legend { position: absolute; inset-block-end: 12px; inset-inline-start: 12px; display: grid; gap: 6px; padding: 10px 12px; background: rgba(4, 17, 27, 0.82); inline-size: min(260px, 70%); }
+  .legend .mono { font-size: 0.6rem; color: var(--steel-300); }
+  .legend__bar { block-size: 6px; background: linear-gradient(90deg, #2b7bc4, #8fd6a8, #f6f1a8, #f39a55, #d7262b); }
+  .legend__vals { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--white); }
+  .health__twin { margin-block: clamp(64px, 8vw, 112px) 40px; padding-block-start: clamp(48px, 6vw, 72px); border-block-start: 1px solid var(--line-dark); }
+  @media (min-width: 1000px) {
+    .health__intro { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 64px; }
+    .health__grid { grid-template-columns: 0.85fr 1.15fr; }
+  }
+
+  /* Sectors */
+  .sectors-sec { padding-block-end: 0; }
+  .sectors-sec__strip { margin-block-start: 8px; }
+
+  /* Research */
+  .research__grid { display: grid; gap: clamp(48px, 6vw, 96px); }
+  .research__head > * + * { margin-block-start: 22px; }
+  .research__head h2 { color: var(--white); max-inline-size: 14ch; }
+  .research__head :global(.research__photo) { aspect-ratio: 16 / 10; margin-block-start: 40px; }
+  .projects { border-block-start: 1px solid var(--line-dark-strong); align-self: start; }
+  .project {
+    position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: center;
+    padding-block: clamp(24px, 3vw, 36px); border-block-end: 1px solid var(--line-dark-strong);
+    text-decoration: none; color: var(--off-white);
+  }
+  .project__status { grid-column: 1; color: var(--mint-400); font-size: 0.68rem; }
+  .project__name { grid-column: 1; font-family: var(--font-display); font-weight: 750; font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); letter-spacing: -0.035em; line-height: 1.05; transition: color 0.3s, transform 0.5s var(--ease-out); }
+  .project__full { grid-column: 1; color: var(--steel-300); }
+  .project :global(.project__go) { grid-column: 2; grid-row: 1 / span 3; inline-size: 30px; block-size: 30px; color: var(--mint-400); transition: transform 0.4s var(--ease-out); }
+  .project:hover .project__name { color: var(--mint-400); transform: translateX(10px); }
+  .project:hover :global(.project__go) { transform: translateX(6px); }
+  @media (min-width: 1000px) { .research__grid { grid-template-columns: 0.9fr 1.1fr; } }
+
+  /* Founder */
+  .founder__grid { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .founder__mark { position: relative; aspect-ratio: 1; max-inline-size: 520px; background: var(--off-white); overflow: hidden; display: grid; place-items: center; }
+  .founder__mark :global(svg) { position: absolute; inset: 0; }
+  .founder__initials { position: relative; font-family: var(--font-display); font-weight: 800; font-size: clamp(6rem, 4rem + 10vw, 13rem); letter-spacing: -0.06em; color: var(--navy-900); line-height: 1; }
+  .founder__initials::after { content: ''; position: absolute; inset-inline-end: -0.12em; inset-block-end: 0.18em; inline-size: 0.16em; block-size: 0.16em; background: var(--teal-600); }
+  .founder__text > * + * { margin-block-start: 24px; }
+  .founder__quote { margin-inline: 0; padding-inline-start: 24px; border-inline-start: 2px solid var(--teal-600); }
+  .founder__quote p { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); line-height: 1.4; letter-spacing: -0.01em; }
+  .founder__quote footer { margin-block-start: 10px; font-size: 0.85rem; color: var(--ink-soft); }
+  .founder__award { display: grid; gap: 6px; font-size: 0.95rem; color: var(--ink-soft); }
+  .founder__award .mono { color: var(--teal-700); }
+  .founder__li { align-self: center; }
+  @media (min-width: 1000px) { .founder__grid { grid-template-columns: 0.8fr 1.2fr; } }
+</style>

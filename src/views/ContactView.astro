@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getContent } from '../content';
+import { COMPANY } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = getContent(lang);
+const c = C.contact;
+const ui = t(lang);
+const crumbs = [{ name: ui.nav.contact, key: 'contact' as const }];
+const ld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: C.meta.contact.title, about: { '@id': 'https://www.responsiveutility.com/#organization' } }];
+---
+<Base lang={lang} routeKey="contact" title={C.meta.contact.title} description={C.meta.contact.description} breadcrumbs={crumbs} jsonLd={ld}>
+  <PageHero lang={lang} eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} crumbs={crumbs} seed={43} compact />
+
+  <section class="section section--paper">
+    <div class="container contact">
+      <aside class="contact__direct" aria-labelledby="direct-t">
+        <h2 id="direct-t" class="h3">{c.direct.title}</h2>
+        <dl>
+          <div>
+            <dt class="mono">{c.direct.email}</dt>
+            <dd><a class="contact__link" href={`mailto:${COMPANY.email}`}><Icon name="mail" />{COMPANY.email}</a></dd>
+          </div>
+          <div>
+            <dt class="mono">{c.direct.linkedin}</dt>
+            <dd><a class="contact__link" href={COMPANY.linkedin} rel="noopener" target="_blank"><Icon name="linkedin" />{c.direct.linkedinText}</a></dd>
+          </div>
+        </dl>
+        <p class="contact__privacy">{c.privacyNote}</p>
+      </aside>
+      <div class="contact__form">
+        <h2 class="h3 contact__form-t">{c.formTitle}</h2>
+        <ContactForm lang={lang} />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact { display: grid; gap: clamp(48px, 6vw, 96px); align-items: start; }
+  .contact__direct { display: grid; gap: 24px; }
+  .contact__direct dl { display: grid; gap: 20px; border-block-start: 1px solid var(--line-strong); padding-block-start: 20px; }
+  .contact__direct dt { color: var(--teal-700); margin-block-end: 6px; }
+  .contact__link { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; color: var(--ink); }
+  .contact__link :global(svg) { inline-size: 20px; block-size: 20px; flex: none; color: var(--teal-700); }
+  .contact__link:hover { color: var(--teal-700); text-decoration: underline; text-underline-offset: 3px; }
+  .contact__privacy { font-size: 0.88rem; color: var(--ink-soft); }
+  .contact__form { padding: clamp(24px, 4vw, 56px); background: var(--white); border-block-start: 3px solid var(--teal-600); }
+  .contact__form-t { margin-block-end: 28px; }
+  @media (min-width: 1000px) { .contact { grid-template-columns: 0.7fr 1.3fr; } .contact__direct { position: sticky; inset-block-start: calc(var(--header-h) + 32px); } }
+</style>

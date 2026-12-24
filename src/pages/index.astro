@@ -1,0 +1,28 @@
+---
+/**
+ * Root URL. In production Vercel answers "/" with a redirect (vercel.json).
+ * This static page is a fallback for local previews and any host without redirects.
+ */
+import { SITE_URL } from '../config/site';
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive Utility</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/fr/`} />
+    <link rel="alternate" hreflang="fr" href={`${SITE_URL}/fr/`} />
+    <link rel="alternate" hreflang="en" href={`${SITE_URL}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/en/`} />
+    <meta http-equiv="refresh" content="0; url=/fr/" />
+    <script is:inline>
+      var l = (navigator.language || 'fr').toLowerCase();
+      location.replace(l.indexOf('fr') === 0 ? '/fr/' : '/en/');
+    </script>
+  </head>
+  <body style="background:#04111b;color:#f3f6f5;font-family:system-ui,sans-serif;padding:24px">
+    <p><a href="/fr/" style="color:#6bddce">Français</a> · <a href="/en/" style="color:#6bddce">English</a></p>
+  </body>
+</html>

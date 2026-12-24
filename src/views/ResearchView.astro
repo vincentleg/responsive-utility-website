@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import SplitTitle from '../components/SplitTitle.astro';
+import { IMAGES } from '../lib/images';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getContent } from '../content';
+import { CES } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = getContent(lang);
+const r = C.research;
+const P = r.projects;
+const ui = t(lang);
+const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
+---
+<Base lang={lang} routeKey="research" title={C.meta.research.title} description={C.meta.research.description} breadcrumbs={crumbs}>
+  <PageHero lang={lang} eyebrow={r.hero.eyebrow} title={r.hero.title} lead={r.hero.lead} crumbs={crumbs} image={IMAGES.lab} imageAlt={C.home.research.imageAlt} seed={17} />
+
+  <section class="section--tight section--paper principles" aria-label={r.hero.eyebrow}>
+    <div class="container">
+      <dl class="principles__list">
+        {r.principles.map((p) => (
+          <div data-reveal><dt>{p.t}</dt><dd>{p.d}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- PE4A -->
+  <section class="section section--white proj" id="pe4a" aria-labelledby="pe4a-t">
+    <div class="container proj__grid">
+      <div class="proj__label">
+        <span class="mono proj__status">{P.pe4a.status}</span>
+        <p class="proj__big" aria-hidden="true">PE4A</p>
+      </div>
+      <div class="proj__body">
+        <SplitTitle id="pe4a-t" text={`${P.pe4a.name}, ${P.pe4a.full}`} />
+        <p class="lead" data-reveal>{P.pe4a.text}</p>
+        <a class="btn" href={ROUTES.pe4a[lang]} data-reveal>{P.pe4a.cta}<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FlexInGrid -->
+  <section class="section section--deep on-dark proj proj--media" id="flexingrid" aria-labelledby="flex-t">
+    <div class="container proj__split">
+      <div class="proj__media">
+        <Photo src={IMAGES.pylon} alt={P.flexingrid.imageAlt} reveal parallax={6} sizes="(min-width: 1000px) 50vw, 100vw" />
+      </div>
+      <div class="proj__body">
+        <span class="mono proj__status">{P.flexingrid.status}</span>
+        <SplitTitle id="flex-t" text={P.flexingrid.name} class="display proj__name" />
+        <p class="proj__full">{P.flexingrid.full}</p>
+        <p class="lead" data-reveal>{P.flexingrid.text}</p>
+        {CES.mode !== 'off' && (
+          <a class="link-arrow" href={ROUTES.ces[lang]} data-reveal>{P.flexingrid.ces}<Icon name="arrow" /></a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- PowerLost -->
+  <section class="section section--dark on-dark proj proj--media" id="powerlost" aria-labelledby="pl-t">
+    <div class="container proj__split proj__split--rev">
+      <div class="proj__media">
+        <Photo src={IMAGES.substation} alt={P.powerlost.imageAlt} reveal parallax={6} sizes="(min-width: 1000px) 50vw, 100vw" />
+      </div>
+      <div class="proj__body">
+        <span class="mono proj__status">{P.powerlost.status}</span>
+        <SplitTitle id="pl-t" text={P.powerlost.name} class="display proj__name" />
+        <p class="proj__full">{P.powerlost.full}</p>
+        <p class="lead" data-reveal>{P.powerlost.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banque de l'énergie -->
+  <section class="section section--light proj" id="banque-energie" aria-labelledby="bank-t">
+    <div class="container proj__grid">
+      <div class="proj__label">
+        <span class="mono proj__status">{P.bank.status}</span>
+        <p class="proj__big proj__big--sm" aria-hidden="true">Banque<br />de l’énergie®</p>
+      </div>
+      <div class="proj__body">
+        <SplitTitle id="bank-t" text={`${P.bank.name}`} />
+        <p class="proj__full proj__full--ink">{P.bank.full}</p>
+        <p class="lead" data-reveal>{P.bank.text}</p>
+        <a class="btn" href={ROUTES.energyBank[lang]} data-reveal>{P.bank.cta}<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight section--paper partners" aria-labelledby="partners-t">
+    <div class="container partners__inner">
+      <h2 id="partners-t" class="h3">{r.partnersTitle}</h2>
+      <p class="muted">{r.partnersText}</p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.discuss} href={`${ROUTES.contact[lang]}?${lang === 'fr' ? 'sujet' : 'subject'}=research`} />
+</Base>
+<style>
+  .principles__list { display: grid; gap: 28px 48px; }
+  .principles__list div { display: grid; gap: 8px; padding-block-start: 20px; border-block-start: 2px solid var(--teal-600); }
+  .principles__list dt { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+  .principles__list dd { color: var(--ink-soft); }
+  @media (min-width: 900px) { .principles__list { grid-template-columns: repeat(3, 1fr); } }
+
+  .proj__grid { display: grid; gap: 32px clamp(48px, 6vw, 96px); align-items: start; }
+  .proj__status { color: var(--teal-700); }
+  .on-dark .proj__status { color: var(--mint-400); }
+  .proj__big { margin-block-start: 16px; font-family: var(--font-display); font-weight: 800; font-size: clamp(4rem, 2rem + 9vw, 10rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--navy-900); }
+  .proj__big--sm { font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .proj__body > * + * { margin-block-start: 22px; }
+  .proj__body :global(h2) { max-inline-size: 20ch; }
+  .proj__full { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--mint-300); margin-block-start: 8px !important; }
+  .proj__full--ink { color: var(--teal-700); }
+  .proj :global(.proj__name) { color: var(--white); }
+  .proj__split { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .proj__media { aspect-ratio: 4 / 3; }
+  .proj__media :global(.photo) { block-size: 100%; }
+  @media (min-width: 1000px) {
+    .proj__grid { grid-template-columns: 0.9fr 1.1fr; }
+    .proj__split { grid-template-columns: 1fr 1fr; }
+    .proj__split--rev .proj__media { order: 2; }
+  }
+  .partners__inner { display: grid; gap: 12px; max-inline-size: 860px; }
+</style>

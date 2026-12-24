@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Isolines from '../components/Isolines.astro';
+import { UI } from '../i18n/ui';
+---
+<Base lang="fr" title="Page introuvable · Page not found" description="Cette page n’existe pas. This page does not exist." noindex>
+  <section class="nf section--deep on-dark" data-hero>
+    <Isolines class="nf__iso" seed={404} density={14} animated />
+    <div class="container nf__inner">
+      <p class="mono nf__code">404</p>
+      <div class="nf__cols">
+        <div lang="fr-FR">
+          <h1>{UI.fr.notFound.title}</h1>
+          <p class="lead">{UI.fr.notFound.text}</p>
+          <a class="btn btn--mint" href="/fr/">{UI.fr.notFound.back}<Icon name="arrow" /></a>
+        </div>
+        <div lang="en">
+          <p class="h1">{UI.en.notFound.title}</p>
+          <p class="lead">{UI.en.notFound.text}</p>
+          <a class="btn btn--ghost-light" href="/en/">{UI.en.notFound.back}<Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { position: relative; overflow: hidden; isolation: isolate; min-block-size: 92vh; display: flex; align-items: center; padding-block: calc(var(--header-h) + 64px) 96px; background: var(--navy-950); }
+  .nf :global(.nf__iso) { position: absolute; inset: 0; z-index: -1; opacity: 0.35; }
+  .nf__code { color: var(--mint-400); font-size: 1rem; margin-block-end: 32px; }
+  .nf__cols { display: grid; gap: 56px; }
+  .nf__cols > div > * + * { margin-block-start: 22px; }
+  .nf h1, .nf .h1 { color: var(--white); }
+  @media (min-width: 900px) { .nf__cols { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import NewsList from '../components/NewsList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getContent } from '../content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = getContent(lang);
+const n = C.news;
+const ui = t(lang);
+const crumbs = [{ name: ui.nav.news, key: 'news' as const }];
+---
+<Base lang={lang} routeKey="news" title={C.meta.news.title} description={C.meta.news.description} breadcrumbs={crumbs}>
+  <PageHero lang={lang} eyebrow={n.hero.eyebrow} title={n.hero.title} lead={n.hero.lead} crumbs={crumbs} seed={37} compact />
+
+  <section class="section section--paper" aria-labelledby="items-t">
+    <div class="container">
+      <h2 id="items-t" class="news-h">{n.itemsTitle}</h2>
+      <NewsList lang={lang} />
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="posts-t">
+    <div class="container posts-wrap">
+      <div class="posts-head">
+        <h2 id="posts-t">{n.postsTitle}</h2>
+        <p class="muted">{n.postsLead}</p>
+      </div>
+      <ul class="posts" role="list">
+        {n.posts.map((p) => (
+          <li data-reveal>
+            <a class="post" href={p.href} target="_blank" rel="noopener">
+              <time class="mono" datetime={p.date}>{p.dateLabel}</time>
+              <span class="post__t">{p.title}</span>
+              <span class="post__d">{p.text}</span>
+              <span class="post__go">{ui.cta.readPost}<Icon name="arrow-up-right" /></span>
+              <span class="visually-hidden">{lang === 'fr' ? '(LinkedIn, nouvel onglet)' : '(LinkedIn, new tab)'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.contact} />
+</Base>
+<style>
+  .news-h { margin-block-end: clamp(32px, 4vw, 56px); }
+  .posts-wrap { display: grid; gap: 40px clamp(48px, 6vw, 96px); }
+  .posts-head > * + * { margin-block-start: 16px; }
+  .posts { border-block-start: 1px solid var(--line-strong); }
+  .post { display: grid; gap: 10px; padding-block: 26px; border-block-end: 1px solid var(--line-strong); text-decoration: none; color: inherit; }
+  .post time { color: var(--teal-700); }
+  .post__t { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.45rem); line-height: 1.25; letter-spacing: -0.015em; transition: color 0.3s; }
+  .post__d { color: var(--ink-soft); }
+  .post__go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.92rem; color: var(--teal-700); }
+  .post__go :global(svg) { inline-size: 18px; block-size: 18px; }
+  .post:hover .post__t { color: var(--teal-700); }
+  @media (min-width: 1000px) { .posts-wrap { grid-template-columns: 0.8fr 1.2fr; } }
+</style>

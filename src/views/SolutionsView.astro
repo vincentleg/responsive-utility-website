@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SplitTitle from '../components/SplitTitle.astro';
+import { img, IMAGES } from '../lib/images';
+import { type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getContent } from '../content';
+import { SITE_URL } from '../config/site';
+import { ROUTES } from '../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = getContent(lang);
+const s = C.solutions;
+const ui = t(lang);
+const ld = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: s.hero.title,
+  itemListElement: s.items.map((it, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: { '@type': 'Service', name: it.title, description: it.lead, provider: { '@id': `${SITE_URL}/#organization` }, url: `${SITE_URL}${ROUTES.solutions[lang]}#${it.id}` },
+  })),
+}];
+---
+<Base lang={lang} routeKey="solutions" title={C.meta.solutions.title} description={C.meta.solutions.description} breadcrumbs={[{ name: ui.nav.solutions, key: 'solutions' }]} jsonLd={ld}>
+  <PageHero lang={lang} eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} crumbs={[{ name: ui.nav.solutions, key: 'solutions' }]} image={IMAGES.facadeWindows} imageAlt="" seed={4}>
+    <nav class="jump" aria-label={ui.nav.solutions} data-reveal>
+      <ul role="list">
+        {s.items.map((it) => <li><a href={`#${it.id}`}>{it.title}</a></li>)}
+      </ul>
+    </nav>
+  </PageHero>
+
+  <div class="sol-list">
+    {s.items.map((it, i) => (
+      <section id={it.id} class:list={['section sol', i % 2 ? 'section--light' : 'section--paper', i % 2 && 'sol--alt']} aria-labelledby={`${it.id}-t`}>
+        <div class="container sol__grid">
+          <div class="sol__text">
+            <p class="eyebrow" data-reveal>{ui.nav.solutions}</p>
+            <SplitTitle id={`${it.id}-t`} text={it.title} class="h2" />
+            <p class="lead" data-reveal>{it.lead}</p>
+            <ul class="sol__points" role="list">
+              {it.points.map((p) => <li data-reveal>{p}</li>)}
+            </ul>
+            {'note' in it && it.note && <p class="sol__note" data-reveal>{it.note}</p>}
+          </div>
+          <div class="sol__media">
+            <Photo src={img(it.image)} alt={it.imageAlt} reveal parallax={5} sizes="(min-width: 1000px) 44vw, 100vw" widths={[480, 768, 1080, 1440]} />
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <CtaBand lang={lang} title={s.closing.title} text={s.closing.text} button={ui.cta.discuss} />
+</Base>
+<style>
+  .jump { margin-block-start: 40px !important; }
+  .jump ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump a {
+    display: inline-flex; align-items: center; min-block-size: 40px; padding: 8px 14px;
+    border: 1px solid var(--line-dark-strong); font-size: 0.86rem; color: var(--steel-300); text-decoration: none;
+    transition: border-color 0.25s, color 0.25s, background 0.25s;
+  }
+  .jump a:hover { border-color: var(--mint-400); color: var(--white); background: rgba(107, 221, 206, 0.08); }
+  .sol__grid { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .sol__text > * + * { margin-block-start: 22px; }
+  .sol__text :global(h2) { max-inline-size: 16ch; }
+  .sol__points { display: grid; border-block-start: 1px solid var(--line-strong); margin-block-start: 32px !important; }
+  .sol__points li { position: relative; padding: 16px 0 16px 32px; border-block-end: 1px solid var(--line); }
+  .sol__points li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 27px; inline-size: 16px; block-size: 1px; background: var(--teal-600); }
+  .sol__note { font-size: 0.92rem; color: var(--ink-soft); padding: 16px 18px; background: var(--mint-100); border-inline-start: 2px solid var(--teal-600); }
+  .sol__media { aspect-ratio: 4 / 5; max-block-size: 680px; }
+  .sol__media :global(.photo) { block-size: 100%; }
+  @media (min-width: 1000px) {
+    .sol__grid { grid-template-columns: 1.05fr 0.95fr; }
+    .sol--alt .sol__text { order: 2; }
+  }
+</style>

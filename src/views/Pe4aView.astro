@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SplitTitle from '../components/SplitTitle.astro';
+import { IMAGES } from '../lib/images';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getContent } from '../content';
+import { SITE_URL } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = getContent(lang);
+const p = C.pe4a;
+const ui = t(lang);
+const crumbs = [{ name: ui.nav.research, key: 'research' as const }, { name: 'PE4A', key: 'pe4a' as const }];
+const source = 'https://www.u-picardie.fr/agenda/lancement-projet-pe4a-positive-energy-all';
+const ld = [{
+  '@context': 'https://schema.org',
+  '@type': 'ResearchProject',
+  name: 'PE4A – Positive Energy For All',
+  description: C.meta.pe4a.description,
+  url: SITE_URL + ROUTES.pe4a[lang],
+  startDate: '2025-10-13',
+  sameAs: [source],
+  member: [
+    { '@id': `${SITE_URL}/#organization` },
+    { '@type': 'CollegeOrUniversity', name: 'Université de Picardie Jules Verne', url: 'https://www.u-picardie.fr/' },
+  ],
+  funder: [
+    { '@type': 'GovernmentOrganization', name: 'Région Hauts-de-France' },
+    { '@type': 'Organization', name: 'FEDER / European Regional Development Fund' },
+  ],
+}];
+---
+<Base lang={lang} routeKey="pe4a" title={C.meta.pe4a.title} description={C.meta.pe4a.description} breadcrumbs={crumbs} jsonLd={ld}>
+  <PageHero lang={lang} eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead} crumbs={crumbs} seed={19} />
+
+  <section class="section--tight section--white facts-sec" aria-label="PE4A">
+    <div class="container">
+      <dl class="facts">
+        {p.facts.map((f) => <div data-reveal><dt class="mono">{f.k}</dt><dd>{f.v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="obj-t">
+    <div class="container obj">
+      <SplitTitle id="obj-t" text={p.objective.title} />
+      <p class="lead" data-reveal>{p.objective.text}</p>
+    </div>
+  </section>
+
+  <section class="section section--deep on-dark" aria-labelledby="units-t">
+    <div class="container">
+      <div class="units-head">
+        <SplitTitle id="units-t" text={p.units.title} />
+        <p class="lead" data-reveal>{p.units.lead}</p>
+      </div>
+      <ul class="units" role="list">
+        {p.units.items.map((u) => (
+          <li class="unit" data-reveal>
+            <span class="unit__k">{u.k}</span>
+            <span class="unit__t">{u.t}</span>
+            <span class="unit__d">{u.d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="why-t">
+    <div class="container why">
+      <div class="why__text">
+        <SplitTitle id="why-t" text={p.why.title} />
+        <p class="lead" data-reveal>{p.why.text}</p>
+        <p class="caption"><a class="text-link" href={source} rel="noopener" target="_blank">{p.source}</a></p>
+      </div>
+      <div class="why__media">
+        <Photo src={IMAGES.technician} alt={p.imageAlt} reveal sizes="(min-width: 1000px) 40vw, 100vw" widths={[480, 768, 1080]} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.discuss} href={`${ROUTES.contact[lang]}?${lang === 'fr' ? 'sujet' : 'subject'}=research`} />
+</Base>
+<style>
+  .facts { display: grid; gap: 0; border-block-start: 1px solid var(--line-strong); }
+  .facts div { display: grid; gap: 6px; padding-block: 20px; border-block-end: 1px solid var(--line); }
+  .facts dt { color: var(--teal-700); }
+  .facts dd { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1.35; }
+  @media (min-width: 900px) { .facts { grid-template-columns: repeat(4, 1fr); border: 0; gap: 32px; } .facts div { border-block: 0; border-block-start: 2px solid var(--teal-600); } }
+  .obj { display: grid; gap: 28px; max-inline-size: 1000px; }
+  .units-head { display: grid; gap: 20px; max-inline-size: 760px; margin-block-end: clamp(40px, 5vw, 72px); }
+  .units-head :global(h2) { color: var(--white); }
+  .units { display: grid; gap: 2px; }
+  .unit { display: grid; gap: 10px; align-content: start; padding: clamp(24px, 3vw, 36px); background: rgba(107, 221, 206, 0.05); border-block-start: 1px solid var(--line-dark-strong); min-block-size: 240px; }
+  .unit__k { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem); letter-spacing: -0.03em; color: var(--mint-400); line-height: 1; }
+  .unit__t { font-weight: 600; color: var(--white); }
+  .unit__d { color: var(--steel-300); font-size: 0.95rem; }
+  @media (min-width: 720px) { .units { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .units { grid-template-columns: repeat(4, 1fr); } }
+  .why { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .why__text > * + * { margin-block-start: 24px; }
+  .why__media { aspect-ratio: 4 / 3; }
+  .why__media :global(.photo) { block-size: 100%; }
+  @media (min-width: 1000px) { .why { grid-template-columns: 1.1fr 0.9fr; } }
+</style>
