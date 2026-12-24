@@ -31,7 +31,7 @@ const jsonLd = items.map((i) => ({
   ...(i.image ? { image: SITE_URL + IMAGES[i.image as keyof typeof IMAGES].src } : {}),
   author: { '@id': `${SITE_URL}/#organization` },
   publisher: { '@id': `${SITE_URL}/#organization` },
-  isBasedOn: i.source.href,
+  isBasedOn: i.sources.map((x) => x.href),
 }));
 ---
 <Base lang={lang} routeKey="news" title={C.meta.news.title} description={C.meta.news.description} breadcrumbs={crumbs} jsonLd={jsonLd}>
@@ -50,13 +50,16 @@ const jsonLd = items.map((i) => ({
                   : <div class="art__panel" aria-hidden="true"><span class="mono">{i.tag}</span><span class="art__panel-date">{i.dateLabel}</span></div>}
               </div>
               <div class="art__body">
-                <p class="art__meta"><span class="mono art__tag">{i.tag}</span><time datetime={i.date}>{i.dateLabel}</time></p>
+                <p class="art__meta"><span class="mono art__tag">{i.tag}</span><time datetime={i.date}>{i.dateLabel}</time>{'publishedLabel' in i && i.publishedLabel && <span class="art__pub">· <time datetime={i.published}>{i.publishedLabel}</time></span>}</p>
                 <h3 id={`${i.id}-t`} class="art__t">{i.title}</h3>
                 <p class="art__lead">{i.text}</p>
                 <p class="art__p">{i.body}</p>
                 <p class="art__links">
                   <a class="link-arrow" href={ROUTES[i.link as RouteKey][lang]}>{i.linkLabel}<Icon name="arrow" /></a>
-                  <a class="text-link art__src" href={i.source.href} target="_blank" rel="noopener">{lang === 'fr' ? 'Source : ' : 'Source: '}{i.source.label}<span class="visually-hidden"> {lang === 'fr' ? '(nouvel onglet)' : '(new tab)'}</span></a>
+                  {'imageCaption' in i && i.imageCaption && <p class="art__cap">{i.imageCaption}</p>}
+                  <ul class="art__srcs" role="list">
+                    {i.sources.map((src) => <li><a class="text-link art__src" href={src.href} target="_blank" rel="noopener">{lang === 'fr' ? 'Source : ' : 'Source: '}{src.label}<span class="visually-hidden"> {lang === 'fr' ? '(nouvel onglet)' : '(new tab)'}</span></a></li>)}
+                  </ul>
                 </p>
               </div>
             </article>
@@ -108,6 +111,8 @@ const jsonLd = items.map((i) => ({
   .art__p { color: var(--ink-soft); max-inline-size: 70ch; }
   .art__links { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding-block-start: 4px; }
   .art__src { font-size: 0.88rem; color: var(--ink-soft); }
+  .art__cap { font-size: 0.82rem; color: var(--ink-soft); font-style: italic; }
+  .art__srcs { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
   @media (min-width: 900px) { .art { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: start; } }
   .posts-wrap { display: grid; gap: 40px clamp(32px, 4vw, 56px); }
   .posts-head > * + * { margin-block-start: 16px; }

@@ -24,6 +24,9 @@ const fr = lang === 'fr';
 const keyOf: Record<Sector, RouteKey> = { health: 'cesHealth', city: 'cesCity', industry: 'cesIndustry' };
 const scanOf = { health: 'hospital', city: 'portfolio', industry: 'hall' } as const;
 const routeKey = keyOf[sector];
+// A different authentic photo on each sector page, so the three pages do not repeat the same image.
+const teamKey = ({ health: 'switchgear', city: 'seminar', industry: 'generator' } as const)[sector];
+const teamPhoto = c.scienceTeam.gallery.find((g) => g.key === teamKey)!;
 const meta = c.meta[sector];
 const steps = c.method.steps.map((st, i) => ({ t: st.t, d: s.steps[i] }));
 const others = (['health', 'city', 'industry'] as Sector[]).filter((x) => x !== sector);
@@ -131,7 +134,7 @@ const service = {
   <section class="section section--paper" aria-labelledby="team-h">
     <div class="container ces-split">
       <figure class="team__fig">
-        <Photo src={IMAGES.teamLab} alt={c.science.photoAlt} sizes="(min-width: 1000px) 50vw, 100vw" widths={[480, 768, 1200]} reveal />
+        <Photo src={IMAGES[teamKey]} alt={teamPhoto.alt} sizes="(min-width: 1000px) 50vw, 100vw" widths={[480, 768, 1200]} reveal />
       </figure>
       <div class="stack">
         <p class="eyebrow">{c.science.eyebrow}</p>

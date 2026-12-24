@@ -17,7 +17,7 @@ import { IMAGES } from '../lib/images';
 import { ROUTES, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getContent } from '../content';
-import { CES, COMPANY } from '../config/site';
+import { CES, COMPANY, heatCheckHref } from '../config/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -44,7 +44,7 @@ const cesPast = CES.mode === 'past';
         </dl>
         <div class="ces-strip__ctas" data-reveal>
           <a class="btn ces-strip__btn" href={ROUTES.ces[lang]}>{h.ces.cta}<Icon name="arrow" /></a>
-          {!cesPast && <a class="link-arrow ces-strip__cta" href={CES.heatCheckPath}>{lang === 'fr' ? 'Essayer Heat Check, la démonstration interactive' : 'Try Heat Check, the interactive demo'}<Icon name="arrow" /></a>}
+          {!cesPast && <a class="link-arrow ces-strip__cta" href={heatCheckHref(lang)}>{lang === 'fr' ? 'Essayer Heat Check, la démonstration interactive' : 'Try Heat Check, the interactive demo'}<Icon name="arrow" /></a>}
         </div>
       </div>
     </section>
@@ -181,7 +181,7 @@ const cesPast = CES.mode === 'past';
         <SplitTitle id="research-title" text={h.research.title} />
         <p class="lead" data-reveal>{h.research.lead}</p>
         <figure class="research__fig">
-          <Photo src={IMAGES.teamLab} alt={lang === 'fr' ? 'L’équipe de recherche de Responsive Utility et de l’UPJV réunie dans un laboratoire, à côté d’armoires d’électronique de puissance' : 'The Responsive Utility and UPJV research team gathered in a lab, next to power-electronics cabinets'} reveal sizes="(min-width: 1000px) 38vw, 100vw" class="research__photo" widths={[480, 768, 1080, 1200]} />
+          <Photo src={IMAGES.teamLab} alt={lang === 'fr' ? 'Une équipe de recherche réunie dans un laboratoire, à côté d’armoires d’électronique de puissance' : 'A research team gathered in a lab, next to power-electronics cabinets'} reveal sizes="(min-width: 1000px) 38vw, 100vw" class="research__photo" widths={[480, 768, 1080, 1200]} />
           <figcaption class="caption">{lang === 'fr' ? 'L’équipe du LabCom PE4A. Photo : Responsive Utility.' : 'The LabCom PE4A team. Photo: Responsive Utility.'}</figcaption>
         </figure>
       </div>
