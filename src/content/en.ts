@@ -96,7 +96,7 @@ export const en: Content = {
       facts: [
         { k: 'Dates', v: 'January 6–9, 2027' },
         { k: 'Venue', v: 'Venetian Expo, Eureka Park' },
-        { k: 'Booth', v: 'French Pavilion, island 60400' },
+        { k: 'Pavilion', v: 'French Pavilion, island 60400' },
       ],
       cta: 'Explore our CES 2027 pages',
       pastTitle: 'Looking back at CES 2027.',

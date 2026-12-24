@@ -95,6 +95,7 @@ const jsonLd = items.map((i) => ({
   .articles { display: grid; }
   .art { display: grid; gap: 20px clamp(24px, 3vw, 48px); padding-block: clamp(24px, 3vw, 36px); border-block-start: 1px solid var(--line-strong); scroll-margin-top: calc(var(--header-h) + 24px); }
   .articles li:last-child .art { border-block-end: 1px solid var(--line-strong); }
+  @media (max-width: 759px) { .art__media:has(.art__panel) { display: none; } }
   .art__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy-900); }
   .art__media :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
   .art__panel { display: grid; align-content: space-between; block-size: 100%; padding: 22px; color: var(--mint-300); background: linear-gradient(135deg, var(--navy-900), var(--navy-800)); }

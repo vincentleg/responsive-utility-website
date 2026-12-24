@@ -94,7 +94,7 @@ export const fr = {
       facts: [
         { k: 'Dates', v: '6–9 janvier 2027' },
         { k: 'Lieu', v: 'Venetian Expo, Eureka Park' },
-        { k: 'Stand', v: 'Pavillon France, îlot 60400' },
+        { k: 'Pavillon', v: 'Pavillon France, îlot 60400' },
       ],
       cta: 'Découvrir nos pages CES 2027',
       pastTitle: 'Retour sur le CES 2027.',
