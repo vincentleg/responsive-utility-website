@@ -155,3 +155,15 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Astro / Vercel
+.astro/
+.vercel/
+dist/
+.env.local
+.env.*.local
+# QA artefacts (screenshots kept locally)
+qa/screenshots/
+# Private working documents must never be committed
+private/
+qa/qa-results.json
