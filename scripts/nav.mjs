@@ -113,7 +113,11 @@ for (const [href, { label, from }] of links) {
 
 // ------------------------------------------------------------------ 4: real clicks in menus
 async function clickAndCheck(page, loc, expectPath, where) {
+  // A link to the current page reloads it: wait for that navigation to finish too, or the next goto collides with it (WebKit).
+  const samePage = new URL(page.url()).pathname === expectPath.split('#')[0];
+  const nav = samePage ? page.waitForEvent('load', { timeout: 15000 }).catch(() => {}) : Promise.resolve();
   await Promise.all([page.waitForURL((u) => u.pathname + u.search === expectPath.split('#')[0] || u.href.includes(expectPath), { timeout: 15000 }).catch(() => {}), loc.click()]);
+  if (samePage && !expectPath.includes('#')) await nav;
   await page.waitForLoadState('load');
   const u = new URL(page.url());
   ok(u.pathname + u.search === expectPath.split('#')[0], `${where}: click led to ${u.pathname}, expected ${expectPath}`);
