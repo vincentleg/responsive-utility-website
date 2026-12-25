@@ -8,6 +8,8 @@ import SplitTitle from '../components/SplitTitle.astro';
 import CtaBand from '../components/CtaBand.astro';
 import MethodSteps from '../components/ces/MethodSteps.astro';
 import HospitalScenario from '../components/offers/HospitalScenario.astro';
+import HospitalCutaway from '../components/offers/HospitalCutaway.astro';
+import { cutawayCopy } from '../content/cutaway';
 import { IMAGES } from '../lib/images';
 import { getOffers } from '../content/offers';
 import { getCes } from '../content/ces';
@@ -51,6 +53,17 @@ const service = {
       <dl class="dist">
         {p.distinct.map((d, i) => <div data-reveal style={`--delay:${i * 0.08}s`}><dt>{d.k}</dt><dd>{d.v}</dd></div>)}
       </dl>
+    </div>
+  </section>
+
+  <section class="section section--dark on-dark" aria-labelledby="cut-h">
+    <div class="container">
+      <div class="sec-head" style="margin-block-end: 24px">
+        <p class="eyebrow">{lang === 'fr' ? 'Le jumeau numérique, en coupe' : 'The digital twin, in section'}</p>
+        <h2 id="cut-h">{cutawayCopy(lang).title}</h2>
+        <p class="lead" style="max-inline-size: 64ch">{cutawayCopy(lang).intro}</p>
+      </div>
+      <HospitalCutaway lang={lang} />
     </div>
   </section>
 
