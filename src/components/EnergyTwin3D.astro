@@ -1,0 +1,191 @@
+---
+/**
+ * Signature 3D scene (illustrative energy ecosystem). A pre-rendered poster of the same scene is the first paint
+ * and the fallback (no WebGL, reduced motion until the visitor interacts, scripts off). The live Three.js scene
+ * (src/scripts/twin3d.ts) is loaded after the page has loaded and only when the figure is on screen.
+ * All explanatory text is in the HTML.
+ */
+import { twinCopy, type TwinMode } from '../content/twin3d';
+interface Props { lang: 'fr' | 'en'; priority?: boolean }
+const { lang, priority = false } = Astro.props;
+const c = twinCopy(lang);
+const modes: TwinMode[] = ['normal', 'heat', 'grid'];
+/** Hotspot positions on the poster (percent of the stage), measured from the scene's default camera. */
+const ANCHORS: Record<string, [number, number]> = {
+  hospital: [42.1, 29.1], public: [79.6, 45.9], industry: [66.6, 71.2], housing: [24.1, 23.2], renewables: [72.7, 34.9], storage: [15.1, 51.7],
+};
+const poster = (m: TwinMode, w: number) => `/twin/${m}-${w}.webp`;
+---
+<figure class="et" data-et data-lang={lang} data-mode="normal" aria-label={c.label} data-descs={JSON.stringify(Object.fromEntries(modes.map((m) => [m, c.modes[m].desc])))}>
+  <div class="et__stage">
+    <img class="et__poster" src={poster('normal', 1200)} srcset={`${poster('normal', 800)} 800w, ${poster('normal', 1200)} 1200w, ${poster('normal', 1600)} 1600w`}
+      sizes="(min-width: 1000px) 56vw, 100vw" width="1600" height="1200" alt={`${c.label}. ${c.fallback}`}
+      loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" data-et-poster />
+    <canvas class="et__canvas" tabindex="-1" aria-hidden="true" data-et-canvas></canvas>
+    <ul class="et__spots" role="list">
+      {c.spots.map((s) => (
+        <li class:list={['et__spot', { 'is-right': ANCHORS[s.id][0] > 58 }]} style={`left:${ANCHORS[s.id][0]}%;top:${ANCHORS[s.id][1]}%`} data-et-spot={s.id}>
+          <button type="button" aria-pressed="false" aria-controls={`et-p-${lang}-${s.id}`} data-et-open={s.id}>
+            <span class="et__dot" aria-hidden="true"></span><span class="et__tag">{s.title}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="et__note mono">{c.disclaimer}</p>
+  </div>
+
+  <div class="et__bar">
+    <div class="et__modes" role="group" aria-label={c.modesLabel}>
+      {modes.map((m, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-et-mode={m}><span class={`et__sw et__sw--${m}`} aria-hidden="true"></span>{c.modes[m].label}</button>)}
+    </div>
+    <p class="et__desc" aria-live="polite" data-et-desc>{c.modes.normal.desc}</p>
+  </div>
+
+  <div class="et__panels">
+    {c.spots.map((s) => (
+      <section class="et__panel" id={`et-p-${lang}-${s.id}`} aria-label={s.title} hidden data-et-panel={s.id}>
+        <header><h3>{s.title}</h3><button type="button" class="et__close" data-et-close aria-label={`${c.close} : ${s.title}`}>×</button></header>
+        <p class="et__state" data-et-state>
+          {modes.map((m) => <span data-for={m} hidden={m !== 'normal'}>{s.state[m]}</span>)}
+        </p>
+        <dl>
+          <div><dt>{c.problemLabel}</dt><dd>{s.problem}</dd></div>
+          <div><dt>{c.applyLabel}</dt><dd>{s.apply}</dd></div>
+        </dl>
+      </section>
+    ))}
+  </div>
+  <p class="et__hint">{c.hint}</p>
+</figure>
+
+<script>
+  import type { TwinApi, Mode } from '../scripts/twin3d';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+
+  document.querySelectorAll<HTMLElement>('[data-et]').forEach((fig) => {
+    const poster = fig.querySelector<HTMLImageElement>('[data-et-poster]')!;
+    const canvas = fig.querySelector<HTMLCanvasElement>('[data-et-canvas]')!;
+    const desc = fig.querySelector<HTMLElement>('[data-et-desc]')!;
+    let api: TwinApi | null = null;
+    let loading = false;
+    let mode: Mode = 'normal';
+
+    const posterFor = (m: Mode) => {
+      const src = (w: number) => `/twin/${m}-${w}.webp`;
+      poster.srcset = `${src(800)} 800w, ${src(1200)} 1200w, ${src(1600)} 1600w`;
+      poster.src = src(1200);
+    };
+    const DESC = JSON.parse(fig.dataset.descs || 'null');
+
+    function setMode(m: Mode) {
+      mode = m;
+      fig.dataset.mode = m;
+      fig.querySelectorAll<HTMLButtonElement>('[data-et-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.etMode === m)));
+      desc.textContent = (DESC && DESC[m]) || desc.textContent;
+      fig.querySelectorAll<HTMLElement>('[data-et-state] [data-for]').forEach((s) => { s.hidden = s.dataset.for !== m; });
+      if (api) api.setMode(m); else { posterFor(m); boot(); }
+    }
+    function open(id: string | null) {
+      fig.querySelectorAll<HTMLButtonElement>('[data-et-open]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.etOpen === id)));
+      fig.querySelectorAll<HTMLElement>('[data-et-panel]').forEach((p) => { p.hidden = p.dataset.etPanel !== id; });
+      fig.classList.toggle('has-panel', !!id);
+    }
+    fig.querySelectorAll<HTMLButtonElement>('[data-et-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.etMode as Mode)));
+    fig.querySelectorAll<HTMLButtonElement>('[data-et-open]').forEach((b) => b.addEventListener('click', () => open(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.etOpen!)));
+    fig.querySelectorAll<HTMLButtonElement>('[data-et-close]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.closest<HTMLElement>('[data-et-panel]')!.dataset.etPanel;
+      open(null);
+      fig.querySelector<HTMLButtonElement>(`[data-et-open="${id}"]`)?.focus();
+    }));
+    fig.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fig.classList.contains('has-panel')) open(null); });
+
+    const spots = [...fig.querySelectorAll<HTMLElement>('[data-et-spot]')];
+    function placeSpots() {
+      if (!api) return;
+      const a = api.anchors();
+      for (const s of spots) { const p = a[s.dataset.etSpot!]; if (p) { s.style.left = `${p[0]}%`; s.style.top = `${p[1]}%`; s.classList.toggle('is-right', p[0] > 58); } }
+    }
+    async function boot() {
+      if (api || loading || !webgl) return;
+      loading = true;
+      try {
+        const { createTwin } = await import('../scripts/twin3d');
+        let first = true;
+        api = createTwin(canvas, { reduced: reduce, onFrame: () => { placeSpots(); if (first) { first = false; fig.classList.add('is-live'); } } });
+        (fig as HTMLElement & { __api?: TwinApi }).__api = api;
+        canvas.tabIndex = 0;
+        canvas.removeAttribute('aria-hidden');
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', fig.getAttribute('aria-label') || '');
+        if (mode !== 'normal') api.setMode(mode);
+        addEventListener('pagehide', (e) => { if (!(e as PageTransitionEvent).persisted) api?.dispose(); }, { once: true });
+      } catch (err) {
+        console.warn('3D scene unavailable', err);
+      }
+    }
+    // Live scene after the page has loaded, when the figure is on screen. With reduced motion, the poster stays
+    // until the visitor uses a control (the live scene then renders single frames, without animation).
+    if (!reduce) {
+      const start = () => {
+        const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); ('requestIdleCallback' in window ? (window as any).requestIdleCallback : setTimeout)(boot, { timeout: 1500 }); } });
+        io.observe(fig);
+      };
+      if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+    }
+  });
+</script>
+
+<style>
+  .et { margin: 0; display: grid; gap: 14px; color: var(--off-white); }
+  .et__stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #061824; border: 1px solid var(--line-dark); }
+  .et__poster, .et__canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+  .et__poster { object-fit: cover; }
+  .et__canvas { opacity: 0; transition: opacity 0.6s var(--ease-out); touch-action: pan-y; cursor: grab; outline-offset: -3px; }
+  .et__canvas:active { cursor: grabbing; }
+  .et.is-live .et__canvas { opacity: 1; }
+  .et__spots { position: absolute; inset: 0; pointer-events: none; }
+  .et__spot { position: absolute; transform: translate(-15px, -50%); pointer-events: auto; }
+  .et__spot.is-right { transform: translate(calc(-100% + 15px), -50%); }
+  .et__spot.is-right button { flex-direction: row-reverse; padding: 4px 6px 4px 10px; }
+  .et__spot button { display: inline-flex; align-items: center; gap: 8px; min-block-size: 36px; padding: 4px 10px 4px 6px; border-radius: 999px; background: rgba(4, 17, 27, 0.72); border: 1px solid rgba(107, 221, 206, 0.35); color: var(--off-white); font-size: 0.78rem; font-weight: 600; white-space: nowrap; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color 0.2s, border-color 0.2s; }
+  .et__spot button:hover, .et__spot button[aria-pressed='true'] { background: var(--navy-950); border-color: var(--mint-400); }
+  .et__dot { position: relative; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--mint-400); flex: none; }
+  .et__dot::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--mint-400); opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .et__dot::after { animation: et-ping 2.6s var(--ease-out) infinite; } }
+  @keyframes et-ping { from { transform: scale(0.5); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+  .et[data-mode='heat'] .et__dot, .et[data-mode='heat'] .et__dot::after { background: #f08a3e; border-color: #f08a3e; }
+  .et[data-mode='grid'] .et__dot, .et[data-mode='grid'] .et__dot::after { background: #ffb347; border-color: #ffb347; }
+  .et__note { position: absolute; inset-inline: 10px auto; inset-block-end: 8px; max-inline-size: calc(100% - 20px); padding: 4px 8px; background: rgba(4, 17, 27, 0.78); color: var(--steel-300); font-size: 0.62rem; line-height: 1.4; }
+
+  .et__bar { display: grid; gap: 10px; }
+  .et__modes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .et__modes button { display: inline-flex; align-items: center; gap: 8px; min-block-size: 40px; padding: 6px 14px; border: 1px solid var(--line-dark-strong); color: var(--steel-300); font-size: 0.85rem; font-weight: 600; transition: color 0.2s, border-color 0.2s, background-color 0.2s; }
+  .et__modes button:hover { color: var(--white); }
+  .et__modes button[aria-pressed='true'] { color: var(--navy-950); background: var(--mint-400); border-color: var(--mint-400); }
+  .et__sw { inline-size: 10px; block-size: 10px; border-radius: 2px; }
+  .et__sw--normal { background: #6bddce; }
+  .et__sw--heat { background: linear-gradient(90deg, #f2d15b, #d9443b); }
+  .et__sw--grid { background: linear-gradient(90deg, #ffb347, #ff5a4e); }
+  .et__modes button[aria-pressed='true'] .et__sw { outline: 1px solid var(--navy-950); }
+  .et__desc { font-size: 0.9rem; color: var(--steel-300); max-inline-size: 70ch; min-block-size: 2.8em; }
+
+  .et__panel { padding: 16px 18px; background: var(--navy-900); border: 1px solid var(--line-dark-strong); border-inline-start: 2px solid var(--mint-400); }
+  .et__panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .et__panel h3 { font-size: 1.1rem; color: var(--white); }
+  .et__close { inline-size: 36px; block-size: 36px; font-size: 1.3rem; line-height: 1; color: var(--steel-300); }
+  .et__close:hover { color: var(--white); }
+  .et__state { margin-block: 6px 10px; font-size: 0.88rem; color: var(--mint-300); }
+  .et__panel dl { display: grid; gap: 10px; }
+  .et__panel dt { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel-400); }
+  .et__panel dd { margin: 2px 0 0; font-size: 0.9rem; color: var(--off-white); }
+  .et__hint { font-size: 0.78rem; color: var(--steel-400); }
+  @media (min-width: 720px) { .et__panel dl { grid-template-columns: 1fr 1fr; gap: 18px; } }
+  @media (max-width: 560px) {
+    .et__tag { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .et__spot, .et__spot.is-right { transform: translate(-50%, -50%); }
+    .et__spot button, .et__spot.is-right button { min-block-size: 28px; min-inline-size: 28px; padding: 0; justify-content: center; }
+    .et__modes button { flex: 1 1 auto; justify-content: center; padding-inline: 10px; font-size: 0.8rem; }
+    .et__note { font-size: 0.56rem; }
+  }
+</style>

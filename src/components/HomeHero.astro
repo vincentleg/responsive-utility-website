@@ -1,9 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import Isolines from './Isolines.astro';
-import Photo from './Photo.astro';
+import { CES } from '../config/site';
+import EnergyTwin3D from './EnergyTwin3D.astro';
 import SplitTitle from './SplitTitle.astro';
-import { IMAGES } from '../lib/images';
 import { ROUTES, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getContent } from '../content';
@@ -19,39 +19,18 @@ const ui = t(lang);
       <p class="eyebrow hero__eyebrow" data-reveal>{c.eyebrow}</p>
       <SplitTitle as="h1" id="hero-title" text={c.title} class="display hero__title" />
       <p class="lead hero__lead" data-reveal>{c.lead}</p>
+      <p class="hero__sub" data-reveal>{c.sub}</p>
       <div class="btn-row" data-reveal>
         <a class="btn btn--mint" href={ROUTES.solutions[lang]}>{c.primary}<Icon name="arrow" /></a>
-        <a class="btn btn--ghost-light" href={ROUTES.contact[lang]}>{c.secondary}</a>
+        {CES.mode !== 'off'
+          ? <a class="btn btn--ghost-light" href={ROUTES.ces[lang]}><span class="hero__pulse" aria-hidden="true"></span>{c.secondaryCes}</a>
+          : <a class="btn btn--ghost-light" href={ROUTES.contact[lang]}>{c.secondary}</a>}
       </div>
     </div>
 
-    <figure class="hero__visual">
-      <Photo src={IMAGES.facadeTeal} alt={c.imageAlt} priority sizes="(min-width: 1000px) 40vw, 100vw" widths={[480, 720, 960, 1280]} position="center 40%" />
-      <svg class="hero__twin" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="scan" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stop-color="#6bddce" stop-opacity="0" />
-            <stop offset="1" stop-color="#6bddce" stop-opacity="0.35" />
-          </linearGradient>
-        </defs>
-        <g class="hero__grid-lines">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <line x1="0" x2="400" y1={i * 52} y2={i * 52} />)}
-          {[1, 2, 3, 4, 5, 6, 7].map((i) => <line y1="0" y2="520" x1={i * 50} x2={i * 50} />)}
-        </g>
-        <rect class="hero__scan" x="0" y="-80" width="400" height="80" fill="url(#scan)" />
-        <g class="hero__nodes">
-          <circle cx="100" cy="156" r="4" /><circle cx="250" cy="260" r="4" /><circle cx="150" cy="416" r="4" />
-          <circle class="ring" cx="100" cy="156" r="12" /><circle class="ring r2" cx="250" cy="260" r="12" /><circle class="ring r3" cx="150" cy="416" r="12" />
-          <path d="M100 156 L250 260 L150 416" />
-        </g>
-      </svg>
-      <ul class="hero__tags" role="list" aria-hidden="true">
-        {c.overlay.map((o, i) => (
-          <li class={`hero__tag hero__tag--${i}`}><span class="mono">{o.label}</span><span>{o.value}</span></li>
-        ))}
-      </ul>
-      <figcaption class="hero__caption mono">{ui.concept}</figcaption>
-    </figure>
+    <div class="hero__visual">
+      <EnergyTwin3D lang={lang} priority />
+    </div>
   </div>
 </section>
 
@@ -68,48 +47,19 @@ const ui = t(lang);
   }
   .hero :global(.hero__iso) { position: absolute; inset: 0; z-index: -1; opacity: 0.3; }
   .hero__grid { display: grid; gap: 48px; align-items: center; }
-  .hero__text > * + * { margin-block-start: 28px; }
+  .hero__text > * + * { margin-block-start: 22px; }
   .hero :global(.hero__title) { color: var(--white); max-inline-size: 17ch; }
-  .hero__text > .hero__lead { margin-block-start: 36px; }
+  .hero__text > .hero__lead { margin-block-start: 24px; }
   .hero__lead { max-inline-size: 56ch; }
 
-  .hero__visual { position: relative; margin: 0; block-size: clamp(280px, 78vw, 460px); }
-  .hero__visual :global(.photo) { position: absolute; inset: 0; }
-  .hero__visual::before {
-    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(4, 17, 27, 0.1), rgba(4, 17, 27, 0.55)), linear-gradient(90deg, rgba(0, 112, 107, 0.25), transparent);
-    mix-blend-mode: multiply;
-  }
-  .hero__twin { position: absolute; inset: 0; z-index: 2; inline-size: 100%; block-size: 100%; }
-  .hero__grid-lines line { stroke: rgba(107, 221, 206, 0.22); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .hero__nodes circle { fill: var(--mint-400); }
-  .hero__nodes .ring { fill: none; stroke: var(--mint-400); stroke-width: 1; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
-  .hero__nodes path { fill: none; stroke: var(--mint-400); stroke-width: 1; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; opacity: 0.7; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__scan { animation: scan 6s var(--ease-in-out) infinite; }
-    .hero__nodes .ring { animation: ring 3s var(--ease-out) infinite; }
-    .hero__nodes .r2 { animation-delay: 1s; }
-    .hero__nodes .r3 { animation-delay: 2s; }
-  }
-  @keyframes scan { 0% { transform: translateY(0); } 100% { transform: translateY(600px); } }
-  @keyframes ring { from { transform: scale(0.4); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
-
-  .hero__tags { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-  .hero__tag {
-    position: absolute; display: grid; gap: 2px;
-    padding: 8px 12px; background: rgba(4, 17, 27, 0.78); border-inline-start: 2px solid var(--mint-400);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    font-size: 0.82rem; color: var(--off-white); white-space: nowrap;
-  }
-  .hero__tag .mono { color: var(--mint-400); font-size: 0.66rem; }
-  .hero__tag--0 { inset-block-start: calc(30% - 18px); inset-inline-start: calc(25% + 18px); }
-  .hero__tag--1 { inset-block-start: calc(50% - 18px); inset-inline-end: calc(37.5% + 18px); }
-  .hero__tag--2 { inset-block-start: calc(80% - 18px); inset-inline-start: calc(37.5% + 18px); }
-  .hero__caption { position: absolute; z-index: 3; inset-block-end: 12px; inset-inline-end: 12px; font-size: 0.62rem; color: var(--steel-300); background: rgba(4, 17, 27, 0.7); padding: 4px 8px; }
+  .hero__visual { min-inline-size: 0; }
+  .hero__pulse { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--mint-400); box-shadow: 0 0 0 0 rgba(107, 221, 206, 0.6); }
+  @media (prefers-reduced-motion: no-preference) { .hero__pulse { animation: hero-pulse 2.4s var(--ease-out) infinite; } }
+  @keyframes hero-pulse { to { box-shadow: 0 0 0 8px rgba(107, 221, 206, 0); } }
+  .hero__sub { font-size: 0.95rem; color: var(--steel-300); }
 
   @media (min-width: 1000px) {
-    .hero { min-block-size: min(86vh, 820px); display: flex; align-items: center; }
-    .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: clamp(28px, 3.5vw, 48px); inline-size: 100%; }
-    .hero__visual { block-size: min(62vh, 580px); }
+    .hero__grid { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(28px, 3.5vw, 56px); inline-size: 100%; align-items: start; }
+    .hero__text { padding-block-start: clamp(8px, 2vw, 32px); }
   }
 </style>

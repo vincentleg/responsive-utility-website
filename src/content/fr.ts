@@ -73,12 +73,14 @@ export const fr = {
   /* ------------------------------------------------------------------ ACCUEIL */
   home: {
     hero: {
-      eyebrow: 'Prévoir. Optimiser. Protéger.',
-      title: 'Transformer les données énergétiques en décisions concrètes.',
+      eyebrow: 'Intelligence énergétique. Résilience des infrastructures.',
+      title: 'Anticiper. Simuler. Protéger.',
       lead:
-        'Responsive Utility conçoit des solutions d’intelligence énergétique pour les établissements de santé, les industriels, les collectivités et les gestionnaires de bâtiments : comprendre les consommations, anticiper les tensions et renforcer la résilience des infrastructures.',
+        'Responsive Utility associe IA prédictive et jumeaux numériques fondés sur la physique pour anticiper les risques énergétiques et thermiques des hôpitaux, des collectivités et des sites industriels, renforcer leur résilience et piloter leur flexibilité.',
+      sub: 'Deux stress tests pour décider avant d’investir : PE4A® Healthcare pour les hôpitaux, FlexinGrid® pour la flexibilité et la capacité.',
       primary: 'Découvrir nos solutions',
       secondary: 'Nous contacter',
+      secondaryCes: 'Nous rencontrer au CES 2027',
       imageAlt: 'Façade vitrée d’un bâtiment tertiaire éclairée de nuit, étages visibles à travers les vitres',
       overlay: [
         { label: 'Façade', value: 'apports thermiques' },

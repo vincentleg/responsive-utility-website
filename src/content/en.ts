@@ -75,12 +75,14 @@ export const en: Content = {
   /* --------------------------------------------------------------------- HOME */
   home: {
     hero: {
-      eyebrow: 'Predict. Optimize. Protect.',
-      title: 'Turning energy data into actionable decisions.',
+      eyebrow: 'Energy intelligence. Infrastructure resilience.',
+      title: 'Predict. Simulate. Protect.',
       lead:
-        'Responsive Utility builds energy intelligence solutions for healthcare facilities, manufacturers, local authorities and building managers: understand consumption, anticipate stress and strengthen the resilience of critical infrastructure.',
+        'Responsive Utility combines predictive AI and physics-based digital twins to anticipate the energy and thermal risks of hospitals, public buildings and industrial sites, strengthen their resilience and manage their flexibility.',
+      sub: 'Two stress tests to decide before investing: PE4A® Healthcare for hospitals, FlexinGrid® for flexibility and grid capacity.',
       primary: 'Explore our solutions',
       secondary: 'Contact us',
+      secondaryCes: 'Meet us at CES 2027',
       imageAlt: 'Glass facade of an office building lit up at night, floors visible through the windows',
       overlay: [
         { label: 'Facade', value: 'solar gains' },
