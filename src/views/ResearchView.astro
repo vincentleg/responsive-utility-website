@@ -9,13 +9,15 @@ import { IMAGES } from '../lib/images';
 import { ROUTES, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
 import { getContent } from '../content';
-import { CES } from '../config/site';
+import { CES, heatCheckHref } from '../config/site';
+import { getCes } from '../content/ces';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const C = getContent(lang);
 const r = C.research;
 const P = r.projects;
 const ui = t(lang);
+const ces = getCes(lang);
 const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
 ---
 <Base lang={lang} routeKey="research" title={C.meta.research.title} description={C.meta.research.description} breadcrumbs={crumbs}>
@@ -32,6 +34,25 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
   </section>
 
   <!-- PE4A -->
+  <section class="section section--tight section--white map" aria-labelledby="map-t">
+    <div class="container">
+      <div class="map__head"><h2 id="map-t" class="h3">{r.mapTitle}</h2><p class="muted">{r.mapLead}</p></div>
+      <div class="map__scroll" tabindex="0" role="region" aria-labelledby="map-t">
+        <table class="map__table">
+          <thead><tr>{r.mapHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {r.map.map((m) => (
+              <tr>
+                <th scope="row">{m.k ? <a href={m.k === 'ces' ? heatCheckHref(lang) : ROUTES[m.k as 'pe4a' | 'pe4aHealthcare' | 'flexingrid' | 'energyBank'][lang]}>{m.n}</a> : m.n}</th>
+                <td>{m.w}</td><td class="map__s">{m.s}</td><td>{m.u}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--white proj" id="pe4a" aria-labelledby="pe4a-t">
     <div class="container proj__grid">
       <div class="proj__label">
@@ -44,9 +65,15 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
         <a class="btn" href={ROUTES.pe4a[lang]} data-reveal>{P.pe4a.cta}<Icon name="arrow" /></a>
       </div>
     </div>
+    <div class="container pe4a-photos">
+      <figure data-reveal><Photo src={IMAGES.teamLab} alt={lang === 'fr' ? 'L’équipe de recherche réunie dans un laboratoire, à côté d’armoires d’électronique de puissance' : 'The research team gathered in a lab, next to power-electronics cabinets'} sizes="(min-width: 900px) 50vw, 100vw" widths={[480, 768, 1200]} /></figure>
+      <figure data-reveal><Photo src={IMAGES.seminar} alt={lang === 'fr' ? 'Une personne présente une diapositive sur un parc hospitalier devant un public' : 'A presenter in front of a slide about a hospital estate, with an audience'} sizes="(min-width: 900px) 25vw, 50vw" widths={[480, 768, 1200]} /></figure>
+      <figure data-reveal><Photo src={IMAGES.generator} alt={lang === 'fr' ? 'Deux personnes devant un groupe électrogène dans un local technique' : 'Two people in front of an engine-generator in a mechanical room'} sizes="(min-width: 900px) 25vw, 50vw" widths={[480, 768, 1200]} /></figure>
+      <p class="caption pe4a-photos__cap">{lang === 'fr' ? 'Travaux du LabCom PE4A et de PE4A Santé. Photos : Responsive Utility.' : 'LabCom PE4A and PE4A Santé at work. Photos: Responsive Utility.'}</p>
+    </div>
   </section>
 
-  <!-- FlexInGrid -->
+  <!-- FlexinGrid® -->
   <section class="section section--deep on-dark proj proj--media" id="flexingrid" aria-labelledby="flex-t">
     <div class="container proj__split">
       <div class="proj__media">
@@ -57,9 +84,10 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
         <SplitTitle id="flex-t" text={P.flexingrid.name} class="display proj__name" />
         <p class="proj__full">{P.flexingrid.full}</p>
         <p class="lead" data-reveal>{P.flexingrid.text}</p>
-        {CES.mode !== 'off' && (
-          <a class="link-arrow" href={ROUTES.ces[lang]} data-reveal>{P.flexingrid.ces}<Icon name="arrow" /></a>
-        )}
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--mint" href={ROUTES.flexingrid[lang]}>{P.flexingrid.cta}<Icon name="arrow" /></a>
+          {CES.mode !== 'off' && <a class="link-arrow" href={ROUTES.ces[lang]}>{P.flexingrid.ces}<Icon name="arrow" /></a>}
+        </div>
       </div>
     </div>
   </section>
@@ -99,29 +127,69 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
     <div class="container partners__inner">
       <h2 id="partners-t" class="h3">{r.partnersTitle}</h2>
       <p class="muted">{r.partnersText}</p>
+      <ul class="partner-logos" role="list">
+        {ces.partners.items.map((p) => <li><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white faq" aria-labelledby="faq-t">
+    <div class="container faq__grid">
+      <h2 id="faq-t">{r.faqTitle}</h2>
+      <div class="faq__list">
+        {r.faq.map((f) => (
+          <details class="faq__item">
+            <summary><h3>{f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 
   <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.discuss} href={`${ROUTES.contact[lang]}?${lang === 'fr' ? 'sujet' : 'subject'}=research`} />
 </Base>
 <style>
+  .map__head { display: grid; gap: 8px; margin-block-end: 20px; max-inline-size: 760px; }
+  .map__scroll { overflow-x: auto; border-block-start: 2px solid var(--navy-900); }
+  .map__scroll:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 4px; }
+  .map__table { inline-size: 100%; min-inline-size: 760px; border-collapse: collapse; font-size: 0.94rem; }
+  .map__table th, .map__table td { padding: 12px 14px 12px 0; text-align: start; vertical-align: top; border-block-end: 1px solid var(--line); }
+  .map__table thead th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); }
+  .map__table tbody th { font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+  .map__table tbody th a { color: inherit; text-decoration: underline; text-decoration-color: var(--teal-600); text-underline-offset: 3px; }
+  .map__table td { color: var(--ink-soft); }
+  .map__s { color: var(--ink) !important; font-weight: 500; }
+  .faq__grid { display: grid; gap: 24px clamp(32px, 4vw, 64px); }
+  .faq__list { border-block-start: 1px solid var(--line-strong); }
+  .faq__item { border-block-end: 1px solid var(--line); }
+  .faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 56px; padding-block: 14px; cursor: pointer; list-style: none; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary:focus-visible { outline: 2px solid var(--teal-600); outline-offset: 2px; }
+  .faq__item h3 { font-size: 1.08rem; }
+  .faq__icon { position: relative; flex: none; inline-size: 14px; block-size: 14px; }
+  .faq__icon::before, .faq__icon::after { content: ''; position: absolute; inset-block-start: 6px; inset-inline: 0; block-size: 2px; background: var(--teal-700); transition: transform 0.25s; }
+  .faq__icon::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__icon::after { transform: rotate(0); }
+  .faq__item p { padding-block-end: 18px; max-inline-size: 68ch; color: var(--ink-soft); }
+  @media (min-width: 1000px) { .faq__grid { grid-template-columns: 0.7fr 1.3fr; align-items: start; } }
   .principles__list { display: grid; gap: 28px 48px; }
   .principles__list div { display: grid; gap: 8px; padding-block-start: 20px; border-block-start: 2px solid var(--teal-600); }
   .principles__list dt { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
   .principles__list dd { color: var(--ink-soft); }
   @media (min-width: 900px) { .principles__list { grid-template-columns: repeat(3, 1fr); } }
 
-  .proj__grid { display: grid; gap: 32px clamp(48px, 6vw, 96px); align-items: start; }
+  .proj__grid { display: grid; gap: 32px clamp(32px, 4vw, 56px); align-items: start; }
   .proj__status { color: var(--teal-700); }
   .on-dark .proj__status { color: var(--mint-400); }
-  .proj__big { margin-block-start: 16px; font-family: var(--font-display); font-weight: 800; font-size: clamp(4rem, 2rem + 9vw, 10rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--navy-900); }
-  .proj__big--sm { font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .proj__big { margin-block-start: 16px; font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 2rem + 4.5vw, 6rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--navy-900); }
+  .proj__big--sm { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); line-height: 0.95; letter-spacing: -0.04em; }
   .proj__body > * + * { margin-block-start: 22px; }
   .proj__body :global(h2) { max-inline-size: 20ch; }
   .proj__full { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--mint-300); margin-block-start: 8px !important; }
   .proj__full--ink { color: var(--teal-700); }
   .proj :global(.proj__name) { color: var(--white); }
-  .proj__split { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .proj__split { display: grid; gap: clamp(28px, 3.5vw, 52px); align-items: center; }
   .proj__media { aspect-ratio: 4 / 3; }
   .proj__media :global(.photo) { block-size: 100%; }
   @media (min-width: 1000px) {
@@ -129,5 +197,15 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
     .proj__split { grid-template-columns: 1fr 1fr; }
     .proj__split--rev .proj__media { order: 2; }
   }
-  .partners__inner { display: grid; gap: 12px; max-inline-size: 860px; }
+  .partners__inner { display: grid; gap: 12px; }
+  .partners__inner > p { max-inline-size: 860px; }
+  .partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; margin-block-start: 24px; }
+  .partner-logos img { max-block-size: 56px; inline-size: auto; max-inline-size: 170px; object-fit: contain; }
+  .pe4a-photos { display: grid; gap: 12px; margin-block-start: clamp(24px, 3vw, 44px); grid-template-columns: 1fr 1fr; }
+  .pe4a-photos figure { margin: 0; }
+  .pe4a-photos figure:first-child { grid-column: 1 / -1; }
+  .pe4a-photos :global(.photo) { aspect-ratio: 4 / 3; }
+  .pe4a-photos figure:first-child :global(.photo) { aspect-ratio: 16 / 9; }
+  .pe4a-photos__cap { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .pe4a-photos { grid-template-columns: 2fr 1fr 1fr; } .pe4a-photos figure:first-child { grid-column: auto; } .pe4a-photos figure:first-child :global(.photo) { aspect-ratio: 4 / 3; } }
 </style>

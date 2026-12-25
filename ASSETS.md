@@ -42,17 +42,63 @@ Les images NASA ne sont pas soumises au droit d'auteur aux États-Unis ([NASA Me
 - Favicons, icônes d'application et image Open Graph : `scripts/make-brand-assets.mjs`.
 - QR codes : `scripts/make-qr.mjs` (bibliothèque `qrcode`, MIT).
 
-## Logo
+## Logo (phase 2 : fichiers officiels)
 
-- `public/brand/responsive-utility-logo.png` : logo officiel récupéré sur le site actuel de Responsive Utility (propriété de l'entreprise).
-- `src/components/Logo.astro` : reconstruction vectorielle approximative du symbole pour un rendu net à toutes les tailles. **À remplacer par les fichiers vectoriels officiels** (voir `VALIDATION.md`).
+- `src/assets/brand/logo-on-dark.svg` et `logo-on-light.svg` (copies dans `public/brand/`) : **logo vectoriel officiel** repris du microsite CES de Responsive Utility (ru-ces-sketch, Netlify), propriété de l'entreprise. Il remplace la reconstruction approximative de la phase 1 dans `src/components/Logo.astro`.
+- `public/brand/logo-on-light.png` : conversion PNG 1200 px du SVG officiel, pour les données structurées (Organization.logo).
+- `public/brand/responsive-utility-logo.png` : ancien logo PNG du site historique, conservé pour référence.
+- Téléchargeables depuis le kit presse (SVG uniquement). Un pack complet (EPS, PNG, charte) reste à fournir.
+
+## Photographies authentiques de Responsive Utility (phase 2)
+
+Source : microsite CES de Responsive Utility (https://ru-ces-sketch-48de29.netlify.app/ces/), ressources transmises par l'entreprise pour être réutilisées sur son site. Propriété de Responsive Utility. Recompressées en JPEG 2000 px max, puis AVIF/WebP au build.
+
+| Fichier (`src/assets/photos/ru/`) | Sujet | Emplacements (phase 3) | Statut |
+| --- | --- | --- | --- |
+| team-lab.jpg | Équipe de recherche dans le laboratoire, banc d'essai | Accueil (recherche), Recherche, Actualités (lancement PE4A, avec légende « illustration, photo non prise lors du lancement »), CES accueil, CES Science & équipe (hero), kit presse | Consentement à l'image des personnes à confirmer |
+| seminar-hospital-estate.jpg | Présentation scientifique au laboratoire (diapositive sur un parc hospitalier) | À propos (expertises), Recherche, galerie CES Science & équipe, page CES Collectivités | Idem ; accord sur la diapositive visible à confirmer. Les textes alternatifs ne nomment pas l'établissement |
+| chu-switchgear-visit.jpg | Visite d'un local électrique (TGBT) | PE4A® Healthcare, À propos, galerie CES, page CES Santé, kit presse | Lieu non confirmé : légendes et textes alternatifs neutres (« un local électrique ») |
+| generator-room.jpg | Visite d'un groupe électrogène | Accueil et Secteurs (santé et infrastructures critiques), Recherche, galerie CES, page CES Industrie, kit presse | Idem (« un local technique ») |
+| team-meeting.jpg | Réunion d'équipe | Accueil (entreprise et équipe, à la place du monogramme), À propos, galerie CES | Consentement à confirmer |
+| heat-check-demo.jpg | Démonstration de Heat Check devant un public | Bloc Heat Check (pages CES), Actualités (CES 2027, avec légende « présentation avant le salon, et non au CES »), À propos, kit presse | Consentement à confirmer |
+
+Nombre de photos authentiques visibles par page (mesure automatique, phase 2 → phase 3) : accueil 1 → 5, Actualités 0 → 2, À propos 3 → 4, Secteurs 0 → 1 ; Science & équipe 6 et Recherche 3 inchangés.
+
+Aucune photo n'a été extraite de LinkedIn (accès restreint, non contourné). Aucun portrait officiel de Flavie Lorre n'était disponible en fichier autorisé : le kit presse ne publie pas de portrait.
+
+## Logos des partenaires (phase 2)
+
+Repris du microsite CES de Responsive Utility (`public/partners/`) : UPJV, CHU Amiens-Picardie, Région Hauts-de-France, Gazelec, « Cofinancé par l'Union européenne ». Affichés avec la mention « leur présence n'implique pas une relation client ». **Autorisation d'usage à confirmer auprès de chaque institution** (VALIDATION.md). Le logo UE suit l'obligation d'affichage liée au FEDER.
+
+## Brochures PE4A® Healthcare et FlexinGrid®
+
+Utilisées **uniquement comme sources d'information**. Aucun PDF, aucune image de page et aucun téléchargement ne sont publiés.
+
+## Visualisations originales (phase 2)
+
+Créées dans ce dépôt, en SVG/CSS animé, sans code issu des applications Responsive Utility : balayage thermique avec comparateur (`components/ces/ThermalScan.astro`), courbes de charge et de température (`PlatformChart`), livrables sectoriels (`DeliverableVisual`), méthode en quatre étapes (`MethodSteps`), coupe d'hôpital pendant le scénario canicule et coupure (`components/offers/HospitalScenario.astro`), territoire énergétique (`FlexTerritory`) et graphique production/demande (`FlexChart`). Toutes signalées comme illustratives, sans données réelles.
+
+## Phase 3 : recherche de nouvelles photographies
+
+- Site historique responsiveutility.com : les visuels portent des noms de fichiers de type « prompt » et ont l'aspect d'images générées par IA. **Non réutilisés**, car ils ne montrent pas de réalité de l'entreprise.
+- LinkedIn (vue publique) : des photos d'événements existent (VivaTech 2026, annonce CES). Elles ne sont pas téléchargées : droits non établis et accès restreint. À demander en fichiers originaux (VALIDATION.md).
+- UPJV, page de lancement de PE4A : pas de photo réutilisable sous licence identifiée.
+- Aucune image générée ne représente une personne, un portrait, une installation ou une réalisation.
 
 ## Non utilisés volontairement
 
 - Visuels du site actuel générés par IA (Midjourney) : non réutilisés.
-- Logos de l'UPJV, de la Région, du FEDER, de Business France, du CES : non affichés tant que leur usage n'est pas autorisé ; les partenaires sont cités en texte.
-- Aucune photo de Flavie Lorre : un portrait autorisé est à fournir.
+- Logos de Business France et du CES : non affichés.
+- Aucun portrait de Flavie Lorre : un portrait officiel autorisé est à fournir.
+- Code et captures de Heat Check : l'application n'est pas copiée (voir DEPLOYMENT.md, proxy).
 
 ## Polices
 
 Manrope, Inter (SIL Open Font License) et IBM Plex Mono (OFL), auto-hébergées via Fontsource : aucune requête vers Google Fonts.
+
+## Consolidation du 25/12/2026 : répétitions et légendes
+
+- Les trois pages sectorielles du microsite CES n'affichent plus toutes la photo de l'équipe au laboratoire : chacune reprend une photo différente du lot (Santé : local électrique ; Collectivités : présentation scientifique ; Industrie : groupe électrogène).
+- Restent communes à toutes les pages CES, par construction : la photo de l'équipe dans le bloc « Science » de l'accueil et de Science & équipe, et la photo de démonstration dans le bloc Heat Check présent en bas de chaque page CES.
+- Textes alternatifs neutralisés là où l'identité des personnes ou le lieu ne sont pas établis (« deux personnes », « une équipe de recherche », sans mention de l'UPJV ni d'un hôpital).
+- Aucune photo n'illustre un événement auquel elle ne correspond pas sans le dire : l'actualité CES 2027 et l'actualité du lancement de PE4A portent une légende qui précise que la photo n'a pas été prise lors de l'événement.

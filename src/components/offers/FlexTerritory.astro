@@ -1,0 +1,116 @@
+---
+/**
+ * Illustrative local energy system for FlexinGrid®: producers (solar, wind, biogas), consumers
+ * (buildings, industrial site, EV charging), battery storage and the local grid, with animated flows.
+ * Flows pause off-screen and respect reduced motion.
+ */
+import type { OffersContent } from '../../content/offers/en';
+interface Props { t: OffersContent['flex']['territory'] }
+const { t } = Astro.props;
+const L = t.labels;
+const hub = { x: 500, y: 300 };
+const nodes = [
+  { id: 'solar', x: 170, y: 150, kind: 'prod' },
+  { id: 'wind', x: 400, y: 95, kind: 'prod' },
+  { id: 'biogas', x: 830, y: 140, kind: 'prod' },
+  { id: 'homes', x: 160, y: 440, kind: 'load' },
+  { id: 'factory', x: 520, y: 490, kind: 'load' },
+  { id: 'ev', x: 840, y: 450, kind: 'load' },
+  { id: 'battery', x: 860, y: 300, kind: 'store' },
+] as const;
+const curve = (n: { x: number; y: number }, toHub: boolean) => {
+  const [a, b] = toHub ? [n, hub] : [hub, n];
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 30;
+  return `M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
+};
+---
+<figure class="ft" data-ft>
+  <svg viewBox="0 0 1000 580" role="img" aria-label={t.aria}>
+    <defs>
+      <pattern id="ft-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(151,216,196,0.18)" /></pattern>
+    </defs>
+    <rect width="1000" height="580" fill="url(#ft-dots)" />
+    <!-- flows -->
+    {nodes.map((n) => <path d={curve(n, n.kind !== 'load')} class:list={['ft__flow', `ft__flow--${n.kind}`]} />)}
+    <!-- hub: substation -->
+    <g class="ft__hub">
+      <circle cx={hub.x} cy={hub.y} r="46" />
+      <path d={`M${hub.x - 14} ${hub.y - 18} l10 16 h-8 l14 22 l-4 -16 h8 z`} class="ft__bolt" />
+      <text x={hub.x} y={hub.y + 72} text-anchor="middle" class="ft__label">{L.grid}</text>
+    </g>
+    <!-- solar -->
+    <g class="ft__node" transform="translate(170 150)">
+      {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect x={-66 + c * 44} y={-34 + r * 22} width="40" height="18" transform="skewX(-18)" class="ft__panel" />))}
+      <text y="62" text-anchor="middle" class="ft__label">{L.solar}</text>
+    </g>
+    <!-- wind -->
+    <g class="ft__node" transform="translate(400 95)">
+      {[-50, 0, 50].map((dx, i) => (
+        <g transform={`translate(${dx} ${i === 1 ? -10 : 6})`}>
+          <line x1="0" y1="0" x2="0" y2="62" class="ft__mast" />
+          <g class="ft__rotor" style={`--d:${i * -0.7}s`}><path d="M0 0 L3 -30 L0 -34 L-3 -30 Z M0 0 L27 13 L29 18 L24 17 Z M0 0 L-27 13 L-29 18 L-24 17 Z" class="ft__blade" /></g>
+          <circle r="3" class="ft__hubdot" />
+        </g>
+      ))}
+      <text y="94" text-anchor="middle" class="ft__label">{L.wind}</text>
+    </g>
+    <!-- biogas -->
+    <g class="ft__node" transform="translate(830 140)">
+      <path d="M-50 30 V0 a50 34 0 0 1 100 0 V30 Z" class="ft__shape" /><rect x="-60" y="30" width="120" height="10" class="ft__shape" />
+      <text y="66" text-anchor="middle" class="ft__label">{L.biogas}</text>
+    </g>
+    <!-- battery -->
+    <g class="ft__node" transform="translate(860 300)">
+      <rect x="-50" y="-26" width="100" height="52" class="ft__shape" /><rect x="50" y="-10" width="8" height="20" class="ft__shape" />
+      <rect x="-42" y="-18" width="84" height="36" class="ft__charge" />
+      <text y="52" text-anchor="middle" class="ft__label">{L.battery}</text>
+    </g>
+    <!-- homes -->
+    <g class="ft__node" transform="translate(160 440)">
+      {[-60, -10, 40].map((dx, i) => <path d={`M${dx} 30 V${-10 - i * 8} l22 -18 l22 18 V30 Z`} class="ft__shape" />)}
+      <text y="58" text-anchor="middle" class="ft__label">{L.homes}</text>
+    </g>
+    <!-- factory -->
+    <g class="ft__node" transform="translate(520 490)">
+      <path d="M-80 30 V-10 l30 -18 v18 l30 -18 v18 l30 -18 v18 h70 V30 Z" class="ft__shape" /><rect x="60" y="-52" width="12" height="42" class="ft__shape" />
+      <text y="58" text-anchor="middle" class="ft__label">{L.factory}</text>
+    </g>
+    <!-- EV -->
+    <g class="ft__node" transform="translate(840 450)">
+      {[-36, 14].map((dx) => <g transform={`translate(${dx} 0)`}><rect x="0" y="-28" width="22" height="58" rx="3" class="ft__shape" /><path d="M7 -12 l6 0 l-4 8 l6 0 l-9 12 l2 -9 l-5 0 z" class="ft__bolt ft__bolt--s" /></g>)}
+      <text y="58" text-anchor="middle" class="ft__label">{L.ev}</text>
+    </g>
+  </svg>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ft]').forEach((fig) => {
+    const io = new IntersectionObserver(([e]) => fig.classList.toggle('is-live', e.isIntersecting), { threshold: 0.1 });
+    io.observe(fig);
+  });
+</script>
+<style>
+  .ft { margin: 0; background: radial-gradient(90% 80% at 50% 45%, #0e3446 0%, var(--navy-950) 100%); border: 1px solid var(--line-dark-strong); }
+  .ft svg { inline-size: 100%; block-size: auto; }
+  .ft__flow { fill: none; stroke-width: 2.5; stroke-dasharray: 2 12; stroke-linecap: round; }
+  .ft__flow--prod { stroke: var(--amber-400); }
+  .ft__flow--load { stroke: var(--mint-400); }
+  .ft__flow--store { stroke: var(--logo-blue); }
+  html.motion .ft.is-live .ft__flow { animation: ft-flow 1.4s linear infinite; }
+  html.motion .ft.is-live .ft__flow--store { animation-direction: alternate; animation-duration: 3s; }
+  @keyframes ft-flow { to { stroke-dashoffset: -28; } }
+  .ft__hub circle { fill: var(--navy-800); stroke: var(--mint-400); stroke-width: 2; }
+  .ft__bolt { fill: var(--amber-400); }
+  .ft__bolt--s { fill: var(--mint-400); }
+  .ft__label { fill: var(--off-white); font: 600 17px var(--font-body); }
+  .ft__shape, .ft__panel { fill: rgba(7, 36, 51, 0.9); stroke: var(--mint-300); stroke-width: 1.6; }
+  .ft__panel { fill: rgba(104, 154, 196, 0.35); }
+  .ft__mast { stroke: var(--steel-300); stroke-width: 2; }
+  .ft__blade { fill: var(--off-white); }
+  .ft__hubdot { fill: var(--off-white); }
+  html.motion .ft.is-live .ft__rotor { animation: ft-spin 5s linear infinite; animation-delay: var(--d); }
+  @keyframes ft-spin { to { transform: rotate(360deg); } }
+  .ft__charge { fill: var(--logo-blue); transform-box: fill-box; transform-origin: left; }
+  html.motion .ft.is-live .ft__charge { animation: ft-charge 6s ease-in-out infinite alternate; }
+  @keyframes ft-charge { from { transform: scaleX(0.25); } to { transform: scaleX(1); } }
+  @media (max-width: 599px) { .ft__label { font-size: 24px; } }
+</style>

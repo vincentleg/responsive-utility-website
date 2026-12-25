@@ -1,0 +1,170 @@
+---
+import '../styles/ces.css';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import SplitTitle from '../components/SplitTitle.astro';
+import CtaBand from '../components/CtaBand.astro';
+import MethodSteps from '../components/ces/MethodSteps.astro';
+import HospitalScenario from '../components/offers/HospitalScenario.astro';
+import { IMAGES } from '../lib/images';
+import { getOffers } from '../content/offers';
+import { getCes } from '../content/ces';
+import { t } from '../i18n/ui';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { CES, SITE_URL, heatCheckHref } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const o = getOffers(lang);
+const p = o.pe4a;
+const ces = getCes(lang);
+const ui = t(lang);
+const ctaHref = CES.mode === 'off' ? ROUTES.contact[lang] : `${ROUTES.cesContact[lang]}#assessment`;
+const crumbs = [{ name: ui.nav.solutions, key: 'solutions' as const }, { name: 'PE4A® Healthcare', key: 'pe4aHealthcare' as const }];
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'PE4A® Healthcare',
+  alternateName: p.title,
+  description: p.meta.description,
+  serviceType: lang === 'fr' ? 'Stress test énergétique et thermique des hôpitaux' : 'Hospital energy and thermal stress testing',
+  audience: { '@type': 'Audience', audienceType: lang === 'fr' ? 'Hôpitaux, cliniques, EHPAD' : 'Hospitals, clinics, nursing homes' },
+  provider: { '@id': `${SITE_URL}/#organization` },
+  url: SITE_URL + ROUTES.pe4aHealthcare[lang],
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: p.deliverTitle, itemListElement: p.deliverables.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: d.t, description: d.d } })) },
+};
+---
+<Base lang={lang} routeKey="pe4aHealthcare" title={p.meta.title} description={p.meta.description} breadcrumbs={crumbs} jsonLd={[service]}>
+  <PageHero lang={lang} eyebrow={p.eyebrow} title={p.title} lead={p.lead} crumbs={crumbs} seed={11}>
+    <p class="aud" data-reveal>{p.audience}</p>
+    <ul class="tech" role="list" aria-label={o.common.techLabel} data-reveal>{p.tech.map((x) => <li>{x}</li>)}</ul>
+    <div class="btn-row" data-reveal>
+      <a class="btn btn--mint" href={ctaHref}>{p.cta}<Icon name="arrow" /></a>
+      {CES.mode !== 'past' && <a class="btn btn--ghost-light" href={heatCheckHref(lang)}>{p.ctaSecondary}</a>}
+    </div>
+  </PageHero>
+
+  <section class="section section--tight section--white" aria-labelledby="dist-h">
+    <div class="container">
+      <h2 id="dist-h" class="h3 dist__h">{p.distinctTitle}</h2>
+      <dl class="dist">
+        {p.distinct.map((d, i) => <div data-reveal style={`--delay:${i * 0.08}s`}><dt>{d.k}</dt><dd>{d.v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--deep" aria-labelledby="scn-h">
+    <div class="container">
+      <div class="ces-head ces-head--split">
+        <div>
+          <p class="eyebrow">{p.scenario.eyebrow}</p>
+          <SplitTitle text={p.scenario.title} id="scn-h" />
+        </div>
+        <p class="lead" data-reveal>{p.scenario.intro}</p>
+      </div>
+      <HospitalScenario s={p.scenario} common={o.common} />
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="dims-h">
+    <div class="container">
+      <div class="ces-head">
+        <p class="eyebrow">{p.dimsEyebrow}</p>
+        <SplitTitle text={p.dimsTitle} id="dims-h" />
+      </div>
+      <ol class="ces-problems" role="list">
+        {p.dims.map((d, i) => <li data-reveal><span class="ces-problems__n">{String(i + 1).padStart(2, '0')}</span><h3>{d.t}</h3><p>{d.d}</p></li>)}
+      </ol>
+      <div class="wards">
+        <h3 class="mono wards__h">{p.wardsTitle}</h3>
+        <ul role="list" class="wards__list">{p.wards.map((w) => <li>{w}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="meth-h">
+    <div class="container">
+      <div class="ces-split ces-split--top">
+        <div>
+          <p class="eyebrow">{o.common.methodEyebrow}</p>
+          <SplitTitle text={p.methodTitle} id="meth-h" />
+        </div>
+        <ul class="checks" role="list">{p.method.map((m) => <li data-reveal>{m}</li>)}</ul>
+      </div>
+      <div class="meth__steps"><MethodSteps steps={ces.method.steps} stepLabel={ces.method.stepLabel} /></div>
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="del-h">
+    <div class="container">
+      <div class="ces-head">
+        <p class="eyebrow">{o.common.deliverEyebrow}</p>
+        <SplitTitle text={p.deliverTitle} id="del-h" />
+      </div>
+      <ol class="deliv" role="list">
+        {p.deliverables.map((d, i) => (
+          <li data-reveal style={`--delay:${i * 0.1}s`}>
+            <span class="deliv__glyph" aria-hidden="true">
+              {i === 0 && <svg viewBox="0 0 80 56"><rect x="2" y="2" width="24" height="24" fill="#c92f45"/><rect x="28" y="2" width="24" height="24" fill="#e7743f"/><rect x="54" y="2" width="24" height="24" fill="#c9a443"/><rect x="2" y="30" width="36" height="24" fill="#1b5a7a"/><rect x="40" y="30" width="38" height="24" fill="#e7743f"/></svg>}
+              {i === 1 && <svg viewBox="0 0 80 56"><path d="M4 46 H76" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="46" r="5" fill="#c9a443"/><circle cx="34" cy="46" r="5" fill="#e7743f"/><circle cx="54" cy="46" r="5" fill="#c92f45"/><circle cx="70" cy="46" r="5" fill="#c92f45"/><path d="M14 38 V12 M34 38 V20 M54 38 V8" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></svg>}
+              {i === 2 && <svg viewBox="0 0 80 56"><path d="M4 52 H76" stroke="currentColor" stroke-width="2"/><rect x="8" y="10" width="14" height="42" fill="#008f88"/><rect x="28" y="22" width="14" height="30" fill="#008f88" opacity="0.75"/><rect x="48" y="32" width="14" height="20" fill="#008f88" opacity="0.5"/><rect x="66" y="40" width="10" height="12" fill="#008f88" opacity="0.3"/></svg>}
+            </span>
+            <h3>{d.t}</h3>
+            <p>{d.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="sci-h">
+    <div class="container ces-split">
+      <figure class="sci__fig">
+        <Photo src={IMAGES.switchgear} alt={p.photoAlt} sizes="(min-width: 1000px) 50vw, 100vw" widths={[480, 768, 1200]} reveal />
+        <figcaption class="caption">{lang === 'fr' ? 'Visite de terrain dans un local électrique. Photo : Responsive Utility.' : 'Field visit to an electrical switchgear room. Photo: Responsive Utility.'}</figcaption>
+      </figure>
+      <div class="stack">
+        <h2 id="sci-h">{p.scienceTitle}</h2>
+        <p class="lead">{p.science}</p>
+        <p class="links">
+          <a class="link-arrow" href={ROUTES.cesScience[lang]}>{p.scienceLink}<Icon name="arrow" /></a>
+          <a class="link-arrow" href={ROUTES.pe4a[lang]}>PE4A<Icon name="arrow" /></a>
+          <a class="link-arrow" href={ROUTES.health[lang]}>{lang === 'fr' ? 'Santé et infrastructures critiques' : 'Healthcare and critical infrastructure'}<Icon name="arrow" /></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={p.finalTitle} text={p.lead} button={p.cta} href={ctaHref} />
+</Base>
+<style>
+  .aud { margin-block-start: 14px; max-inline-size: 62ch; font-size: 0.95rem; color: var(--steel-300); }
+  .tech { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 28px !important; }
+  .tech li { padding: 6px 12px; border: 1px solid var(--line-dark-strong); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mint-300); }
+  .dist__h { margin-block-end: 24px; }
+  .dist { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .dist div { padding: 24px; background: var(--white); display: grid; gap: 8px; align-content: start; }
+  .dist div:first-child { background: var(--navy-900); color: var(--off-white); }
+  .dist div:first-child dd { color: var(--steel-300); }
+  .dist dt { font-family: var(--font-display); font-weight: 750; font-size: 1.2rem; }
+  .dist dd { color: var(--ink-soft); font-size: 0.96rem; }
+  @media (min-width: 900px) { .dist { grid-template-columns: repeat(3, 1fr); } }
+  .wards { margin-block-start: 48px; }
+  .wards__h { color: var(--teal-700); margin-block-end: 16px; }
+  .wards__list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wards__list li { padding: 8px 14px; border: 1px solid var(--line-strong); background: var(--white); font-size: 0.92rem; }
+  .checks { display: grid; gap: 0; border-block-start: 1px solid var(--line); }
+  .checks li { position: relative; padding: 16px 0 16px 36px; border-block-end: 1px solid var(--line); }
+  .checks li::before { content: ''; position: absolute; inset-inline-start: 4px; inset-block-start: 24px; inline-size: 14px; block-size: 8px; border: solid var(--teal-600); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .meth__steps { margin-block-start: clamp(32px, 4vw, 56px); }
+  .deliv { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .deliv li { display: grid; gap: 12px; align-content: start; padding: clamp(24px, 3vw, 40px); background: var(--white); }
+  .deliv__glyph { inline-size: 96px; color: var(--ink-soft); margin-block-end: 8px; }
+  .deliv h3 { font-size: var(--fs-h3); }
+  .deliv p { color: var(--ink-soft); }
+  @media (min-width: 900px) { .deliv { grid-template-columns: repeat(3, 1fr); } }
+  .sci__fig { margin: 0; }
+  .sci__fig :global(.photo) { aspect-ratio: 3 / 2; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+</style>

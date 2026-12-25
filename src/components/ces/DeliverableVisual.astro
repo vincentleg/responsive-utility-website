@@ -1,0 +1,172 @@
+---
+/**
+ * Illustrative deliverable for each sector, after the CES microsite:
+ * health = floor plan of a care wing coloured by hours above a threshold (+ chiller capacity gauge),
+ * city = public portfolio ranked by priority, industry = production hall cross-section at night.
+ * Zones light up in sequence on scroll. No real data.
+ */
+interface Gauge { label: string; today: string; todayV: string; future: string; futureV: string }
+interface Props {
+  variant: 'health' | 'city' | 'industry';
+  annotations: string[];
+  caption: string;
+  legendLow: string;
+  legendHigh: string;
+  gauge?: Gauge | null;
+  lang: 'fr' | 'en';
+}
+const { variant, annotations, caption, legendLow, legendHigh, gauge, lang } = Astro.props;
+const STOPS: [number, number[]][] = [[0, [20, 56, 108]], [0.25, [38, 132, 176]], [0.45, [120, 205, 190]], [0.62, [236, 214, 108]], [0.8, [255, 140, 82]], [1, [214, 44, 66]]];
+const col = (h: number) => {
+  const v = Math.max(0, Math.min(1, h));
+  for (let i = 1; i < STOPS.length; i++) {
+    const [p1, c1] = STOPS[i]; const [p0, c0] = STOPS[i - 1];
+    if (v <= p1) { const k = (v - p0) / (p1 - p0); return `rgb(${c0.map((x, j) => Math.round(x + (c1[j] - x) * k)).join(',')})`; }
+  }
+  return 'rgb(214,44,66)';
+};
+
+// Health floor plan zones: x, y, w, h, heat
+const rooms = [
+  { x: 20, y: 20, w: 110, h: 90, h2: 0.92 }, { x: 130, y: 20, w: 110, h: 90, h2: 0.85 }, { x: 240, y: 20, w: 110, h: 90, h2: 0.78 },
+  { x: 350, y: 20, w: 110, h: 90, h2: 0.6 }, { x: 460, y: 20, w: 120, h: 90, h2: 0.48 },
+  { x: 20, y: 150, w: 140, h: 90, h2: 0.42 }, { x: 160, y: 150, w: 120, h: 90, h2: 0.3 }, { x: 280, y: 150, w: 100, h: 90, h2: 0.24 },
+  { x: 380, y: 150, w: 100, h: 90, h2: 0.34 }, { x: 480, y: 150, w: 100, h: 90, h2: 0.2 },
+];
+const buildingsCity = [
+  { n: lang === 'fr' ? 'École A' : 'School A', p: 0.94 },
+  { n: lang === 'fr' ? 'Gymnase B' : 'Gym B', p: 0.81 },
+  { n: lang === 'fr' ? 'Bibliothèque C' : 'Library C', p: 0.7 },
+  { n: lang === 'fr' ? 'Mairie D' : 'Town hall D', p: 0.52 },
+  { n: lang === 'fr' ? 'École E' : 'School E', p: 0.38 },
+  { n: lang === 'fr' ? 'Centre culturel F' : 'Cultural centre F', p: 0.22 },
+];
+---
+<figure class:list={['dv', `dv--${variant}`]} data-dv>
+  <div class="dv__stage">
+    {variant === 'health' && (
+      <svg viewBox="0 0 600 300" role="img" aria-label={caption}>
+        <text x="20" y="14" class="dv__orient">{lang === 'fr' ? 'SUD' : 'SOUTH'}</text>
+        {rooms.map((r, i) => (
+          <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={col(r.h2)} class="dv__zone" style={`--i:${i}`} />
+        ))}
+        <rect x="20" y="110" width="560" height="40" class="dv__corridor" />
+        <text x="36" y="135" class="dv__label">{lang === 'fr' ? 'Couloir' : 'Corridor'}</text>
+        <rect x="20" y="20" width="560" height="220" class="dv__walls" />
+        <rect x="500" y="256" width="80" height="36" class="dv__plant" />
+        <text x="540" y="279" text-anchor="middle" class="dv__label">{lang === 'fr' ? 'Groupe A' : 'Chiller A'}</text>
+        <g class="dv__pins">
+          <circle cx="75" cy="65" r="13" /><text x="75" y="70" text-anchor="middle">1</text>
+          <circle cx="300" cy="130" r="13" /><text x="300" y="135" text-anchor="middle">2</text>
+          <circle cx="480" cy="274" r="13" /><text x="480" y="279" text-anchor="middle">3</text>
+        </g>
+      </svg>
+    )}
+    {variant === 'city' && (
+      <ol class="dv__rank" role="list" aria-label={caption}>
+        {buildingsCity.map((b, i) => (
+          <li style={`--p:${b.p};--i:${i};--c:${col(b.p)}`}>
+            <span class="dv__rk mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="dv__bn">{b.n}{i < 3 && <span class="dv__pin">{i + 1}</span>}</span>
+            <span class="dv__bar" aria-hidden="true"><span></span></span>
+          </li>
+        ))}
+      </ol>
+    )}
+    {variant === 'industry' && (
+      <svg viewBox="0 0 600 300" role="img" aria-label={caption}>
+        <defs>
+          <linearGradient id="dv-strat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color={col(0.95)} />
+            <stop offset="0.45" stop-color={col(0.6)} />
+            <stop offset="1" stop-color={col(0.12)} />
+          </linearGradient>
+        </defs>
+        <path d="M30 90 L300 30 L570 90 V270 H30 Z" fill="url(#dv-strat)" class="dv__zone" style="--i:0" />
+        <path d="M30 90 L300 30 L570 90 V270 H30 Z" class="dv__walls" />
+        <rect x="60" y="180" width="80" height="90" class="dv__door" />
+        <g class="dv__arrows">
+          <path d="M200 70 l0 -34 m-8 10 l8 -10 l8 10" /><path d="M300 52 l0 -34 m-8 10 l8 -10 l8 10" /><path d="M400 70 l0 -34 m-8 10 l8 -10 l8 10" />
+          <path d="M100 225 h-82 m10 -8 l-10 8 l10 8" />
+        </g>
+        <g class="dv__machines">
+          <rect x="260" y="230" width="70" height="40" /><rect x="360" y="220" width="90" height="50" /><rect x="470" y="236" width="60" height="34" />
+        </g>
+        <g class="dv__scale">
+          <line x1="555" x2="555" y1="100" y2="262" /><text x="548" y="112" text-anchor="end">{lang === 'fr' ? 'toiture' : 'roof'}</text><text x="548" y="258" text-anchor="end">{lang === 'fr' ? 'sol' : 'floor'}</text>
+        </g>
+        <g class="dv__pins">
+          <circle cx="300" cy="78" r="13" /><text x="300" y="83" text-anchor="middle">1</text>
+          <circle cx="100" cy="160" r="13" /><text x="100" y="165" text-anchor="middle">2</text>
+          <circle cx="520" cy="170" r="13" /><text x="520" y="175" text-anchor="middle">3</text>
+        </g>
+      </svg>
+    )}
+    <div class="dv__legend mono" aria-hidden="true"><span>{legendLow}</span><span class="dv__ramp"></span><span>{legendHigh}</span></div>
+  </div>
+
+  <ol class="dv__notes" role="list">
+    {annotations.map((a, i) => <li><span class="dv__num" aria-hidden="true">{i + 1}</span><span>{a}</span></li>)}
+  </ol>
+
+  {gauge && (
+    <div class="dv__gauge">
+      <p class="mono">{gauge.label}</p>
+      <div class="dv__gbars">
+        <div><span class="dv__gv">{gauge.todayV}</span><span class="dv__gk">{gauge.today}</span><span class="dv__gb dv__gb--ok" aria-hidden="true"></span></div>
+        <div><span class="dv__gv dv__gv--bad">{gauge.futureV}</span><span class="dv__gk">{gauge.future}</span><span class="dv__gb dv__gb--bad" aria-hidden="true"></span></div>
+      </div>
+    </div>
+  )}
+  <figcaption class="caption">{caption}</figcaption>
+</figure>
+<script>
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.3 });
+  document.querySelectorAll('[data-dv]').forEach((el) => io.observe(el));
+</script>
+<style>
+  .dv { margin: 0; display: grid; gap: 20px; }
+  .dv__stage { position: relative; padding: clamp(16px, 3vw, 28px); background: var(--navy-900); border: 1px solid var(--line-dark-strong); color: var(--off-white); }
+  .dv__stage svg { inline-size: 100%; block-size: auto; }
+  .dv__zone { stroke: rgba(3, 24, 32, 0.6); stroke-width: 2; }
+  html.motion .dv__zone { opacity: 0.08; transition: opacity 0.8s var(--ease-out); transition-delay: calc(var(--i) * 70ms); }
+  html.motion .dv.is-in .dv__zone { opacity: 1; }
+  .dv__corridor { fill: rgba(195, 225, 230, 0.08); }
+  .dv__walls { fill: none; stroke: var(--mint-300); stroke-width: 2; }
+  .dv__plant { fill: rgba(151, 216, 196, 0.12); stroke: var(--mint-400); }
+  .dv__door { fill: rgba(255, 122, 89, 0.3); stroke: var(--off-white); stroke-dasharray: 4 3; }
+  .dv__label, .dv__orient, .dv__scale text { fill: var(--steel-300); font: 11px var(--font-mono); letter-spacing: 0.06em; }
+  .dv__scale line { stroke: var(--steel-400); stroke-dasharray: 3 4; }
+  .dv__arrows path { fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+  html.motion .dv__arrows path { stroke-dasharray: 60; stroke-dashoffset: 60; transition: stroke-dashoffset 1.2s 0.6s var(--ease-out); }
+  html.motion .dv.is-in .dv__arrows path { stroke-dashoffset: 0; }
+  .dv__machines rect { fill: rgba(3, 24, 32, 0.55); stroke: rgba(255, 255, 255, 0.35); }
+  .dv__pins circle { fill: var(--white); }
+  .dv__pins text { fill: var(--navy-950); font: 700 13px var(--font-display); }
+  .dv__legend { display: flex; align-items: center; gap: 10px; margin-block-start: 14px; font-size: 0.64rem; color: var(--steel-300); }
+  .dv__ramp { inline-size: 90px; block-size: 6px; background: linear-gradient(90deg, rgb(20, 56, 108), rgb(38, 132, 176), rgb(120, 205, 190), rgb(236, 214, 108), rgb(255, 140, 82), rgb(214, 44, 66)); }
+
+  .dv__rank { display: grid; gap: 10px; counter-reset: none; }
+  .dv__rank li { display: grid; grid-template-columns: 2.2em minmax(0, 9.5em) 1fr; align-items: center; gap: 12px; font-size: 0.92rem; }
+  .dv__rk { color: var(--steel-400); }
+  .dv__bn { display: inline-flex; align-items: center; gap: 8px; }
+  .dv__pin { display: inline-grid; place-items: center; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--white); color: var(--navy-950); font: 700 0.72rem var(--font-display); }
+  .dv__bar { block-size: 12px; background: rgba(195, 225, 230, 0.08); }
+  .dv__bar span { display: block; block-size: 100%; inline-size: calc(var(--p) * 100%); background: var(--c); transform-origin: left; }
+  html.motion .dv__bar span { transform: scaleX(0); transition: transform 1.1s var(--ease-out); transition-delay: calc(var(--i) * 90ms); }
+  html.motion .dv.is-in .dv__bar span { transform: scaleX(1); }
+
+  .dv__notes { display: grid; gap: 12px; }
+  .dv__notes li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; font-size: 0.98rem; line-height: 1.5; }
+  .dv__num { display: inline-grid; place-items: center; inline-size: 26px; block-size: 26px; border-radius: 50%; background: var(--navy-900); color: var(--white); font: 700 0.8rem var(--font-display); }
+  .dv__gauge { padding: 16px 18px; border: 1px solid var(--line); background: var(--white); }
+  .dv__gauge .mono { color: var(--ink-soft); }
+  .dv__gbars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block-start: 10px; }
+  .dv__gbars > div { display: grid; gap: 2px; }
+  .dv__gv { font: 750 1.8rem/1 var(--font-display); color: var(--teal-700); letter-spacing: -0.02em; }
+  .dv__gv--bad { color: #c2410c; }
+  .dv__gk { font-size: 0.84rem; color: var(--ink-soft); }
+  .dv__gb { block-size: 6px; margin-block-start: 6px; }
+  .dv__gb--ok { background: linear-gradient(90deg, var(--teal-600) 78%, rgba(0, 0, 0, 0.08) 78%); }
+  .dv__gb--bad { background: linear-gradient(90deg, #ea580c 100%, transparent 0); box-shadow: inset -12px 0 0 #9a3412; }
+</style>

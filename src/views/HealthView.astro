@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import DigitalTwin from '../components/DigitalTwin.astro';
 import CtaBand from '../components/CtaBand.astro';
+import OffersBand from '../components/OffersBand.astro';
 import Icon from '../components/Icon.astro';
 import SplitTitle from '../components/SplitTitle.astro';
 import { IMAGES } from '../lib/images';
@@ -99,19 +100,20 @@ const contactHref = `${ROUTES.contact[lang]}?${lang === 'fr' ? 'sujet' : 'subjec
         <p>{h.commitment.text}</p>
       </aside>
       {CES.mode === 'upcoming' && (
-        <a class="link-arrow method__ces" href={ROUTES.ces[lang]} data-reveal>{C.ces.hero.title}<Icon name="arrow" /></a>
+        <a class="link-arrow method__ces" href={ROUTES.cesHealth[lang]} data-reveal>{lang === 'fr' ? 'Notre approche hospitalière au CES 2027' : 'Our hospital approach at CES 2027'}<Icon name="arrow" /></a>
       )}
     </div>
   </section>
 
+  <OffersBand lang={lang} only="pe4a" />
   <CtaBand lang={lang} title={h.cta.title} text={h.cta.text} button={h.cta.button} href={contactHref} />
 </Base>
 <style>
-  .ctx__grid { display: grid; gap: 32px clamp(48px, 6vw, 96px); }
+  .ctx__grid { display: grid; gap: 32px clamp(32px, 4vw, 56px); }
   .ctx__grid > div:first-child > * + * { margin-block-start: 20px; }
   .ctx__grid h2 { max-inline-size: 16ch; }
   .ctx__body > * + * { margin-block-start: 20px; }
-  .ctx__qs { margin-block-start: clamp(56px, 7vw, 96px); }
+  .ctx__qs { margin-block-start: clamp(32px, 4vw, 56px); }
   .ctx__qs ul { display: grid; gap: 2px; }
   .ctx__qs li {
     padding: clamp(20px, 2.4vw, 32px); background: var(--white); border-block-start: 2px solid var(--teal-600);
@@ -130,7 +132,7 @@ const contactHref = `${ROUTES.contact[lang]}?${lang === 'fr' ? 'sujet' : 'subjec
   .legend .mono { font-size: 0.6rem; color: var(--steel-300); }
   .legend__bar { block-size: 6px; background: linear-gradient(90deg, #2b7bc4, #8fd6a8, #f6f1a8, #f39a55, #d7262b); }
   .legend__vals { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--white); }
-  .stakes { display: grid; margin-block-start: clamp(56px, 7vw, 96px); border-block-start: 1px solid var(--line-dark-strong); }
+  .stakes { display: grid; margin-block-start: clamp(32px, 4vw, 56px); border-block-start: 1px solid var(--line-dark-strong); }
   .stake { display: grid; gap: 8px; padding-block: 22px; border-block-end: 1px solid var(--line-dark); }
   .stake dt { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: var(--white); }
   .stake dd { color: var(--steel-300); font-size: 0.96rem; }
@@ -152,7 +154,7 @@ const contactHref = `${ROUTES.contact[lang]}?${lang === 'fr' ? 'sujet' : 'subjec
   .method__step p { color: var(--ink-soft); font-size: 0.97rem; }
   @media (min-width: 720px) { .method__steps { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .method__steps { grid-template-columns: repeat(4, 1fr); } }
-  .commit { margin-block-start: clamp(48px, 6vw, 80px); padding: clamp(24px, 3vw, 40px); background: var(--navy-900); color: var(--off-white); display: grid; gap: 14px; max-inline-size: 960px; }
+  .commit { margin-block-start: clamp(28px, 3.5vw, 48px); padding: clamp(24px, 3vw, 40px); background: var(--navy-900); color: var(--off-white); display: grid; gap: 14px; max-inline-size: 960px; }
   .commit h3 { color: var(--mint-400); font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); }
   .commit p { color: var(--steel-300); }
   .method__ces { margin-block-start: 40px; }

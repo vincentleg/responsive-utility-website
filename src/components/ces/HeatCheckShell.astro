@@ -1,0 +1,244 @@
+---
+/**
+ * Navigation wrapper around the Heat Check demo.
+ * The app itself is untouched: it runs in a same-origin frame served from CES.heatCheckAppPath (Vercel rewrite to Netlify).
+ * The wrapper adds a compact bar (logo, back to CES in the visitor's language, main website) and, once the app shows its
+ * closing screen, three actions: run another simulation, back to the CES microsite, contact Responsive Utility.
+ */
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import Logo from '../Logo.astro';
+import { CES } from '../../config/site';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const T = {
+  fr: {
+    title: 'Heat Check · Démonstration interactive · Responsive Utility',
+    back: 'Retour au CES', backShort: 'CES', main: 'Site principal', mainShort: 'Site',
+    note: 'Démonstration en anglais', frame: 'Heat Check, démonstration interactive (en anglais)',
+    nav: 'Navigation de la démonstration',
+    end: 'Simulation terminée', restart: 'Relancer une simulation', toCes: 'Revenir au microsite CES', contact: 'Contacter Responsive Utility',
+    hide: 'Masquer', offline: 'Hors connexion',
+    loadError: 'La démonstration n’a pas pu être chargée. Vérifiez la connexion, puis réessayez.', retry: 'Réessayer',
+    ces: '/ces/fr/', site: '/fr/', contactHref: '/ces/fr/contact/', alt: CES.heatCheckPath,
+  },
+  en: {
+    title: 'Heat Check · Interactive demo · Responsive Utility',
+    back: 'Back to CES', backShort: 'CES', main: 'Main website', mainShort: 'Site',
+    note: 'Interactive demo', frame: 'Heat Check interactive demo',
+    nav: 'Demo navigation',
+    end: 'Simulation complete', restart: 'Run another simulation', toCes: 'Back to the CES microsite', contact: 'Contact Responsive Utility',
+    hide: 'Hide', offline: 'Offline',
+    loadError: 'The demo could not be loaded. Check the connection and try again.', retry: 'Try again',
+    ces: '/ces/', site: '/en/', contactHref: '/ces/contact/', alt: CES.heatCheckPathFr,
+  },
+}[lang];
+const app = CES.heatCheckAppPath;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{T.title}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#081c2c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang={lang === 'fr' ? 'en' : 'fr'} href={T.alt} />
+  </head>
+  <body>
+    <div class="hc">
+      <header class="hc-bar">
+        <a class="hc-bar__logo" href={T.site} aria-label={`Responsive Utility · ${T.main}`}><Logo tone="light" /></a>
+        <span class="hc-bar__name"><strong>Heat Check</strong><span class="hc-bar__note">{T.note}</span></span>
+        <span class="hc-bar__off" data-offline hidden>{T.offline}</span>
+        <nav class="hc-bar__nav" aria-label={T.nav}>
+          <a class="hc-btn hc-btn--primary" href={T.ces} data-back><span aria-hidden="true">←</span> <span class="l">{T.back}</span><span class="s" aria-hidden="true">{T.backShort}</span></a>
+          <a class="hc-btn" href={T.site}><span class="l">{T.main}</span><span class="s" aria-hidden="true">{T.mainShort}</span></a>
+        </nav>
+      </header>
+
+      <iframe class="hc-frame" src={app} title={T.frame} allow="fullscreen" data-frame></iframe>
+
+      <div class="hc-error" data-error hidden role="alert">
+        <p>{T.loadError}</p>
+        <button type="button" class="hc-btn hc-btn--primary" data-retry>{T.retry}</button>
+      </div>
+
+      <section class="hc-end" data-end hidden aria-labelledby="hc-end-t">
+        <h2 id="hc-end-t" class="hc-end__t">{T.end}</h2>
+        <div class="hc-end__actions">
+          <button type="button" class="hc-btn hc-btn--primary" data-restart>{T.restart}</button>
+          <a class="hc-btn" href={T.ces}>{T.toCes}</a>
+          <a class="hc-btn" href={T.contactHref}>{T.contact}</a>
+        </div>
+        <button type="button" class="hc-end__x" data-end-close aria-label={T.hide}>×</button>
+      </section>
+    </div>
+
+    <script define:vars={{ app }}>
+      // Arriving on the English wrapper from a French page: keep French.
+      try {
+        const r = document.referrer && new URL(document.referrer);
+        if (document.documentElement.lang === 'en' && r && r.origin === location.origin && /^\/(ces\/)?fr\//.test(r.pathname)) location.replace('/ces/demo/fr/');
+      } catch {}
+      const frame = document.querySelector('[data-frame]');
+      const end = document.querySelector('[data-end]');
+      const err = document.querySelector('[data-error]');
+      const off = document.querySelector('[data-offline]');
+      let dismissed = false;
+      let observer;
+
+      // Closing screen of the app (its own markup, read only): show the three end actions.
+      function check(doc) {
+        const done = !!doc.querySelector('.close');
+        if (!done) dismissed = false;
+        end.hidden = !done || dismissed;
+      }
+      frame.addEventListener('load', () => {
+        observer?.disconnect();
+        let doc;
+        try { doc = frame.contentDocument; } catch { doc = null; }
+        // No readable document: browser error page (offline and not cached yet).
+        if (!doc || !doc.body) { err.hidden = navigator.onLine; return; }
+        // A page without the app bundle means the proxy could not reach the app (error page).
+        err.hidden = !!doc.querySelector('script[src*="assets/"]');
+        check(doc);
+        observer = new MutationObserver(() => check(doc));
+        observer.observe(doc.body, { childList: true, subtree: true });
+      });
+      function restart() {
+        dismissed = false;
+        end.hidden = true;
+        err.hidden = true;
+        // replace(), not src =: a restart must not add an entry to the browser history, so Back still leaves the demo.
+        const url = app + '?r=' + Date.now();
+        try { frame.contentWindow.location.replace(url); } catch { frame.src = url; }
+        frame.focus();
+      }
+      document.querySelector('[data-restart]').addEventListener('click', restart);
+      document.querySelector('[data-retry]').addEventListener('click', restart);
+      document.querySelector('[data-end-close]').addEventListener('click', () => { dismissed = true; end.hidden = true; frame.focus(); });
+
+      const net = () => { off.hidden = navigator.onLine; };
+      addEventListener('online', net); addEventListener('offline', net); net();
+
+      // Offline support for this wrapper; the app keeps its own service worker under its own scope.
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('/ces/demo/sw.js', { scope: '/ces/demo/' }).catch(() => {});
+    </script>
+
+    <style is:global>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; block-size: 100%; background: #081c2c; color: #f3f6f5; }
+      body { font-family: 'Inter Variable', system-ui, sans-serif; overflow: hidden; }
+      .hc { display: grid; grid-template-rows: auto 1fr auto; block-size: 100vh; block-size: 100dvh; }
+      .hc-bar {
+        display: flex; align-items: center; gap: 12px; min-block-size: 52px;
+        padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+        padding-block-start: max(6px, env(safe-area-inset-top));
+        background: #081c2c; border-block-end: 1px solid rgba(107, 221, 206, 0.22); position: relative; z-index: 2;
+      }
+      .hc-bar__logo { display: inline-flex; align-items: center; min-block-size: 44px; color: inherit; border-radius: 4px; font-size: 13px; flex: none; }
+      .hc-bar__logo .logo svg { block-size: 2.3em; }
+      .hc-bar__name { display: flex; flex-direction: column; line-height: 1.15; padding-inline-start: 12px; border-inline-start: 1px solid rgba(163, 180, 192, 0.35); min-inline-size: 0; }
+      .hc-bar__name strong { font-family: 'Manrope Variable', system-ui, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.01em; }
+      .hc-bar__note { font-size: 11.5px; color: #a3b4c0; white-space: nowrap; }
+      .hc-bar__off { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #5a3a12; color: #ffd9a3; white-space: nowrap; }
+      .hc-bar__nav { margin-inline-start: auto; display: flex; gap: 8px; }
+      .hc-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-block-size: 44px; padding: 0 16px;
+        border-radius: 8px; border: 1px solid rgba(163, 180, 192, 0.45); background: transparent; color: #f3f6f5;
+        font: 600 14px/1 'Inter Variable', system-ui, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap;
+        transition: background-color 0.2s, border-color 0.2s;
+      }
+      .hc-btn:hover { background: rgba(243, 246, 245, 0.08); border-color: #6bddce; }
+      .hc-btn--primary { background: #6bddce; border-color: #6bddce; color: #081c2c; }
+      .hc-btn--primary:hover { background: #8fe8dc; }
+      .hc-btn .s { display: none; }
+      .visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+      :focus-visible { outline: 2px solid #6bddce; outline-offset: 2px; }
+      .hc-frame { inline-size: 100%; block-size: 100%; border: 0; display: block; background: #081c2c; }
+      .hc-error { position: absolute; inset: 52px 0 0; display: grid; place-content: center; gap: 16px; text-align: center; padding: 24px; background: #081c2c; }
+      .hc-error[hidden] { display: none; }
+      .hc-end {
+        position: relative; display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap;
+        padding: 12px 56px 12px max(16px, env(safe-area-inset-left));
+        padding-block-end: max(12px, env(safe-area-inset-bottom));
+        background: #0d2a3d; border-block-start: 1px solid rgba(107, 221, 206, 0.35);
+      }
+      .hc-end[hidden] { display: none; }
+      .hc-end__t { margin: 0; font: 700 16px/1.2 'Manrope Variable', system-ui, sans-serif; }
+      .hc-end__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hc-end__x { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; inline-size: 44px; block-size: 44px; border: 0; border-radius: 8px; background: transparent; color: #a3b4c0; font-size: 24px; cursor: pointer; }
+      .hc-end__x:hover { color: #f3f6f5; background: rgba(243, 246, 245, 0.08); }
+      @media (max-width: 720px) {
+        .hc-bar__note { display: none; }
+        .hc-btn { padding: 0 12px; }
+      }
+      @media (max-width: 520px) {
+        .hc-bar { gap: 8px; min-block-size: 48px; }
+        .hc-bar__logo .logo svg { block-size: 2em; }
+        .hc-bar__name { padding-inline-start: 8px; }
+        .hc-bar__name strong { font-size: 14px; }
+        .hc-bar__nav { gap: 6px; }
+        .hc-btn .l { display: none; }
+        .hc-btn .s { display: inline; }
+        .hc-btn { padding: 0 10px; font-size: 13px; }
+        .hc-end { padding-inline-end: 52px; }
+        .hc-end__actions { inline-size: 100%; }
+        .hc-end__actions .hc-btn { flex: 1 1 100%; }
+      }
+      @media (max-width: 400px) {
+        .hc-bar { gap: 6px; padding-inline: 8px; }
+        .hc-bar__logo .logo svg { block-size: 1.45em; }
+        .hc-bar__name { padding-inline-start: 6px; }
+        .hc-bar__name strong { font-size: 13px; white-space: nowrap; }
+        .hc-bar .hc-btn { padding: 0 8px; font-size: 12.5px; }
+        .hc-bar__nav { gap: 4px; }
+      }
+      @media (max-width: 340px) {
+        .hc-bar { gap: 5px; padding-inline: 6px; }
+        .hc-bar__logo .logo svg { block-size: 1.25em; }
+        .hc-bar__name { padding-inline-start: 5px; }
+        .hc-bar__name strong { font-size: 12.5px; }
+        .hc-bar .hc-btn { padding: 0 7px; }
+      }
+      /* Phones: every pixel goes to the app; targets stay at least 36px (WCAG 2.2 asks 24px). */
+      @media (max-width: 520px), (max-height: 520px) {
+        .hc-bar { min-block-size: 0; padding-block: 4px; padding-block-start: max(4px, env(safe-area-inset-top)); }
+        .hc-bar .hc-btn { min-block-size: 36px; }
+        .hc-bar__logo { min-block-size: 36px; }
+        .hc-end { padding-block: 6px; padding-block-end: max(6px, env(safe-area-inset-bottom)); gap: 6px 12px; }
+        .hc-end .hc-btn { min-block-size: 38px; }
+        .hc-end__x { inline-size: 38px; block-size: 38px; inset-block-start: 4px; }
+      }
+      /* Landscape phones: the bar becomes a slim rail on the left so the app keeps the full height. */
+      @media (max-height: 520px) and (orientation: landscape) {
+        .hc { grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; }
+        .hc-bar {
+          grid-row: 1 / span 2; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px;
+          inline-size: 104px; padding: max(8px, env(safe-area-inset-top)) 8px 8px max(8px, env(safe-area-inset-left));
+          border-block-end: 0; border-inline-end: 1px solid rgba(107, 221, 206, 0.22);
+        }
+        .hc-bar__logo { justify-content: center; min-block-size: 36px; }
+        .hc-bar__logo .logo svg { block-size: 1.15em; }
+        .hc-bar__name { border: 0; padding: 0; align-items: center; text-align: center; }
+        .hc-bar__name strong { font-size: 13px; }
+        .hc-bar__note { display: none; }
+        .hc-bar__off { align-self: center; }
+        .hc-bar__nav { margin: 0; flex-direction: column; gap: 6px; }
+        .hc-bar .hc-btn { padding: 0 6px; font-size: 13px; }
+        .hc-bar .hc-btn .l { display: none; }
+        .hc-bar .hc-btn .s { display: inline; }
+        .hc-frame { grid-column: 2; grid-row: 1; }
+        .hc-end { grid-column: 2; grid-row: 2; }
+        .hc-end__t { font-size: 14px; }
+        .hc-end__actions { inline-size: auto; }
+        .hc-end__actions .hc-btn { flex: none; }
+        .hc-error { inset: 0 0 0 104px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .hc-btn { transition: none; } }
+    </style>
+  </body>
+</html>

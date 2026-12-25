@@ -1,0 +1,77 @@
+---
+import '../../styles/ces.css';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import SplitTitle from '../../components/SplitTitle.astro';
+import AssessmentForm from '../../components/ces/AssessmentForm.astro';
+import TeamForm from '../../components/ces/TeamForm.astro';
+import { getCes } from '../../content/ces';
+import { type Lang } from '../../i18n/routes';
+import { CES, COMPANY } from '../../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getCes(lang);
+---
+<Base lang={lang} routeKey="cesContact" variant="ces" title={c.meta.contact.title} description={c.meta.contact.description}
+  breadcrumbs={[{ name: 'CES 2027', key: 'ces' }, { name: c.nav.talk, key: 'cesContact' }]}>
+  <section class="ces-hero on-dark" data-hero>
+    <div class="container">
+      <p class="ces-hero__badge" data-reveal style="--delay:0.1s">{c.contact.eyebrow}</p>
+      <SplitTitle as="h1" text={c.contact.title} />
+      <p class="lead" data-reveal>{c.contact.lead}</p>
+      <div class="paths" data-reveal style="--delay:0.6s">
+        <a class="path" href="#assessment"><span class="mono">{c.contact.pathOwner.k}</span><strong>{c.contact.pathOwner.v}</strong><Icon name="arrow" /></a>
+        <a class="path" href="#team"><span class="mono">{c.contact.pathInvestor.k}</span><strong>{c.contact.pathInvestor.v}</strong><Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="assessment" aria-labelledby="assess-h">
+    <div class="container ces-split ces-split--top">
+      <div class="stack intro">
+        <p class="eyebrow">{c.form.assess.eyebrow}</p>
+        <h2 id="assess-h">{c.form.assess.title}</h2>
+        <p class="lead">{c.form.assess.q}</p>
+        <p class="muted">{c.form.assess.intro}</p>
+        <p class="mono facts">{c.form.assess.facts}</p>
+        <p class="muted">{c.form.assess.reply}</p>
+      </div>
+      <AssessmentForm lang={lang} />
+    </div>
+  </section>
+
+  <section class="section section--light" id="team" aria-labelledby="team-h">
+    <div class="container ces-split ces-split--top">
+      <div class="stack intro">
+        <p class="eyebrow">{c.form.team.eyebrow}</p>
+        <h2 id="team-h">{c.form.team.title}</h2>
+        <p class="lead">{c.form.team.lead}</p>
+        <div class="direct">
+          <p class="mono">{c.contact.direct}</p>
+          <a class="with-icon" href={`mailto:${COMPANY.genericEmail}`}><Icon name="mail" />{COMPANY.genericEmail}</a>
+          {CES.bookingUrl && <a class="with-icon" href={CES.bookingUrl} target="_blank" rel="noopener"><Icon name="calendar" />{c.common.ctaCall}<span class="visually-hidden"> {c.common.newTab}</span></a>}
+        </div>
+      </div>
+      <TeamForm lang={lang} />
+    </div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/ces-forms';
+</script>
+<style>
+  .ces-hero :global(h1) { margin-block: 22px 18px; }
+  .paths { display: grid; gap: 1px; margin-block-start: 40px; background: var(--line-dark); border: 1px solid var(--line-dark); max-inline-size: 960px; }
+  .path { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; padding: 24px; background: rgba(3, 24, 32, 0.6); text-decoration: none; color: var(--off-white); transition: background-color 0.3s; }
+  .path .mono { color: var(--mint-400); }
+  .path strong { font-family: var(--font-display); font-size: 1.2rem; }
+  .path :global(svg) { grid-column: 2; grid-row: 1 / span 2; inline-size: 22px; block-size: 22px; color: var(--mint-400); transform: rotate(90deg); }
+  .path:hover { background: var(--navy-900); }
+  @media (min-width: 800px) { .paths { grid-template-columns: 1fr 1fr; } }
+  .facts { color: var(--teal-700); }
+  @media (min-width: 1000px) { .intro { position: sticky; inset-block-start: calc(var(--header-h) + 24px); } }
+  .direct { display: grid; gap: 10px; justify-items: start; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
+  .direct .mono { color: var(--ink-soft); }
+  .with-icon { display: inline-flex; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+  .with-icon :global(svg) { inline-size: 18px; block-size: 18px; flex: none; color: var(--teal-700); }
+</style>

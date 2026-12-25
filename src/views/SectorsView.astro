@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
+import OffersBand from '../components/OffersBand.astro';
 import Icon from '../components/Icon.astro';
 import SplitTitle from '../components/SplitTitle.astro';
 import { img, IMAGES } from '../lib/images';
@@ -14,6 +15,7 @@ const { lang } = Astro.props;
 const C = getContent(lang);
 const s = C.sectors;
 const ui = t(lang);
+const fr = lang === 'fr';
 ---
 <Base lang={lang} routeKey="sectors" title={C.meta.sectors.title} description={C.meta.sectors.description} breadcrumbs={[{ name: ui.nav.sectors, key: 'sectors' }]}>
   <PageHero lang={lang} eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} crumbs={[{ name: ui.nav.sectors, key: 'sectors' }]} image={IMAGES.industry} imageAlt="" seed={8} />
@@ -28,27 +30,44 @@ const ui = t(lang);
           <p class="eyebrow" data-reveal>{ui.nav.sectors}</p>
           <SplitTitle id={`${it.id}-t`} text={it.title} />
           <p class="lead" data-reveal>{it.challenge}</p>
+          <h3 class="sector-sec__k">{fr ? 'Ce que nous étudions' : 'What we assess'}</h3>
           <ul class="sector-sec__help" role="list">
             {it.help.map((h) => <li data-reveal>{h}</li>)}
           </ul>
-          {'link' in it && it.link && (
-            <a class="btn" href={ROUTES.health[lang]} data-reveal>{s.healthLink}<Icon name="arrow" /></a>
-          )}
+          <div class="sector-sec__how" data-reveal>
+            <h3 class="sector-sec__k">{fr ? 'Comment' : 'How it works'}</h3>
+            <p>{it.how}</p>
+          </div>
+          <div data-reveal>
+            <h3 class="sector-sec__k">{fr ? 'Ce que vous obtenez' : 'What you gain'}</h3>
+            <ul class="sector-sec__ben" role="list">{it.benefits.map((b) => <li>{b}</li>)}</ul>
+          </div>
+          <div class="btn-row" data-reveal>
+            {it.offer && <a class="btn" href={ROUTES[it.offer as 'pe4aHealthcare' | 'flexingrid'][lang]}>{it.offer === 'pe4aHealthcare' ? 'PE4A® Healthcare' : 'FlexinGrid®'}<Icon name="arrow" /></a>}
+            {'link' in it && it.link && <a class="link-arrow" href={ROUTES.health[lang]}>{s.healthLink}<Icon name="arrow" /></a>}
+            {'ces' in it && it.ces && <a class="link-arrow" href={ROUTES[it.ces as 'cesCity' | 'cesIndustry'][lang]}>{fr ? 'Cas d’usage détaillé (CES 2027)' : 'Detailed use case (CES 2027)'}<Icon name="arrow" /></a>}
+          </div>
         </div>
       </div>
     </section>
   ))}
 
+  <OffersBand lang={lang} />
   <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.discuss} />
 </Base>
 <style>
-  .sector-sec__grid { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
-  .sector-sec__media { aspect-ratio: 5 / 4; }
+  .sector-sec__grid { display: grid; gap: clamp(28px, 3.5vw, 52px); align-items: center; }
+  .sector-sec__media { aspect-ratio: 16 / 9; }
+  @media (min-width: 1000px) { .sector-sec__media { aspect-ratio: 5 / 4; } }
   .sector-sec__media :global(.photo) { block-size: 100%; }
-  .sector-sec__text > * + * { margin-block-start: 22px; }
+  .sector-sec__text > * + * { margin-block-start: 18px; }
+  .sector-sec__k { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-700); margin-block-end: 8px; }
+  .sector-sec__how p { color: var(--ink-soft); max-inline-size: 62ch; }
+  .sector-sec__ben { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sector-sec__ben li { padding: 6px 12px; border: 1px solid var(--line-strong); font-size: 0.9rem; background: var(--white); }
   .sector-sec__text :global(h2) { max-inline-size: 16ch; }
-  .sector-sec__help { display: grid; gap: 0; border-block-start: 1px solid var(--line-strong); margin-block-start: 32px !important; }
-  .sector-sec__help li { padding: 16px 0 16px 32px; position: relative; border-block-end: 1px solid var(--line); }
-  .sector-sec__help li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 27px; inline-size: 16px; block-size: 1px; background: var(--teal-600); }
-  @media (min-width: 1000px) { .sector-sec__grid { grid-template-columns: 0.95fr 1.05fr; } }
+  .sector-sec__help { display: grid; gap: 0; border-block-start: 1px solid var(--line-strong); margin-block-start: 0 !important; }
+  .sector-sec__help li { padding: 12px 0 12px 32px; position: relative; border-block-end: 1px solid var(--line); }
+  .sector-sec__help li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 23px; inline-size: 16px; block-size: 1px; background: var(--teal-600); }
+  @media (min-width: 1000px) { .sector-sec__grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; } .sector-sec__media { position: sticky; inset-block-start: calc(var(--header-h) + 24px); } }
 </style>

@@ -1,88 +1,117 @@
 # Déploiement et migration
 
-## État actuel
+Ce document décrit l'état réel de l'hébergement. La procédure de bascule vers responsiveutility.com est dans [LAUNCH.md](LAUNCH.md).
 
-- Projet Vercel : `responsive-utility-website` (compte vincentleg, offre Hobby), créé le 24/12/2026 et déployé depuis la ligne de commande.
-- URL : https://responsive-utility-website.vercel.app (non indexée, aucun domaine personnalisé, aucune variable d'environnement).
-- Le dépôt GitHub n'est pas encore relié au projet : pour des déploiements automatiques à chaque commit, Vercel → Project → Settings → Git → Connect `vincentleg/responsive-utility-website`.
+## 1. État actuel (25/12/2026)
 
-## 1. Prévisualisation Vercel (sans domaine)
+| Élément | Valeur |
+| --- | --- |
+| Projet Vercel | `responsive-utility-website` (compte vincentleg, offre Hobby), déployé depuis la ligne de commande |
+| Adresse consultable | https://responsive-utility-website.vercel.app : accès public, sans authentification |
+| Version servie | Branche `phase-3-premium-optimization` (phase 3 et consolidation finale), déployée en environnement « Production » de Vercel |
+| Indexation | Bloquée : `<meta name="robots" content="noindex, nofollow">`, `robots.txt` `Disallow: /`, en-tête `X-Robots-Tag: noindex, nofollow` sur `*.vercel.app` |
+| Domaine personnalisé | Aucun. responsiveutility.com, OVH, DNS et MX n'ont pas été modifiés |
+| Variables d'environnement | Aucune (formulaires non reliés, indexation désactivée) |
+| Branche `main` | Contient la phase 1 ; la fusion des phases 2 et 3 attend votre validation |
+| Liaison GitHub ↔ Vercel | Absente : un commit ne déclenche pas de déploiement. Pour l'activer : Vercel → Project → Settings → Git → Connect `vincentleg/responsive-utility-website` |
 
-1. Créer un **nouveau projet Vercel** relié au dépôt `vincentleg/responsive-utility-website`, branche `main`. Ne réutiliser aucun projet existant.
-2. Framework : Astro (détecté). Build : `npm run build`. Node.js : 24.x.
-3. Variables d'environnement : **aucune** pour la prévisualisation. `SITE_INDEXABLE` n'étant pas défini :
-   - toutes les pages portent `<meta name="robots" content="noindex, nofollow">` ;
-   - `robots.txt` bloque tous les robots ;
-   - `vercel.json` ajoute l'en-tête `X-Robots-Tag: noindex` sur tout domaine `*.vercel.app`.
-4. Plan Hobby gratuit suffisant. Ne pas souscrire d'option payante.
+« Production » désigne ici l'environnement Vercel qui alimente l'adresse `responsive-utility-website.vercel.app`, et non le site officiel. Les autres déploiements (`responsive-utility-website-<id>-vincentleg.vercel.app`) restent protégés par l'authentification Vercel. Aucun secret de contournement n'est actif (celui créé automatiquement par `vercel curl` pendant les tests a été révoqué le 24/12/2026).
 
-En ligne de commande :
+### Déployer une nouvelle version sur l'adresse consultable
 
 ```bash
-npx vercel login
-npx vercel link        # créer un nouveau projet, ne pas lier un projet existant
-npx vercel deploy      # URL de prévisualisation
+npm run check && npm run lint && npm run build
+npx vercel deploy --prod      # met à jour responsive-utility-website.vercel.app, toujours en noindex
 ```
 
-## 2. Formulaire de contact
+Ne jamais définir `SITE_INDEXABLE` dans ce projet tant que le domaine officiel n'est pas basculé.
 
-Sans configuration, le formulaire valide les champs puis indique clairement que le message n'a pas été envoyé et propose un email prérempli.
+### Revenir à une version précédente
 
-Pour l'activer (exemple avec Resend, offre gratuite limitée) :
+Chaque déploiement est conservé. Dans le tableau de bord Vercel, « Instant Rollback » sur le déploiement voulu, ou :
 
-| Variable | Exemple |
+| Version | Déploiement | Code |
+| --- | --- | --- |
+| Consolidation finale (actuelle, 25/12/2026) | `responsive-utility-website-5th4r0csk-vincentleg.vercel.app` | commit `7b2b7b7` |
+| Phase 3, avant la consolidation finale | `responsive-utility-website-b9wxbh46n-vincentleg.vercel.app` | commit `99fa768` |
+| Phase 2 | `responsive-utility-website-nlrw59l8m-vincentleg.vercel.app` | tag `phase2-final` |
+
+```bash
+npx vercel rollback responsive-utility-website-b9wxbh46n-vincentleg.vercel.app
+```
+
+## 2. Architecture : trois expériences, un seul domaine
+
+| Expérience | Chemins | Technique |
+| --- | --- | --- |
+| Site institutionnel | `/fr/…`, `/en/…` | Astro (ce dépôt) |
+| Microsite CES 2027 | `/ces/` (EN), `/ces/fr/` (FR) et leurs pages `health`, `city`, `industry`, `science-team`, `press`, `contact`, `privacy` | Astro (ce dépôt), en-tête et pied de page propres |
+| Heat Check, bandeau de navigation | `/ces/demo/` (EN), `/ces/demo/fr/` (FR) | Astro (ce dépôt) : `src/components/ces/HeatCheckShell.astro` |
+| Heat Check, application | `/ces/demo/app/` | Réécriture Vercel vers `https://ru-heat-check.netlify.app/` (`vercel.json`) ; code non copié dans ce dépôt public |
+
+### Heat Check
+
+- Le bandeau affiche le logo, le nom de la démonstration, « ← Retour au CES » / « ← Back to CES » (vers `/ces/fr/` ou `/ces/` selon la langue) et « Site principal » / « Main website ». Sur un téléphone à l'horizontale, il devient une colonne étroite à gauche pour laisser toute la hauteur à l'application.
+- L'application tourne, inchangée, dans un cadre de même origine. Le bandeau lit seulement son écran de fin (élément `.close`) pour proposer trois actions : relancer une simulation (rechargement de l'application), revenir au microsite CES, contacter Responsive Utility. Aucun calcul, seuil ni texte de l'application n'est modifié.
+- Hors connexion : l'application garde son propre service worker (portée `/ces/demo/app/`). `public/ces/demo/sw.js` remplace l'ancien worker de l'application à la portée `/ces/demo/` (les tablettes qui avaient déjà ouvert la démo passent ainsi au nouveau bandeau), met en cache le seul bandeau (réseau d'abord) et laisse passer les requêtes de l'application.
+- Dépendance : si l'adresse Netlify change, mettre à jour `CES.heatCheckOrigin` (`src/config/site.ts`) et les deux règles `rewrites` de `vercel.json`. `/ces/demo/*` reçoit `X-Robots-Tag: noindex` sur tous les domaines.
+- Alternatives possibles plus tard : sous-domaine `demo.responsiveutility.com` (nécessite un enregistrement DNS) ou build statique de Heat Check dans un dépôt privé (nécessite l'accord de Responsive Utility).
+
+### Formulaires
+
+`/api/contact` (site) et `/api/lead` (questionnaire CES en 4 étapes, formulaire investisseurs et partenaires) partagent `src/lib/mailer.ts` : même validation serveur, même anti-spam (pot de miel, délai minimal, limite de liens), même fournisseur. Sans configuration, l'API répond 503 et l'interface propose un email prérempli, sans prétendre à un envoi. Aucune donnée n'est stockée côté serveur : les demandes arrivent uniquement par email.
+
+| Variable | Rôle |
 | --- | --- |
-| `RESEND_API_KEY` | clé API Resend (secret, jamais dans le dépôt) |
+| `RESEND_API_KEY` | clé API du service d'envoi (secret, jamais dans le dépôt) |
 | `CONTACT_TO_EMAIL` | adresse de réception |
-| `CONTACT_FROM_EMAIL` | `Responsive Utility <site@responsiveutility.com>` (domaine vérifié chez Resend) |
+| `CONTACT_FROM_EMAIL` | expéditeur, sur un domaine vérifié (par exemple `Responsive Utility <site@responsiveutility.com>`) |
 
-La vérification du domaine expéditeur ajoute des enregistrements DNS (SPF/DKIM) : à faire **uniquement** au moment de la bascule validée, sans toucher aux enregistrements MX existants.
+La vérification du domaine expéditeur ajoute des enregistrements SPF/DKIM : à faire seulement lors de la bascule validée, sans toucher aux MX.
 
-## 3. Mise en production (après validation de la v1)
+### Hébergement
 
-À ne réaliser qu'après accord explicite de Responsive Utility.
+L'offre Vercel Hobby est réservée à un usage non commercial : elle convient à la prévisualisation actuelle, pas au site officiel d'une entreprise. Avant la bascule, choisir entre Vercel Pro (payant) et un autre hébergeur compatible (le site est statique, à l'exception des deux fonctions de formulaire). Rien n'a été souscrit.
 
-1. Dans le projet Vercel, ajouter `SITE_INDEXABLE=true` et `PUBLIC_SITE_URL=https://www.responsiveutility.com` pour l'environnement Production, puis redéployer.
-2. Ajouter les domaines `www.responsiveutility.com` (principal) et `responsiveutility.com` (redirection vers www).
-3. Modifier uniquement les enregistrements DNS **A / CNAME du site web** indiqués par Vercel. Ne pas modifier les enregistrements **MX, SPF, DKIM, DMARC** liés aux emails.
-4. Vérifier HTTPS, puis les redirections ci-dessous.
-5. Google Search Console : vérifier la propriété, soumettre `https://www.responsiveutility.com/sitemap.xml`, suivre la couverture pendant 4 à 6 semaines.
+## 3. Configurations prévisualisation et production
+
+| | Prévisualisation (actuelle) | Production officielle (`SITE_INDEXABLE=true`) |
+| --- | --- | --- |
+| `<meta name="robots">` | `noindex, nofollow` | `index, follow, max-image-preview:large` |
+| `robots.txt` | `Disallow: /` | `Allow: /`, `Disallow: /api/`, lien vers le sitemap |
+| Canonical et hreflang | absolus sur `https://www.responsiveutility.com` | idem |
+| `sitemap.xml` | 44 URL avec alternates fr, en, x-default | idem |
+| `X-Robots-Tag` | sur `*.vercel.app` et `/ces/demo/*` | sur `/ces/demo/*` seulement |
+
+Vérification locale : `SITE_INDEXABLE=true npm run build`, puis inspecter `.vercel/output/static` (testé le 24/12/2026 : SEO Lighthouse 100 sur 6 pages). Reconstruire ensuite sans la variable.
 
 ## 4. Migration SEO
 
-### Redirections 301 (déjà configurées dans `vercel.json`)
+### Redirections permanentes (déjà dans `vercel.json`)
 
 | Ancienne URL | Nouvelle URL |
 | --- | --- |
-| `/` | `/fr/` (navigateur en français) ou `/en/` (302, selon la langue) |
+| `/` | `/fr/` (navigateur en français) ou `/en/` (temporaire, selon la langue) |
 | `/about/`, `/a-propos/` | `/fr/a-propos/` |
 | `/nos-solutions-2/`, `/nos-solutions/` | `/fr/solutions/` |
 | `/services/` | `/fr/recherche-innovation/` |
 | `/actualites/` | `/fr/actualites/` |
 | `/contact/` | `/fr/contact/` |
 | `/feed/*` | `/fr/actualites/` |
-| `/ces` | `/en/ces-2027/` (302, URL courte du QR code) |
-| `/fr/ces` | `/fr/ces-2027/` (302) |
+| `/ces` | `/ces/` (microsite CES, adresse courte du QR code) |
+| `/en/ces-2027/`, `/en/ces/` | `/ces/` |
+| `/fr/ces-2027/`, `/fr/ces/` | `/ces/fr/` |
+| `/ces/fr/demo/` | `/ces/demo/fr/` (temporaire) |
 
-Avant la bascule : exporter la liste complète des URL indexées de l'ancien site (Search Console, ou `site:responsiveutility.com`) et compléter les redirections, notamment les articles WordPress éventuels et les pièces jointes.
+Vercel répond 308 pour les redirections permanentes ; Google les traite comme des 301.
 
 ### Signaux en place
 
-- Balises `canonical` et `hreflang` (fr, en, x-default) sur toutes les pages.
-- `sitemap.xml` bilingue avec alternates hreflang.
-- Données structurées : Organization, WebSite, BreadcrumbList, Service (Solutions), ResearchProject (PE4A), Person (fondatrice), ExhibitionEvent (CES), ContactPage.
-- Titres et descriptions uniques par page et par langue.
-- Open Graph et Twitter Cards.
-
-### Après la bascule
-
-- Surveiller les erreurs 404 dans Search Console et ajouter les redirections manquantes.
-- Mettre à jour l'URL du site sur LinkedIn, Business France, l'UPJV, SHE Changes Climate.
+- `canonical` et `hreflang` (fr, en, x-default) sur toutes les pages ; `sitemap.xml` bilingue.
+- Données structurées : Organization, WebSite, BreadcrumbList, Service (Solutions, PE4A® Healthcare, FlexinGrid®), ResearchProject (PE4A), Person (fondatrice), Event (CES), NewsArticle (une par actualité, avec date et sources), ContactPage. Aucun champ inventé.
+- `llms.txt` : résumé factuel pour les assistants IA, sans garantie de visibilité.
+- Titres et descriptions uniques par page et par langue ; Open Graph et Twitter Cards.
 
 ## 5. Après le CES
 
-Dans `src/config/site.ts`, passer `CES.mode` à `'past'` (retour d'expérience) ou `'off'`, puis ajouter une actualité dans `src/content/fr.ts` et `en.ts`. Rediriger `/ces` vers l'actualité si besoin.
-
-## 6. Retour arrière
-
-Chaque déploiement Vercel est immuable : en cas de problème, « Promote to Production » sur le déploiement précédent. Avant la bascule DNS, noter les enregistrements actuels pour pouvoir les restaurer.
+Dans `src/config/site.ts`, passer `CES.mode` à `'past'` : le bandeau institutionnel disparaît, le microsite passe en archive (plus de rendez-vous ni de lien Heat Check). `'off'` retire en plus toute mention CES du site institutionnel ; les pages `/ces/` restent en ligne comme archive non liée. Ajouter ensuite une actualité dans `src/content/fr.ts` et `en.ts`.

@@ -1,0 +1,92 @@
+---
+import Logo from '../Logo.astro';
+import Icon from '../Icon.astro';
+import { ROUTES, otherLang, type Lang, type RouteKey } from '../../i18n/routes';
+import { getCes } from '../../content/ces';
+import { CES, heatCheckHref } from '../../config/site';
+
+interface Props { lang: Lang; routeKey?: RouteKey }
+const { lang, routeKey } = Astro.props;
+const c = getCes(lang);
+const alt = otherLang(lang);
+const altHref = routeKey ? ROUTES[routeKey][alt] : ROUTES.ces[alt];
+const links: { key: RouteKey; label: string }[] = [
+  { key: 'cesHealth', label: c.nav.health },
+  { key: 'cesCity', label: c.nav.city },
+  { key: 'cesIndustry', label: c.nav.industry },
+  { key: 'cesScience', label: c.nav.science },
+  { key: 'cesPress', label: c.nav.press },
+];
+const archived = CES.mode === 'past';
+---
+<div class="ces-bar" role="region" aria-label="CES 2027">
+  <div class="container ces-bar__inner">
+    <p class="ces-bar__facts mono">
+      {c.eventBar.map((item, i) => <span class:list={['ces-bar__item', { 'ces-bar__item--opt': i === 1 || i === 4 }]}>{item}</span>)}
+    </p>
+    <a class="ces-bar__back" href={ROUTES.home[lang]}><Icon name="arrow" /><span>{c.nav.back}</span></a>
+  </div>
+</div>
+<header class="site-header ces-header" data-header>
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href={ROUTES.ces[lang]} aria-label={`Responsive Utility, ${c.nav.home}`}>
+      <Logo tone="light" />
+      <span class="ces-header__tag mono" aria-hidden="true">CES 2027</span>
+    </a>
+    <nav class="site-nav" aria-label={c.nav.label}>
+      <ul role="list" class="site-nav__list">
+        {links.map((l) => (
+          <li><a class="site-nav__link" href={ROUTES[l.key][lang]} aria-current={routeKey === l.key ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="lang-switch" href={altHref} hreflang={alt} lang={alt} aria-label={c.nav.langSwitch}>
+        <span class="lang-switch__cur" aria-hidden="true">{lang.toUpperCase()}</span>
+        <span class="lang-switch__sep" aria-hidden="true">/</span>
+        <span class="lang-switch__alt" aria-hidden="true">{alt.toUpperCase()}</span>
+      </a>
+      {!archived && <a class="btn btn--ghost-light ces-header__hc" href={heatCheckHref(lang)}>{c.nav.heatCheck}</a>}
+      <a class="btn btn--mint site-header__cta" href={ROUTES.cesContact[lang]} aria-current={routeKey === 'cesContact' ? 'page' : undefined}>{c.nav.talk}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="ces-menu" data-menu-toggle>
+        <span class="menu-toggle__label" data-label-open={c.nav.menu} data-label-close={c.nav.close}>{c.nav.menu}</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="ces-menu" data-menu hidden>
+    <nav class="container mobile-menu__inner" aria-label={c.nav.label}>
+      <ul role="list" class="mobile-menu__list">
+        <li><a href={ROUTES.ces[lang]} aria-current={routeKey === 'ces' ? 'page' : undefined}>{c.nav.home}</a></li>
+        {links.map((l) => <li><a href={ROUTES[l.key][lang]} aria-current={routeKey === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+        <li><a href={ROUTES.cesContact[lang]} aria-current={routeKey === 'cesContact' ? 'page' : undefined}>{c.nav.talk}</a></li>
+      </ul>
+      {!archived && (
+        <a class="mobile-menu__ces" href={heatCheckHref(lang)}>
+          <span class="mono">{c.heatCheck.eyebrow}</span>
+          <span>{c.heatCheck.cta}</span>
+          <Icon name="arrow" />
+        </a>
+      )}
+      <a class="mobile-menu__lang" href={ROUTES.home[lang]}>{c.nav.backLong}</a>
+      <a class="mobile-menu__lang" href={altHref} hreflang={alt} lang={alt}>{c.nav.langSwitch}</a>
+    </nav>
+  </div>
+<style>
+  .ces-bar { position: relative; z-index: 101; background: var(--navy-950); color: var(--steel-300); border-block-end: 1px solid var(--line-dark); }
+  .ces-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 38px; padding-block: 6px; }
+  .ces-bar__facts { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 0.64rem; line-height: 1.5; min-inline-size: 0; }
+  .ces-bar__item:first-child { color: var(--mint-400); }
+  .ces-bar__item + .ces-bar__item::before { content: '·'; margin-inline: 8px; opacity: 0.5; }
+  .ces-bar__item--opt { display: none; }
+  .ces-bar__back { display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: 0.8rem; color: var(--off-white); text-decoration: none; min-block-size: 32px; }
+  .ces-bar__back :global(svg) { inline-size: 14px; block-size: 14px; transform: scaleX(-1); transition: transform 0.3s var(--ease-out); }
+  .ces-bar__back:hover :global(svg) { transform: scaleX(-1) translateX(3px); }
+  .ces-bar__back:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .ces-header__tag { margin-inline-start: 12px; padding: 3px 7px; border: 1px solid var(--line-dark-strong); color: var(--mint-300); font-size: 0.6rem; align-self: center; white-space: nowrap; }
+  .ces-header__hc { display: none; min-block-size: 42px; padding: 0.6rem 1rem; font-size: 0.88rem; }
+  @media (max-width: 479px) { .ces-header__tag { display: none; } .ces-bar__back span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (min-width: 900px) { .ces-bar__item--opt { display: inline; } }
+  @media (min-width: 1200px) { .ces-header__hc { display: inline-flex; } }
+</style>

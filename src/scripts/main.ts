@@ -7,22 +7,133 @@ declare global {
 }
 
 /* ------------------------------------------------------------- header */
+// The header hides while the visitor scrolls down and comes back when they scroll up. It never hides because of a
+// scroll the visitor did not make themselves (anchor link, back/forward restore, direct load of #anchor), otherwise
+// the space reserved for it above the target would be left empty and the page would appear to jump.
 const header = document.querySelector<HTMLElement>('[data-header]');
 let lastY = window.scrollY;
+let pinnedUntil = 0;
+function pinHeader(ms = 2500) {
+  pinnedUntil = performance.now() + ms;
+  header?.classList.remove('is-hidden');
+}
 function onScroll() {
   if (!header) return;
   const y = window.scrollY;
   header.classList.toggle('is-scrolled', y > 24);
-  const open = header.classList.contains('is-open');
-  const goingDown = y > lastY + 4;
-  const goingUp = y < lastY - 4;
-  if (!open && goingDown && y > 480) header.classList.add('is-hidden');
-  else if (goingUp || y < 480) header.classList.remove('is-hidden');
+  const delta = y - lastY;
   lastY = y;
+  if (header.classList.contains('is-open') || performance.now() < pinnedUntil) { header.classList.remove('is-hidden'); return; }
+  // A jump of more than a screen in one event is programmatic (restore, find-in-page), not a scroll gesture.
+  if (Math.abs(delta) > window.innerHeight) return;
+  if (delta > 4 && y > 480) header.classList.add('is-hidden');
+  else if (delta < -4 || y < 480) header.classList.remove('is-hidden');
 }
 window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('scrollend', () => { pinnedUntil = Math.min(pinnedUntil, performance.now() + 120); });
+window.addEventListener('popstate', () => pinHeader());
 onScroll();
 header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+
+/* ------------------------------------------------------------- anchors */
+// Lands #anchor links on the section heading, just below the sticky header.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scrollOffset() {
+  return Math.round((header?.getBoundingClientRect().height || 76) + 16);
+}
+function syncOffset() { document.documentElement.style.setProperty('--scroll-offset', `${scrollOffset()}px`); }
+if (header && 'ResizeObserver' in window) new ResizeObserver(syncOffset).observe(header);
+syncOffset();
+
+/** Element whose top should sit under the header: the section's heading (with its eyebrow) when the section has large top padding. */
+function landingPoint(el: HTMLElement): HTMLElement {
+  if (el.matches('h1, h2, h3, h4') || el.id === 'main') return el;
+  const h = el.querySelector<HTMLElement>('h1, h2, h3');
+  if (!h) return el;
+  const gap = h.getBoundingClientRect().top - el.getBoundingClientRect().top;
+  if (gap < 56) return el;
+  const prev = h.previousElementSibling as HTMLElement | null;
+  if (prev && prev.offsetHeight < 64 && h.getBoundingClientRect().top - prev.getBoundingClientRect().bottom < 40) return prev;
+  return h;
+}
+function targetOf(hash: string) {
+  if (!hash || hash === '#') return null;
+  try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; }
+}
+function scrollToTarget(el: HTMLElement, smooth: boolean) {
+  pinHeader();
+  const top = landingPoint(el).getBoundingClientRect().top + window.scrollY - scrollOffset();
+  window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+}
+function focusTarget(el: HTMLElement) {
+  if (!el.matches('a[href], button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+}
+// In-page links: smooth scroll, history entry, focus moved for keyboard and screen reader users.
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+  if (!a || a.target === '_blank' || a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search) return;
+  const el = targetOf(a.hash);
+  if (!el) return;
+  e.preventDefault();
+  if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+  scrollToTarget(el, true);
+  focusTarget(el);
+});
+// Direct load of a URL with #anchor: jump without animation, then correct once fonts and images have settled,
+// unless the visitor has started scrolling. Back/forward navigation keeps the position the browser restores.
+const navType = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+const initial = targetOf(location.hash);
+if (initial && navType !== 'back_forward') {
+  let userMoved = false;
+  const stop = () => { userMoved = true; };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, stop, { once: true, passive: true }));
+  const settle = () => { if (!userMoved) scrollToTarget(initial, false); };
+  settle();
+  document.fonts?.ready.then(settle);
+  if (document.readyState === 'complete') settle(); else window.addEventListener('load', () => { settle(); setTimeout(settle, 400); }, { once: true });
+}
+// Back/forward: browsers restore the scroll position at different moments (WebKit before fonts and images have
+// settled, which lands too low). The position is saved when leaving and re-applied once the page has settled.
+window.addEventListener('pagehide', () => {
+  try { history.replaceState({ ...(history.state || {}), ruY: Math.round(window.scrollY) }, ''); } catch { /* ignore */ }
+});
+const savedY = (history.state as { ruY?: number } | null)?.ruY;
+if (navType === 'back_forward' && typeof savedY === 'number') {
+  let userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, () => { userMoved = true; }, { once: true, passive: true }));
+  const restore = () => { if (!userMoved && Math.abs(window.scrollY - savedY) > 2) { pinHeader(); window.scrollTo({ top: savedY, behavior: 'auto' }); } };
+  document.fonts?.ready.then(restore);
+  if (document.readyState === 'complete') { restore(); setTimeout(restore, 300); }
+  else window.addEventListener('load', () => { restore(); setTimeout(restore, 300); }, { once: true });
+}
+window.addEventListener('hashchange', () => { const el = targetOf(location.hash); if (el) scrollToTarget(el, false); });
+
+/* ------------------------------------------------------- desktop dropdowns */
+// Opening: hover (fine pointers only, in CSS), keyboard focus (:focus-visible, in CSS) or the chevron button.
+const subToggles = [...document.querySelectorAll<HTMLButtonElement>('[data-subnav-toggle]')];
+function closeSubnavs(except?: HTMLButtonElement) {
+  subToggles.forEach((b) => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+}
+subToggles.forEach((btn) => {
+  const li = btn.closest<HTMLElement>('.has-sub');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    closeSubnavs(btn);
+    btn.setAttribute('aria-expanded', String(open));
+    li?.classList.remove('is-closed');
+  });
+  li?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { btn.setAttribute('aria-expanded', 'false'); li.classList.add('is-closed'); btn.focus(); }
+  });
+  li?.addEventListener('mouseleave', () => { btn.setAttribute('aria-expanded', 'false'); li.classList.remove('is-closed'); });
+  li?.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node)) { btn.setAttribute('aria-expanded', 'false'); li.classList.remove('is-closed'); } });
+  // A link chosen in the panel closes it at once, so it is not left open while the next page loads.
+  li?.querySelectorAll('.subnav a').forEach((a) => a.addEventListener('click', () => { btn.setAttribute('aria-expanded', 'false'); li.classList.add('is-closed'); (a as HTMLElement).blur(); }));
+});
+document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.has-sub')) closeSubnavs(); });
 
 /* -------------------------------------------------------- mobile menu */
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
@@ -30,22 +141,30 @@ const menu = document.querySelector<HTMLElement>('[data-menu]');
 const label = toggle?.querySelector<HTMLElement>('.menu-toggle__label');
 
 function focusables(root: HTMLElement) {
-  return [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+  return [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.getClientRects().length > 0);
 }
-function setMenu(open: boolean) {
+/** Places the panel exactly under the header, whose top moves with the CES banner above it. */
+function placeMenu() {
+  if (!menu || !header) return;
+  menu.style.setProperty('--menu-top', `${Math.max(0, Math.round(header.getBoundingClientRect().bottom))}px`);
+}
+function setMenu(open: boolean, restoreFocus = false) {
   if (!toggle || !menu || !header) return;
+  if (open) { header.classList.remove('is-hidden'); placeMenu(); }
   toggle.setAttribute('aria-expanded', String(open));
   menu.hidden = !open;
   header.classList.toggle('is-open', open);
-  document.documentElement.style.overflow = open ? 'hidden' : '';
+  document.documentElement.classList.toggle('menu-open', open);
   if (label) label.textContent = open ? label.dataset.labelClose || '' : label.dataset.labelOpen || '';
-  if (open) focusables(menu)[0]?.focus();
+  if (open) focusables(menu)[0]?.focus({ preventScroll: true });
+  else if (restoreFocus) toggle.focus({ preventScroll: true });
 }
 toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+window.addEventListener('resize', () => { if (menu && !menu.hidden) placeMenu(); });
 document.addEventListener('keydown', (e) => {
   if (!menu || menu.hidden || !toggle) return;
-  if (e.key === 'Escape') { setMenu(false); toggle.focus(); return; }
+  if (e.key === 'Escape') { setMenu(false, true); return; }
   if (e.key === 'Tab') {
     const items = [toggle, ...focusables(menu)];
     const first = items[0], last = items[items.length - 1];
@@ -54,6 +173,14 @@ document.addEventListener('keydown', (e) => {
   }
 });
 window.matchMedia('(min-width: 1200px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+// Back/forward cache: a page restored from history must not come back with a menu or a dropdown still open.
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  setMenu(false);
+  closeSubnavs();
+  document.querySelectorAll('.has-sub.is-closed').forEach((li) => li.classList.remove('is-closed'));
+  (document.activeElement as HTMLElement | null)?.blur?.();
+});
 
 /* ---------------------------------------------------------- animations */
 const root = document.documentElement;
@@ -84,7 +211,7 @@ async function initMotion() {
     // Generic reveal, batched for performance
     const reveals = gsap.utils.toArray<HTMLElement>('[data-reveal]').filter((el) => !el.closest('[data-hero]'));
     const above = reveals.filter(inView);
-    gsap.to(above, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.25 });
+    if (above.length) gsap.to(above, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.25 });
     ScrollTrigger.batch(reveals.filter((el) => !above.includes(el)), {
       start: 'top 90%',
       once: true,

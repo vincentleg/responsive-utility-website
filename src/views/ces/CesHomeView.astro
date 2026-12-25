@@ -1,0 +1,271 @@
+---
+import '../../styles/ces.css';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import SplitTitle from '../../components/SplitTitle.astro';
+import ThermalScan from '../../components/ces/ThermalScan.astro';
+import PlatformChart from '../../components/ces/PlatformChart.astro';
+import MethodSteps from '../../components/ces/MethodSteps.astro';
+import SectorGlyph from '../../components/ces/SectorGlyph.astro';
+import HeatCheckCta from '../../components/ces/HeatCheckCta.astro';
+import MeetCes from '../../components/ces/MeetCes.astro';
+import Partners from '../../components/ces/Partners.astro';
+import { IMAGES } from '../../lib/images';
+import { getCes } from '../../content/ces';
+import { ROUTES, type Lang, type RouteKey } from '../../i18n/routes';
+import { CES, SITE_URL } from '../../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getCes(lang);
+const fr = lang === 'fr';
+const scanLabels = { before: fr ? 'Relevé' : 'Survey', after: fr ? 'Thermique' : 'Thermal', slider: fr ? 'Comparer le relevé et la vue thermique' : 'Compare the survey and thermal views' };
+const tiles: { key: RouteKey; kind: 'health' | 'city' | 'industry'; t: string; d: string }[] = [
+  { key: 'cesHealth', kind: 'health', t: c.sectorTiles.items.health.title, d: c.sectorTiles.items.health.text },
+  { key: 'cesCity', kind: 'city', t: c.sectorTiles.items.city.title, d: c.sectorTiles.items.city.text },
+  { key: 'cesIndustry', kind: 'industry', t: c.sectorTiles.items.industry.title, d: c.sectorTiles.items.industry.text },
+];
+const event = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'Responsive Utility at CES 2027',
+  startDate: CES.startDate,
+  endDate: CES.endDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: 'Venetian Expo, Eureka Park (Hall G), French Pavilion island 60400', address: { '@type': 'PostalAddress', streetAddress: '201 Sands Ave', addressLocality: 'Las Vegas', addressRegion: 'NV', addressCountry: 'US' } },
+  organizer: { '@id': `${SITE_URL}/#organization` },
+  url: SITE_URL + ROUTES.ces[lang],
+  inLanguage: fr ? 'fr-FR' : 'en',
+  description: c.meta.home.description,
+};
+---
+<Base lang={lang} routeKey="ces" variant="ces" title={c.meta.home.title} description={c.meta.home.description} jsonLd={[event]}>
+  <!-- 1. Hero with thermal scan -->
+  <section class="ces-hero on-dark" data-hero>
+    <div class="container ces-hero__grid">
+      <div>
+        <p class="eyebrow" data-reveal style="--delay:0.1s">{c.hero.eyebrow}</p>
+        <h1 data-split aria-label={c.hero.title.join(' ')}>
+          {c.hero.title.map((line, li) => (
+            <span class:list={['hero-line', { 'accent-line': li === 1 }]} aria-hidden="true">
+              {line.split(' ').map((w, i) => <Fragment><span class="split-line"><span style={`--d:${li * 4 + i}`}>{w}</span></span>{' '}</Fragment>)}
+            </span>
+          ))}
+        </h1>
+        <p class="lead" data-reveal>{c.hero.lead}</p>
+        <div class="btn-row" data-reveal style="--delay:0.65s">
+          <a class="btn btn--mint" href={`${ROUTES.cesContact[lang]}#assessment`}>{c.common.ctaAssess}<Icon name="arrow" /></a>
+          {CES.bookingUrl && <a class="btn btn--ghost-light" href={CES.bookingUrl} target="_blank" rel="noopener">{c.common.ctaCall}<span class="visually-hidden"> {c.common.newTab}</span><Icon name="calendar" /></a>}
+        </div>
+        <p class="ces-hero__note" data-reveal style="--delay:0.75s">{c.common.ctaNote}</p>
+      </div>
+      <div data-reveal style="--delay:0.3s">
+        <ThermalScan variant="campus" chips={c.hero.chips} caption={c.common.illustrativeScan} labelBefore={scanLabels.before} labelAfter={scanLabels.after} sliderLabel={scanLabels.slider} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Event strip -->
+  <section class="evstrip" aria-label="CES 2027">
+    <div class="container evstrip__inner">
+      <dl class="evstrip__facts">
+        {c.meet.facts.filter((_, i) => [0, 2, 3, 5].includes(i)).map((f) => <div><dt class="mono">{f.k}</dt><dd>{f.v}</dd></div>)}
+      </dl>
+      <a class="link-arrow" href="#meet">{c.meet.title}<Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- 3. Sectors -->
+  <section class="section section--paper" aria-labelledby="sectors-h">
+    <div class="container">
+      <div class="ces-head">
+        <p class="eyebrow">{c.sectorTiles.eyebrow}</p>
+        <SplitTitle text={c.sectorTiles.title} id="sectors-h" />
+      </div>
+      <ul class="tiles" role="list">
+        {tiles.map((t, i) => (
+          <li data-reveal style={`--delay:${i * 0.1}s`}>
+            <a class="tile" href={ROUTES[t.key][lang]}>
+              <span class="tile__glyph"><SectorGlyph kind={t.kind} /></span>
+              <span class="tile__n mono">0{i + 1}</span>
+              <h3>{t.t}</h3>
+              <p>{t.d}</p>
+              <span class="tile__go" aria-hidden="true"><Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Method -->
+  <section class="section section--white" aria-labelledby="method-h">
+    <div class="container">
+      <div class="ces-head ces-head--split">
+        <div>
+          <p class="eyebrow">{c.method.eyebrow}</p>
+          <SplitTitle text={c.method.title} id="method-h" />
+        </div>
+      </div>
+      <MethodSteps steps={c.method.steps} stepLabel={c.method.stepLabel} />
+    </div>
+  </section>
+
+  <!-- 5-6. Platform + illustrative chart -->
+  <section class="section section--dark" aria-labelledby="platform-h">
+    <div class="container ces-split ces-split--wide-right">
+      <div>
+        <p class="eyebrow">{c.platform.eyebrow}</p>
+        <SplitTitle text={c.platform.title} id="platform-h" class="plat__h" />
+        <p class="lead" data-reveal>{c.platform.p1}</p>
+        <p class="plat__p2" data-reveal>{c.platform.p2}</p>
+      </div>
+      <div data-reveal>
+        <PlatformChart lang={lang} title={c.platform.chartTitle} badge={c.platform.badge} legendLoad={c.platform.legendLoad} legendTemp={c.platform.legendTemp} legendThreshold={c.platform.legendThreshold} note={c.platform.note} label={c.platform.chartLabel} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Science inside -->
+  <section class="section section--paper" aria-labelledby="science-h">
+    <div class="container">
+      <div class="ces-split ces-split--top">
+        <div>
+          <p class="eyebrow">{c.science.eyebrow}</p>
+          <h2 id="science-h" class="sci__h">{c.science.title[0]} <span class="accent">{c.science.title[1]}</span></h2>
+          <p class="lead" data-reveal>{c.science.intro}</p>
+          <dl class="sci__facts" data-reveal>
+            {c.science.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+          </dl>
+        </div>
+        <figure class="sci__fig">
+          <Photo src={IMAGES.teamLab} alt={c.science.photoAlt} sizes="(min-width: 1000px) 50vw, 100vw" widths={[480, 768, 1200]} reveal parallax={4} />
+          <figcaption class="caption">{fr ? 'L’équipe de recherche au laboratoire.' : 'The research team in the lab.'}</figcaption>
+        </figure>
+      </div>
+      <div class="ces-features ces-features--4 sci__pillars">
+        {c.science.pillars.map((p, i) => <div data-reveal style={`--delay:${i * 0.08}s`}><h3>{p.t}</h3><p>{p.d}</p></div>)}
+      </div>
+      <p class="sci__more"><a class="link-arrow" href={ROUTES.cesScience[lang]}>{c.common.meetTeam}<Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- 8. Different -->
+  <section class="section section--white" aria-labelledby="diff-h">
+    <div class="container">
+      <div class="ces-head"><SplitTitle text={c.diff.title} id="diff-h" /></div>
+      <ul class="ces-problems diff" role="list">
+        {c.diff.rows.map((r, i) => (
+          <li data-reveal><span class="ces-problems__n">{String(i + 1).padStart(2, '0')}</span><h3>{r.k}</h3><p>{r.v}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. Mission -->
+  <section class="section section--deep" aria-labelledby="mission-h">
+    <div class="container">
+      <div class="ces-head">
+        <p class="eyebrow">{c.mission.eyebrow}</p>
+        <SplitTitle text={c.mission.title} id="mission-h" class="mission__h" />
+      </div>
+      <div class="ces-features ces-features--3">
+        {c.mission.items.map((m, i) => <div data-reveal style={`--delay:${i * 0.08}s`}><h3>{m.t}</h3><p>{m.d}</p></div>)}
+      </div>
+      <div class="stat" data-reveal>
+        <p class="stat__v" data-drift>{c.mission.stat.v}</p>
+        <div><p class="stat__t">{c.mission.stat.text}</p><p class="stat__s mono">{c.mission.stat.source}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Investors -->
+  <section class="section section--paper" id="investors" aria-labelledby="inv-h">
+    <div class="container ces-split ces-split--top">
+      <div>
+        <p class="eyebrow">{c.investors.eyebrow}</p>
+        <SplitTitle text={c.investors.title} id="inv-h" />
+      </div>
+      <div class="stack" data-reveal>
+        {c.investors.p.map((p, i) => <p class={i === 0 ? 'lead' : 'muted'}>{p}</p>)}
+        <p><a class="btn" href={`${ROUTES.cesContact[lang]}?as=investor#team`}>{c.investors.cta}<Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Heat Check -->
+  <HeatCheckCta lang={lang} />
+
+  <!-- 11. Practical information -->
+  <MeetCes lang={lang} />
+
+  <!-- 12. Partners -->
+  <Partners lang={lang} />
+
+  <!-- 13. Contact -->
+  <section class="section section--deep cta-final" aria-labelledby="cta-h">
+    <div class="container cta-final__inner">
+      <h2 id="cta-h" class="cta-final__h">{c.common.tagline[0]} <span class="accent">{c.common.tagline[1]}</span></h2>
+      <div class="cta-final__paths">
+        <a class="cta-path" href={`${ROUTES.cesContact[lang]}#assessment`}><span class="mono">{c.contact.pathOwner.k}</span><strong>{c.contact.pathOwner.v}</strong><Icon name="arrow" /></a>
+        <a class="cta-path" href={`${ROUTES.cesContact[lang]}?as=investor#team`}><span class="mono">{c.contact.pathInvestor.k}</span><strong>{c.contact.pathInvestor.v}</strong><Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-line { display: block; }
+  .ces-hero .lead--2 { margin-block-start: 12px; font-size: 1.02rem; }
+  .evstrip { background: var(--navy-900); color: var(--off-white); border-block: 1px solid var(--line-dark); }
+  .evstrip__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 20px; }
+  .evstrip__facts { display: flex; flex-wrap: wrap; gap: 12px 40px; }
+  .evstrip__facts dt { color: var(--mint-400); font-size: 0.64rem; }
+  .evstrip__facts dd { font-family: var(--font-display); font-weight: 650; }
+  .evstrip .link-arrow:hover { color: var(--mint-400); }
+
+  .tiles { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .tile { position: relative; display: grid; gap: 10px; align-content: start; block-size: 100%; padding: clamp(24px, 3vw, 40px); background: var(--paper); text-decoration: none; color: inherit; transition: background-color 0.4s var(--ease-out); }
+  .tile__glyph { display: block; color: var(--teal-700); max-inline-size: 260px; margin-block-end: 18px; }
+  .tile:hover .tile__glyph :global(.sg-hot) { fill: rgba(255, 122, 89, 0.55); }
+  .tile:hover { background: var(--white); }
+  .tile__n { color: var(--teal-700); }
+  .tile h3 { font-size: var(--fs-h3); }
+  .tile p { color: var(--ink-soft); }
+  .tile__go { position: absolute; inset-block-start: clamp(24px, 3vw, 40px); inset-inline-end: clamp(24px, 3vw, 40px); inline-size: 44px; block-size: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease-out); }
+  .tile__go :global(svg) { inline-size: 18px; block-size: 18px; }
+  .tile:hover .tile__go { background: var(--navy-900); color: var(--white); transform: rotate(-45deg); }
+  @media (min-width: 900px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  :global(.plat__h) { margin-block: 18px 24px; }
+  .plat__p2 { margin-block-start: 16px; color: var(--steel-300); }
+
+  .sci__h { margin-block: 18px 24px; }
+  .sci__facts { display: grid; gap: 0; margin-block-start: 32px; border-block-start: 1px solid var(--line); }
+  .sci__facts div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; padding-block: 14px; border-block-end: 1px solid var(--line); }
+  .sci__facts dt { font-family: var(--font-display); font-weight: 700; }
+  .sci__facts dd { color: var(--ink-soft); }
+  .sci__fig { margin: 0; }
+  .sci__fig :global(.photo) { aspect-ratio: 4 / 3; }
+  .sci__pillars { margin-block-start: clamp(28px, 3.5vw, 48px); }
+  .sci__more { margin-block-start: 32px; }
+
+  :global(.mission__h) { max-inline-size: 24ch !important; }
+  .stat { display: grid; gap: 16px 40px; align-items: center; margin-block-start: clamp(28px, 3.5vw, 48px); padding-block-start: 40px; border-block-start: 1px solid var(--line-dark); }
+  .stat__v { font-family: var(--font-display); font-weight: 750; font-size: clamp(3rem, 2rem + 4.5vw, 5.75rem); line-height: 0.95; letter-spacing: -0.045em; color: var(--mint-400); white-space: nowrap; }
+  .stat__t { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; max-inline-size: 26ch; }
+  .stat__s { margin-block-start: 10px; color: var(--steel-400); }
+  @media (min-width: 900px) { .stat { grid-template-columns: auto 1fr; } }
+
+  .cta-final__inner { display: grid; gap: 40px; }
+  .cta-final__h { font-size: var(--fs-h1); max-inline-size: 18ch; }
+  .cta-final__paths { display: grid; gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
+  .cta-path { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; padding: 28px; background: var(--navy-950); text-decoration: none; color: var(--off-white); transition: background-color 0.3s; }
+  .cta-path .mono { color: var(--mint-400); grid-column: 1; }
+  .cta-path strong { grid-column: 1; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+  .cta-path :global(svg) { grid-column: 2; grid-row: 1 / span 2; inline-size: 24px; block-size: 24px; color: var(--mint-400); transition: transform 0.3s var(--ease-out); }
+  .cta-path:hover { background: var(--navy-900); }
+  .cta-path:hover :global(svg) { transform: translateX(6px); }
+  @media (min-width: 900px) { .cta-final__paths { grid-template-columns: 1fr 1fr; } }
+</style>

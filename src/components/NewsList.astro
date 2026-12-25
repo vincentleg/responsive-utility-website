@@ -1,48 +1,61 @@
 ---
+/**
+ * Latest news teasers (home page). Each card links to the full item on the news page.
+ * Items without an authorised photo get a typographic panel instead of a stock image.
+ */
 import Icon from './Icon.astro';
-import { ROUTES, type Lang, type RouteKey } from '../i18n/routes';
+import Photo from './Photo.astro';
+import { IMAGES } from '../lib/images';
+import { ROUTES, type Lang } from '../i18n/routes';
 import { getContent } from '../content';
 import { CES } from '../config/site';
-interface Props { lang: Lang; limit?: number; headingLevel?: 'h2' | 'h3' }
-const { lang, limit, headingLevel = 'h3' } = Astro.props;
-const H = headingLevel;
-const all = getContent(lang).news.items.filter((n) => !(n.href === 'ces' && CES.mode === 'off'));
-const items = limit ? all.slice(0, limit) : all;
-const resolve = (href: string) => (href.startsWith('http') ? href : ROUTES[href as RouteKey][lang]);
+interface Props { lang: Lang; limit?: number }
+const { lang, limit = 3 } = Astro.props;
+const items = getContent(lang).news.items.filter((n) => !(n.link === 'ces' && CES.mode === 'off')).slice(0, limit);
 ---
 <ul class="news" role="list">
-  {items.map((n) => {
-    const ext = n.href.startsWith('http');
-    return (
-      <li class="news__item" data-reveal>
-        <a class="news__link" href={resolve(n.href)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
-          <span class="news__meta"><span class="mono news__tag">{n.tag}</span><time datetime={n.date}>{n.dateLabel}</time></span>
-          <H class="news__t">{n.title}</H>
-          <p class="news__d">{n.text}</p>
-          <span class="news__go" aria-hidden="true"><Icon name={ext ? 'arrow-up-right' : 'arrow'} /></span>
-          {ext && <span class="visually-hidden">{lang === 'fr' ? '(ouvre un nouvel onglet)' : '(opens in a new tab)'}</span>}
-        </a>
-      </li>
-    );
-  })}
+  {items.map((n) => (
+    <li class="news__item" data-reveal>
+      <a class="news__link" href={`${ROUTES.news[lang]}#${n.id}`}>
+        <span class="news__media" aria-hidden="true">
+          {n.image ? <Photo src={IMAGES[n.image as keyof typeof IMAGES]} alt="" sizes="(min-width: 760px) 30vw, 96px" widths={[200, 480, 768, 960]} /> : <span class="news__panel"><span class="mono">{n.tag}</span><span class="news__panel-date">{n.dateLabel}</span></span>}
+        </span>
+        <span class="news__meta"><span class="mono news__tag">{n.tag}</span><time datetime={n.date}>{n.dateLabel}</time></span>
+        <h3 class="news__t">{n.title}</h3>
+        <p class="news__d">{n.text}</p>
+        <span class="news__go">{lang === 'fr' ? 'Lire l’actualité' : 'Read more'}<Icon name="arrow" /></span>
+      </a>
+    </li>
+  ))}
 </ul>
 <style>
-  .news { display: grid; border-block-start: 1px solid var(--line-strong); }
-  @media (min-width: 900px) { .news { grid-template-columns: repeat(3, 1fr); border-block-start: 0; gap: 0; } }
-  .news__link {
-    position: relative; display: grid; gap: 14px; align-content: start; block-size: 100%;
-    padding-block: 28px; border-block-end: 1px solid var(--line-strong); text-decoration: none; color: inherit;
+  .news { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+  @media (min-width: 760px) { .news { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 759px) {
+    .news { gap: 0; border-block-start: 1px solid var(--line); }
+    .news > li { padding-block: 16px; border-block-end: 1px solid var(--line); }
+    .news .news__link { grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; row-gap: 6px; }
+    .news .news__link > :first-child { grid-row: 1 / span 4; aspect-ratio: 1; }
+    .news .news__link > * { grid-column: 2; }
+    .news .news__link > :first-child { grid-column: 1; }
+    .news .news__panel { padding: 10px; align-content: end; }
+    .news .news__panel .mono { display: none; }
+    .news .news__panel-date { font-size: 0.95rem; }
+    .news .news__meta { margin-block-start: 0; font-size: 0.8rem; }
+    .news .news__d { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.92rem; }
   }
-  @media (min-width: 900px) {
-    .news__link { padding: 32px 32px 72px 0; border-block-end: 0; border-block-start: 1px solid var(--line-strong); }
-    .news__item + .news__item .news__link { padding-inline-start: 32px; border-inline-start: 1px solid var(--line); }
-  }
-  .news__meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 0.85rem; color: var(--ink-soft); }
+  .news__link { display: grid; gap: 12px; align-content: start; block-size: 100%; text-decoration: none; color: inherit; }
+  .news__media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--navy-900); }
+  .news__media :global(.photo), .news__media :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+  .news__link:hover .news__media :global(img) { transform: scale(1.03); }
+  .news__panel { display: grid; align-content: space-between; block-size: 100%; padding: 20px; color: var(--mint-300); background: linear-gradient(135deg, var(--navy-900), var(--navy-800)); }
+  .news__panel-date { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.8rem); letter-spacing: -0.02em; color: var(--white); }
+  .news__meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-block-start: 6px; font-size: 0.85rem; color: var(--ink-soft); }
   .news__tag { color: var(--teal-700); }
-  .news__t { font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem); line-height: 1.25; letter-spacing: -0.015em; transition: color 0.3s; }
-  .news__d { color: var(--ink-soft); font-size: 0.96rem; }
-  .news__go { inline-size: 24px; block-size: 24px; color: var(--teal-700); transition: transform 0.35s var(--ease-out); }
-  @media (min-width: 900px) { .news__go { position: absolute; inset-block-end: 28px; } }
+  .news__t { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); line-height: 1.25; letter-spacing: -0.015em; transition: color 0.3s; }
+  .news__d { color: var(--ink-soft); font-size: 0.95rem; }
+  .news__go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.92rem; color: var(--teal-700); }
+  .news__go :global(svg) { inline-size: 18px; block-size: 18px; transition: transform 0.3s var(--ease-out); }
   .news__link:hover .news__t { color: var(--teal-700); }
-  .news__link:hover .news__go { transform: translate(4px, -2px); }
+  .news__link:hover .news__go :global(svg) { transform: translateX(4px); }
 </style>

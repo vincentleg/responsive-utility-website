@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
+import OffersBand from '../components/OffersBand.astro';
 import SplitTitle from '../components/SplitTitle.astro';
 import { img, IMAGES } from '../lib/images';
 import { type Lang } from '../i18n/routes';
@@ -55,6 +56,7 @@ const ld = [{
     ))}
   </div>
 
+  <OffersBand lang={lang} withMethod />
   <CtaBand lang={lang} title={s.closing.title} text={s.closing.text} button={ui.cta.discuss} />
 </Base>
 <style>
@@ -66,7 +68,7 @@ const ld = [{
     transition: border-color 0.25s, color 0.25s, background 0.25s;
   }
   .jump a:hover { border-color: var(--mint-400); color: var(--white); background: rgba(107, 221, 206, 0.08); }
-  .sol__grid { display: grid; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .sol__grid { display: grid; gap: clamp(28px, 3.5vw, 52px); align-items: center; }
   .sol__text > * + * { margin-block-start: 22px; }
   .sol__text :global(h2) { max-inline-size: 16ch; }
   .sol__points { display: grid; border-block-start: 1px solid var(--line-strong); margin-block-start: 32px !important; }

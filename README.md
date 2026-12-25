@@ -1,4 +1,4 @@
-# Responsive Utility, site officiel (v1)
+# Responsive Utility, site officiel (v2 : site institutionnel, microsite CES 2027, Heat Check)
 
 Site bilingue FR/EN de Responsive Utility : intelligence énergétique, IA prédictive, jumeaux numériques et résilience des infrastructures.
 
@@ -26,6 +26,7 @@ Le site est institutionnel et éditorial : pages statiques, SEO international, p
 | `npm run check` | Vérification TypeScript / Astro |
 | `npm run lint` | Contrôle éditorial : parité FR/EN, tirets cadratins, emojis, placeholders |
 | `npm run test:e2e` | QA Playwright (voir plus bas) |
+| `npm run test:nav` | Tests de navigation : clics réels dans les menus, ancres, changement de langue, historique, Heat Check |
 | `npm run qr` | Régénère les QR codes CES dans `public/qr/` |
 | `node scripts/make-brand-assets.mjs` | Régénère favicons et image Open Graph |
 
@@ -36,9 +37,11 @@ npm run build
 cd .vercel/output/static && python3 -m http.server 4321 &   # sert la version statique
 cd -
 QA_SHOTS=1 npm run test:e2e
+QA_BROWSER=firefox QA_WIDTHS=390,1440 npm run test:e2e   # ou webkit
+QA_BROWSER=webkit npm run test:nav                       # navigation et ancres
 ```
 
-Le script lit le `sitemap.xml`, ouvre chaque page dans les deux langues à 320, 375, 390, 430, 768, 1024, 1440 et 1920 px et contrôle : débordement horizontal, erreurs JavaScript et console, ressources en échec, images cassées, éléments restés invisibles, nombre de H1, attributs `alt`, sélecteur de langue, menu mobile, liens internes. Résultats dans `qa/qa-results.json`, captures dans `qa/screenshots/` (non versionnées).
+Le script lit le `sitemap.xml`, ouvre chaque page dans les deux langues aux largeurs de `QA_WIDTHS` (par défaut 320 à 1920 px), avec Chromium, Firefox ou WebKit (`QA_BROWSER`), et contrôle : débordement horizontal, erreurs JavaScript et console, ressources en échec, images cassées, éléments restés invisibles, nombre de H1, attributs `alt`, sélecteur de langue, menu mobile, liens internes. Résultats dans `qa/qa-results.json`, captures dans `qa/screenshots/` (non versionnées).
 
 ## Organisation
 
@@ -47,15 +50,19 @@ src/
   config/       site.ts (société, CES, indexation), form.ts (formulaire)
   i18n/         routes.ts (toutes les URL FR/EN, hreflang, sélecteur), ui.ts (libellés d'interface)
   content/      fr.ts, en.ts (tous les textes éditoriaux), credits.ts
-  components/   composants communs (Header, Footer, DigitalTwin, ApproachDiagram, Photo…)
-  views/        une vue par page, partagée par les deux langues
-  pages/        routes FR et EN (fichiers minces), api/contact.ts, sitemap.xml, robots.txt
+    ces/        en.ts, fr.ts : textes du microsite CES (type CesContent commun)
+    offers/     en.ts, fr.ts : pages PE4A® Healthcare et FlexinGrid® (type OffersContent)
+  components/   composants communs (Header, Footer, DigitalTwin, ApproachDiagram, Photo, OffersBand…)
+    ces/        en-tête/pied CES, balayage thermique, graphiques, méthode, formulaires CES
+    offers/     coupe d'hôpital (scénario), territoire et graphique FlexinGrid®
+  views/        une vue par page, partagée par les deux langues ; views/ces/ pour le microsite
+  pages/        routes FR et EN (fichiers minces), ces/ et ces/fr/, api/contact.ts, api/lead.ts, sitemap.xml, robots.txt
   layouts/      Base.astro (SEO, hreflang, Open Graph, JSON-LD)
-  scripts/      main.ts (header, menu, animations)
-  styles/       global.css (tokens de design, typographie, mouvements)
-  lib/          images.ts, isolines.ts (motif topographique généré au build)
-  assets/       photos (optimisées au build en AVIF/WebP), image OG
-public/         favicons, logo, QR codes
+  scripts/      main.ts (header, menu, animations), ces-forms.ts (questionnaire en 4 étapes)
+  styles/       global.css (tokens), header.css, ces.css
+  lib/          images.ts, isolines.ts, mailer.ts (validation, anti-spam et envoi communs aux deux API)
+  assets/       photos (dont photos/ru/ : photos authentiques), brand/ (logo officiel SVG), image OG
+public/         favicons, logo, logos partenaires, QR codes
 scripts/        QA, lint, QR, génération des assets de marque
 ```
 
@@ -71,11 +78,14 @@ scripts/        QA, lint, QR, génération des assets de marque
 
 Dans `src/config/site.ts`, `CES.mode` vaut :
 
-- `'upcoming'` : bandeau en haut de page, lien dans la navigation, section sur l'accueil ;
-- `'past'` : la page CES devient un retour d'expérience, le bandeau disparaît ;
-- `'off'` : toutes les mises en avant CES sont masquées (la page reste accessible).
+- `'upcoming'` : bandeau en haut du site institutionnel, lien dans la navigation, section sur l'accueil ; microsite complet avec rendez-vous et Heat Check ;
+- `'past'` : le bandeau disparaît, le microsite devient une archive (sans rendez-vous ni Heat Check) ;
+- `'off'` : toutes les mises en avant CES sont masquées sur le site institutionnel (le microsite reste accessible, non lié).
 
-`CES.bookingUrl` : si Flavie utilise un outil de prise de rendez-vous (Calendly, Cal.com, Microsoft Bookings…), renseigner son URL publique ; les boutons « Prendre rendez-vous » y pointeront. Sinon ils mènent au formulaire de contact avec le sujet « CES » présélectionné.
+`CES.bookingUrl` : lien Calendly de Flavie (à confirmer). Mettre `null` pour que les boutons mènent au formulaire de contact.
+`CES.heatCheckOrigin` : adresse du déploiement Heat Check servi sous `/ces/demo/` (à répercuter dans `vercel.json`).
+
+Microsite : textes dans `src/content/ces/{en,fr}.ts`, URL dans `src/i18n/routes.ts` (clés `ces*`), menu propre dans `components/ces/CesHeader.astro`. Le menu institutionnel n'est pas modifié.
 
 ## Variables d'environnement
 
@@ -94,3 +104,11 @@ Aucune n'est requise pour construire le site. Voir `DEPLOYMENT.md`.
 - `VALIDATION.md` : informations à confirmer avec Responsive Utility
 - `DEPLOYMENT.md` : déploiement Vercel, migration SEO, bascule du domaine
 - `qa/REPORT.md` : rapport de tests
+
+### Tests de navigation (`scripts/nav.mjs`)
+
+Sur le build servi en local (ou un site déployé via `QA_BASE`), le script : vérifie l'absence d'identifiants HTML en double et que chaque sélecteur de langue mène à la page équivalente (hreflang) ; charge directement chacun des liens internes du site et, pour chaque ancre, contrôle que le titre de la section est entièrement visible sous l'en-tête et correspond à l'intitulé du lien ; clique réellement sur chaque lien de l'en-tête, des menus déroulants, du pied de page et des boutons (ordinateur), puis du menu mobile et tablette (390 et 820 px) ; teste les ancres internes, le retour et l'avance du navigateur ; vérifie le bandeau de Heat Check (logo, retour au CES dans la bonne langue, site principal). Sur un site déployé, il contrôle aussi les redirections de `vercel.json` et le chargement de l'application Heat Check.
+
+### Ancres et défilement
+
+`src/scripts/main.ts` gère les liens `#ancre` : saut immédiat (sans animation) au chargement d'une URL avec ancre, puis recalage après le chargement des polices et des images ; défilement doux pour les clics dans la même page (désactivé si l'utilisateur demande moins d'animations) ; position calculée sur le titre de la section et la hauteur réelle de l'en-tête (`--scroll-offset`).

@@ -1,0 +1,47 @@
+---
+import Icon from '../Icon.astro';
+import { getCes } from '../../content/ces';
+import { CES } from '../../config/site';
+import { ROUTES, type Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getCes(lang);
+const m = c.meet;
+const past = CES.mode === 'past';
+---
+<section class="section section--dark meet" id="meet" aria-labelledby={`meet-${lang}`}>
+  <div class="container ces-split ces-split--top">
+    <div>
+      <p class="eyebrow">{m.eyebrow}</p>
+      <h2 id={`meet-${lang}`} class="meet__h">{m.title}</h2>
+      <p class="lead">{m.text}</p>
+      {!past && (
+        <div class="btn-row meet__btns">
+          {CES.bookingUrl
+            ? <a class="btn btn--mint" href={CES.bookingUrl} target="_blank" rel="noopener">{m.book}<span class="visually-hidden"> {c.common.newTab}</span><Icon name="calendar" /></a>
+            : <a class="btn btn--mint" href={ROUTES.cesContact[lang]}>{m.book}<Icon name="arrow" /></a>}
+          <a class="btn btn--ghost-light" href={CES.floorplanUrl} target="_blank" rel="noopener">{c.common.floorplan}<span class="visually-hidden"> {c.common.newTab}</span><Icon name="external" /></a>
+        </div>
+      )}
+    </div>
+    <div>
+      <dl class="ces-facts">
+        {m.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+      </dl>
+      <p class="meet__note">{m.boothNote}</p>
+      <div class="meet__qr">
+        <img src="/qr/ces-2027.svg" alt="" width="96" height="96" loading="lazy" />
+        <p>{lang === 'fr' ? 'Ouvrez cette page sur votre téléphone : ' : 'Open this page on your phone: '}<span class="mono">responsiveutility.com/ces</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .meet__h { margin-block: 18px; }
+  .meet__btns { margin-block-start: 28px; }
+  .meet__note { margin-block-start: 16px; font-size: 0.86rem; color: var(--steel-400); }
+  .meet__qr { display: flex; align-items: center; gap: 16px; margin-block-start: 24px; font-size: 0.88rem; color: var(--steel-300); }
+  .meet__qr img { background: var(--white); padding: 6px; flex: none; }
+  .meet__qr .mono { color: var(--mint-300); text-transform: none; overflow-wrap: anywhere; }
+  .meet__qr p { min-inline-size: 0; }
+</style>

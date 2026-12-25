@@ -1,0 +1,91 @@
+---
+/**
+ * Illustrative portal chart: half-hourly electricity load and indoor temperature over one summer day,
+ * with a comfort threshold. Curves are synthetic and labelled as such. Lines draw in on scroll.
+ */
+interface Props {
+  title: string; badge: string; legendLoad: string; legendTemp: string; legendThreshold: string; note: string; label: string; lang: 'fr' | 'en';
+}
+const { title, badge, legendLoad, legendTemp, legendThreshold, note, label, lang } = Astro.props;
+const W = 640, H = 300, L = 40, R = 40, T = 20, B = 36;
+const n = 48;
+const xs = (i: number) => L + (i / (n - 1)) * (W - L - R);
+// Synthetic shapes (not data): office-type load with afternoon cooling peak; indoor temperature lagging outdoor heat.
+const load = Array.from({ length: n }, (_, i) => {
+  const h = i / 2;
+  const base = 0.18 + 0.05 * Math.sin(i * 1.7);
+  const occ = h > 7 && h < 19 ? 0.35 : 0;
+  const cool = Math.exp(-((h - 15.5) ** 2) / 10) * 0.42;
+  return Math.min(0.98, base + occ + cool);
+});
+const temp = Array.from({ length: n }, (_, i) => {
+  const h = i / 2;
+  return 0.32 + 0.48 * Math.exp(-((h - 16.5) ** 2) / 22) + 0.03 * Math.sin(i);
+});
+const y = (v: number) => T + (1 - v) * (H - T - B);
+const path = (arr: number[]) => arr.map((v, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+const area = `${path(load)} L${xs(n - 1)} ${H - B} L${xs(0)} ${H - B} Z`;
+const threshold = 0.66;
+const hours = [0, 6, 12, 18, 24];
+const fmt = (h: number) => (lang === 'fr' ? `${h} h` : h === 0 || h === 24 ? '12 am' : h === 12 ? '12 pm' : h < 12 ? `${h} am` : `${h - 12} pm`);
+---
+<figure class="pchart" data-pchart>
+  <div class="pchart__head">
+    <p class="pchart__title">{title}</p>
+    <span class="pchart__badge mono">{badge}</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} class="pchart__svg">
+    <defs>
+      <linearGradient id="pc-area" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#689ac4" stop-opacity="0.45" />
+        <stop offset="1" stop-color="#689ac4" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    {[0.25, 0.5, 0.75].map((g) => <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} class="pchart__grid" />)}
+    <line x1={L} x2={W - R} y1={H - B} y2={H - B} class="pchart__axis" />
+    {hours.map((h) => (
+      <text x={L + (h / 24) * (W - L - R)} y={H - 12} class="pchart__tick" text-anchor="middle">{fmt(h)}</text>
+    ))}
+    <rect x={L} y={T} width={W - L - R} height={y(threshold) - T} class="pchart__over" />
+    <path d={area} fill="url(#pc-area)" class="pchart__area" />
+    <path d={path(load)} class="pchart__load" pathLength="1" />
+    <line x1={L} x2={W - R} y1={y(threshold)} y2={y(threshold)} class="pchart__threshold" />
+    <path d={path(temp)} class="pchart__temp" pathLength="1" />
+  </svg>
+  <ul class="pchart__legend" role="list">
+    <li><span class="sw sw--load" aria-hidden="true"></span>{legendLoad}</li>
+    <li><span class="sw sw--temp" aria-hidden="true"></span>{legendTemp}</li>
+    <li><span class="sw sw--th" aria-hidden="true"></span>{legendThreshold}</li>
+  </ul>
+  <figcaption class="pchart__note">{note}</figcaption>
+</figure>
+<script>
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.35 });
+  document.querySelectorAll('[data-pchart]').forEach((el) => io.observe(el));
+</script>
+<style>
+  .pchart { margin: 0; padding: clamp(18px, 3vw, 28px); background: var(--navy-900); border: 1px solid var(--line-dark-strong); color: var(--off-white); }
+  .pchart__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-block-end: 12px; }
+  .pchart__title { font-family: var(--font-display); font-weight: 650; font-size: 0.98rem; }
+  .pchart__badge { padding: 3px 8px; border: 1px solid var(--line-dark-strong); color: var(--mint-300); font-size: 0.62rem; white-space: nowrap; }
+  .pchart__svg { inline-size: 100%; block-size: auto; overflow: visible; }
+  .pchart__grid { stroke: rgba(195, 225, 230, 0.08); }
+  .pchart__axis { stroke: rgba(195, 225, 230, 0.3); }
+  .pchart__tick { fill: var(--steel-400); font: 11px var(--font-mono); }
+  .pchart__over { fill: rgba(255, 122, 89, 0.07); }
+  .pchart__load { fill: none; stroke: #8fb8dd; stroke-width: 2; stroke-linejoin: round; }
+  .pchart__temp { fill: none; stroke: var(--heat-500); stroke-width: 2.6; stroke-linecap: round; }
+  .pchart__threshold { stroke: var(--amber-400); stroke-width: 1.4; stroke-dasharray: 6 5; }
+  html.motion .pchart__load, html.motion .pchart__temp { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s var(--ease-out); }
+  html.motion .pchart__temp { transition-delay: 0.5s; }
+  html.motion .pchart__area { opacity: 0; transition: opacity 1.4s 0.6s; }
+  html.motion .pchart.is-in .pchart__load, html.motion .pchart.is-in .pchart__temp { stroke-dashoffset: 0; }
+  html.motion .pchart.is-in .pchart__area { opacity: 1; }
+  .pchart__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-block-start: 14px; font-size: 0.82rem; color: var(--steel-300); }
+  .pchart__legend li { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { inline-size: 18px; block-size: 3px; }
+  .sw--load { background: #8fb8dd; }
+  .sw--temp { background: var(--heat-500); }
+  .sw--th { background: repeating-linear-gradient(90deg, var(--amber-400) 0 5px, transparent 5px 9px); }
+  .pchart__note { margin-block-start: 10px; font-size: 0.76rem; color: var(--steel-400); }
+</style>

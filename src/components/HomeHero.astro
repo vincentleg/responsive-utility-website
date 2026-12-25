@@ -60,7 +60,7 @@ const ui = t(lang);
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    padding-block: calc(var(--header-h) + clamp(32px, 6vw, 80px)) clamp(64px, 8vw, 120px);
+    padding-block: calc(var(--header-h) + clamp(28px, 4vw, 56px)) clamp(40px, 5vw, 72px);
     background:
       radial-gradient(900px 700px at 78% 30%, rgba(0, 143, 136, 0.28), transparent 62%),
       radial-gradient(700px 500px at 0% 100%, rgba(95, 159, 211, 0.12), transparent 60%),
@@ -73,7 +73,7 @@ const ui = t(lang);
   .hero__text > .hero__lead { margin-block-start: 36px; }
   .hero__lead { max-inline-size: 56ch; }
 
-  .hero__visual { position: relative; margin: 0; block-size: clamp(360px, 110vw, 520px); }
+  .hero__visual { position: relative; margin: 0; block-size: clamp(280px, 78vw, 460px); }
   .hero__visual :global(.photo) { position: absolute; inset: 0; }
   .hero__visual::before {
     content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -108,8 +108,8 @@ const ui = t(lang);
   .hero__caption { position: absolute; z-index: 3; inset-block-end: 12px; inset-inline-end: 12px; font-size: 0.62rem; color: var(--steel-300); background: rgba(4, 17, 27, 0.7); padding: 4px 8px; }
 
   @media (min-width: 1000px) {
-    .hero { min-block-size: min(100vh, 980px); display: flex; align-items: center; }
-    .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: clamp(40px, 5vw, 88px); inline-size: 100%; }
-    .hero__visual { block-size: min(72vh, 680px); }
+    .hero { min-block-size: min(86vh, 820px); display: flex; align-items: center; }
+    .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: clamp(28px, 3.5vw, 48px); inline-size: 100%; }
+    .hero__visual { block-size: min(62vh, 580px); }
   }
 </style>

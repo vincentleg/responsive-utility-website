@@ -26,8 +26,13 @@ const href = (id: string) => (id === 'sante' ? ROUTES.health[lang] : ROUTES.sect
 </ul>
 <style>
   .sectors { display: grid; gap: 2px; }
-  @media (min-width: 640px) { .sectors { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1000px) { .sectors { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 639px) {
+    .sectors { grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+    .sectors > * { scroll-snap-align: start; }
+    .sectors .sector__link { block-size: 360px; }
+  }
+  @media (min-width: 640px) { .sectors { grid-template-columns: 1fr 1fr; } .sectors > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .sectors { grid-template-columns: repeat(5, 1fr); } .sectors > :last-child:nth-child(odd) { grid-column: auto; } }
   .sector__link { position: relative; display: block; block-size: clamp(380px, 56vw, 560px); overflow: hidden; color: var(--white); text-decoration: none; isolation: isolate; }
   .sector__link :global(.sector__img) { position: absolute; inset: 0; z-index: -2; }
   .sector__link :global(.sector__img img) { transition: transform 1.2s var(--ease-out), filter 0.8s; filter: saturate(0.75); }

@@ -1,0 +1,230 @@
+---
+import '../../styles/ces.css';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import SplitTitle from '../../components/SplitTitle.astro';
+import ThermalScan from '../../components/ces/ThermalScan.astro';
+import MethodSteps from '../../components/ces/MethodSteps.astro';
+import DeliverableVisual from '../../components/ces/DeliverableVisual.astro';
+import SectorGlyph from '../../components/ces/SectorGlyph.astro';
+import HeatCheckCta from '../../components/ces/HeatCheckCta.astro';
+import AssessmentForm from '../../components/ces/AssessmentForm.astro';
+import { IMAGES } from '../../lib/images';
+import { getCes } from '../../content/ces';
+import { ROUTES, type Lang, type RouteKey } from '../../i18n/routes';
+import { CES, SITE_URL } from '../../config/site';
+
+type Sector = 'health' | 'city' | 'industry';
+interface Props { lang: Lang; sector: Sector }
+const { lang, sector } = Astro.props;
+const c = getCes(lang);
+const s = c.sectors[sector];
+const fr = lang === 'fr';
+const keyOf: Record<Sector, RouteKey> = { health: 'cesHealth', city: 'cesCity', industry: 'cesIndustry' };
+const scanOf = { health: 'hospital', city: 'portfolio', industry: 'hall' } as const;
+const routeKey = keyOf[sector];
+// A different authentic photo on each sector page, so the three pages do not repeat the same image.
+const teamKey = ({ health: 'switchgear', city: 'seminar', industry: 'generator' } as const)[sector];
+const teamPhoto = c.scienceTeam.gallery.find((g) => g.key === teamKey)!;
+const meta = c.meta[sector];
+const steps = c.method.steps.map((st, i) => ({ t: st.t, d: s.steps[i] }));
+const others = (['health', 'city', 'industry'] as Sector[]).filter((x) => x !== sector);
+const otherTitle = { health: c.sectorTiles.items.health, city: c.sectorTiles.items.city, industry: c.sectorTiles.items.industry };
+const legend = sector === 'city' ? [c.common.low, c.common.high] : [c.common.cool, c.common.hot];
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: meta.title,
+  description: meta.description,
+  serviceType: fr ? 'Stress test énergétique et thermique des bâtiments' : 'Energy and thermal stress testing of buildings',
+  provider: { '@id': `${SITE_URL}/#organization` },
+  areaServed: ['FR', 'EU'],
+  url: SITE_URL + ROUTES[routeKey][lang],
+};
+---
+<Base lang={lang} routeKey={routeKey} variant="ces" title={meta.title} description={meta.description} jsonLd={[service]}
+  breadcrumbs={[{ name: 'CES 2027', key: 'ces' }, { name: c.nav[sector], key: routeKey }]}>
+  <section class="ces-hero on-dark" data-hero>
+    <div class="container ces-hero__grid">
+      <div>
+        <p class="ces-hero__badge" data-reveal style="--delay:0.1s">{s.badge}</p>
+        <h1 data-split aria-label={s.title.join('')}>
+          {s.title.map((line, li) => (
+            <span class:list={['hero-line', { 'accent-line': li === 1 }]} aria-hidden="true">
+              {line.trim().split(' ').map((w, i) => <Fragment><span class="split-line"><span style={`--d:${li * 5 + i}`}>{w}</span></span>{' '}</Fragment>)}
+            </span>
+          ))}
+        </h1>
+        <p class="lead" data-reveal>{s.lead}</p>
+        <div class="btn-row" data-reveal style="--delay:0.6s">
+          <a class="btn btn--mint" href="#assessment">{c.common.ctaAssess}<Icon name="arrow" /></a>
+          {CES.bookingUrl && <a class="btn btn--ghost-light" href={CES.bookingUrl} target="_blank" rel="noopener">{c.common.ctaCall}<span class="visually-hidden"> {c.common.newTab}</span><Icon name="calendar" /></a>}
+        </div>
+        <ul class="ces-hero__features" role="list" data-reveal style="--delay:0.7s">{s.features.map((f) => <li>{f}</li>)}</ul>
+      </div>
+      <div data-reveal style="--delay:0.3s">
+        <ThermalScan variant={scanOf[sector]} chips={s.chips} caption={c.common.illustrativeScan} labelBefore={fr ? 'Relevé' : 'Survey'} labelAfter={fr ? 'Thermique' : 'Thermal'} sliderLabel={fr ? 'Comparer le relevé et la vue thermique' : 'Compare the survey and thermal views'} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="problem-h">
+    <div class="container">
+      <div class="ces-head">
+        <p class="eyebrow">{s.problemEyebrow}</p>
+        <SplitTitle text={s.problemTitle} id="problem-h" />
+      </div>
+      <ul class="ces-problems" role="list">
+        {s.problems.map((p, i) => <li data-reveal><span class="ces-problems__n">{String(i + 1).padStart(2, '0')}</span><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ul>
+      {s.callout && <p class="ces-callout" data-reveal>{s.callout.text} <small>{s.callout.source}</small></p>}
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="method-h">
+    <div class="container">
+      <div class="ces-head ces-head--split">
+        <div>
+          <p class="eyebrow">{c.method.eyebrow}</p>
+          <SplitTitle text={s.methodSub} id="method-h" />
+        </div>
+        {s.methodIntro && <p class="lead" data-reveal>{s.methodIntro}</p>}
+      </div>
+      <MethodSteps steps={steps} stepLabel={c.method.stepLabel} />
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="deliver-h">
+    <div class="container ces-split ces-split--top ces-split--wide-right">
+      <div>
+        <p class="eyebrow">{s.deliverEyebrow}</p>
+        <SplitTitle text={s.deliverTitle} id="deliver-h" class="dl__h" />
+        <ul class="ces-deliver" role="list">
+          {s.deliverables.map((d) => <li data-reveal><strong>{d.t}</strong><span>{d.d}</span></li>)}
+        </ul>
+      </div>
+      <div data-reveal>
+        <DeliverableVisual variant={sector} annotations={s.annotations} caption={s.deliverCaption} legendLow={legend[0]} legendHigh={legend[1]} gauge={s.gauge} lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="fit-h">
+    <div class="container">
+      <div class="ces-head ces-head--split">
+        <div>
+          <p class="eyebrow">{s.fitEyebrow}</p>
+          <SplitTitle text={s.fitTitle} id="fit-h" />
+        </div>
+        {s.fitIntro && <p class="lead" data-reveal>{s.fitIntro}</p>}
+      </div>
+      <div class="ces-features ces-features--4">
+        {s.fit.map((f, i) => <div data-reveal style={`--delay:${i * 0.08}s`}><h3>{f.t}</h3><p>{f.d}</p></div>)}
+      </div>
+      {s.notes.length > 0 && (
+        <div class="ces-notes fit__notes">
+          {s.notes.map((n) => <p data-reveal><strong>{n.k}.</strong> {n.t}</p>)}
+        </div>
+      )}
+      {s.offerLink && <p class="fit__offer"><a class="link-arrow" href={ROUTES.pe4aHealthcare[lang]}>{s.offerLink}<Icon name="arrow" /></a></p>}
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="team-h">
+    <div class="container ces-split">
+      <figure class="team__fig">
+        <Photo src={IMAGES[teamKey]} alt={teamPhoto.alt} sizes="(min-width: 1000px) 50vw, 100vw" widths={[480, 768, 1200]} reveal />
+      </figure>
+      <div class="stack">
+        <p class="eyebrow">{c.science.eyebrow}</p>
+        <h2 id="team-h" class="h3 team__h">{c.science.title[0]} <span class="accent">{c.science.title[1]}</span></h2>
+        <p class="muted">{c.common.atStand}</p>
+        <p><a class="link-arrow" href={ROUTES.cesScience[lang]}>{c.common.meetTeam}<Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <HeatCheckCta lang={lang} />
+
+  <section class="section section--white" id="assessment" aria-labelledby="assess-h">
+    <div class="container ces-split ces-split--top">
+      <div class="stack assess__intro">
+        <p class="eyebrow">{c.form.assess.eyebrow}</p>
+        <h2 id="assess-h">{c.form.assess.title}</h2>
+        <p class="lead">{c.form.assess.q}</p>
+        <p class="muted">{c.form.assess.intro}</p>
+        <p class="mono assess__facts">{c.form.assess.facts}</p>
+        <p class="muted">{c.form.assess.reply}</p>
+      </div>
+      <AssessmentForm lang={lang} />
+    </div>
+  </section>
+
+  <section class="section section--deep" id="engineers" aria-labelledby="eng-h">
+    <div class="container container--narrow">
+      <p class="eyebrow">{c.engineers.eyebrow}</p>
+      <h2 id="eng-h" class="eng__h">{c.engineers.title}</h2>
+      <p class="lead">{c.engineers.lead}</p>
+      <div class="ces-eng">
+        <details open>
+          <summary>{s.engineersSub}</summary>
+          <div class="ces-eng__body">{s.engineers.map((p) => <p>{p}</p>)}</div>
+        </details>
+        {c.scienceTeam.method.map((m) => (
+          <details>
+            <summary>{m.h}</summary>
+            <div class="ces-eng__body">{m.p.map((p) => <p>{p}</p>)}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--paper" aria-labelledby="other-h">
+    <div class="container">
+      <h2 id="other-h" class="h3 other__h">{c.common.otherSectors}</h2>
+      <ul class="other" role="list">
+        {others.map((o) => (
+          <li>
+            <a href={ROUTES[keyOf[o]][lang]} class="other__link">
+              <span class="other__glyph"><SectorGlyph kind={o} /></span>
+              <span><strong>{otherTitle[o].title}</strong><span>{otherTitle[o].text}</span></span>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/ces-forms';
+</script>
+
+<style>
+  .hero-line { display: block; }
+  :global(.dl__h) { margin-block: 18px 32px; }
+  .fit__notes p { border-color: var(--mint-400); color: var(--steel-300); }
+  .fit__notes strong { color: var(--off-white); }
+  .fit__offer { margin-block-start: 40px; }
+  .team__fig { margin: 0; }
+  .team__fig :global(.photo) { aspect-ratio: 4 / 3; }
+  .team__h { font-size: var(--fs-h2); }
+  .assess__intro { position: relative; }
+  .assess__facts { color: var(--teal-700); }
+  @media (min-width: 1000px) { .assess__intro { position: sticky; inset-block-start: calc(var(--header-h) + 24px); } }
+  .eng__h { margin-block: 18px; }
+  .ces-eng { margin-block-start: 40px; }
+  .other__h { margin-block-end: 24px; }
+  .other { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .other__link { display: grid; grid-template-columns: 90px 1fr auto; gap: 20px; align-items: center; padding: 20px 24px; background: var(--paper); text-decoration: none; color: inherit; transition: background-color 0.3s; }
+  .other__link:hover { background: var(--white); }
+  .other__glyph { color: var(--teal-700); }
+  .other__link strong { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+  .other__link span span { color: var(--ink-soft); font-size: 0.94rem; }
+  .other__link > :global(svg) { inline-size: 22px; block-size: 22px; transition: transform 0.3s var(--ease-out); }
+  .other__link:hover > :global(svg) { transform: translateX(5px); }
+  @media (min-width: 900px) { .other { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 479px) { .other__link { grid-template-columns: 1fr auto; } .other__glyph { display: none; } }
+</style>

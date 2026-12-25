@@ -1,0 +1,342 @@
+---
+/**
+ * Illustrative thermal scan of a building, after the CES microsite hero.
+ * Two drawings of the same geometry: an architectural survey and a thermal view.
+ * The thermal layer sweeps across on its own, then the visitor can drag the divider
+ * (pointer or keyboard) to compare both views. Purely illustrative: no real data.
+ */
+interface Props {
+  variant?: 'campus' | 'hospital' | 'portfolio' | 'hall';
+  chips?: string[];
+  caption: string;
+  labelBefore: string;
+  labelAfter: string;
+  sliderLabel: string;
+  class?: string;
+  /** Darker frame for use on light sections */
+  framed?: boolean;
+}
+const { variant = 'campus', chips = [], caption, labelBefore, labelAfter, sliderLabel, class: cls = '', framed = false } = Astro.props;
+const uid = `ts-${variant}-${Math.random().toString(36).slice(2, 7)}`;
+
+type Block = { x: number; y: number; w: number; h: number; heat: number; win?: boolean; roof?: 'flat' | 'saw' | 'gable' };
+type Spot = { cx: number; cy: number; rx: number; ry: number; heat: number };
+type Chip = { x: number; y: number };
+
+const ground = 500;
+const V: Record<string, { blocks: Block[]; spots: Spot[]; chipAt: Chip[]; extras?: string }> = {
+  campus: {
+    blocks: [
+      { x: 160, y: 170, w: 420, h: 330, heat: 0.38, win: true },
+      { x: 160, y: 170, w: 420, h: 66, heat: 0.86, win: true },
+      { x: 580, y: 280, w: 280, h: 220, heat: 0.3, win: true },
+      { x: 150, y: 150, w: 440, h: 20, heat: 0.95, roof: 'flat' },
+      { x: 572, y: 262, w: 296, h: 18, heat: 0.62, roof: 'flat' },
+      { x: 640, y: 236, w: 70, h: 26, heat: 0.5 },
+    ],
+    spots: [
+      { cx: 370, cy: 175, rx: 260, ry: 70, heat: 0.95 },
+      { cx: 720, cy: 300, rx: 150, ry: 50, heat: 0.55 },
+      { cx: 300, cy: 470, rx: 160, ry: 40, heat: 0.2 },
+    ],
+    chipAt: [{ x: 18, y: 36 }, { x: 44, y: 19 }, { x: 76, y: 68 }],
+  },
+  hospital: {
+    blocks: [
+      { x: 90, y: 250, w: 260, h: 250, heat: 0.88, win: true },
+      { x: 350, y: 150, w: 300, h: 350, heat: 0.45, win: true },
+      { x: 650, y: 290, w: 260, h: 210, heat: 0.22, win: true },
+      { x: 82, y: 236, w: 276, h: 14, heat: 0.95, roof: 'flat' },
+      { x: 342, y: 136, w: 316, h: 14, heat: 0.7, roof: 'flat' },
+      { x: 642, y: 276, w: 276, h: 14, heat: 0.4, roof: 'flat' },
+      { x: 410, y: 104, w: 90, h: 32, heat: 0.62 },
+      { x: 520, y: 112, w: 70, h: 24, heat: 0.66 },
+    ],
+    spots: [
+      { cx: 210, cy: 330, rx: 170, ry: 140, heat: 0.92 },
+      { cx: 460, cy: 120, rx: 120, ry: 40, heat: 0.7 },
+      { cx: 780, cy: 420, rx: 150, ry: 80, heat: 0.15 },
+    ],
+    chipAt: [{ x: 22, y: 44 }, { x: 76, y: 60 }, { x: 50, y: 22 }],
+  },
+  portfolio: {
+    blocks: [
+      { x: 70, y: 260, w: 230, h: 240, heat: 0.86, win: true },
+      { x: 62, y: 246, w: 246, h: 14, heat: 0.95, roof: 'flat' },
+      { x: 340, y: 330, w: 250, h: 170, heat: 0.66, roof: 'gable' },
+      { x: 630, y: 300, w: 160, h: 200, heat: 0.5, win: true },
+      { x: 622, y: 286, w: 176, h: 14, heat: 0.6, roof: 'flat' },
+      { x: 820, y: 360, w: 120, h: 140, heat: 0.25, win: true },
+    ],
+    spots: [
+      { cx: 185, cy: 270, rx: 150, ry: 60, heat: 0.95 },
+      { cx: 465, cy: 400, rx: 150, ry: 90, heat: 0.62 },
+      { cx: 710, cy: 380, rx: 110, ry: 100, heat: 0.48 },
+    ],
+    chipAt: [{ x: 18, y: 40 }, { x: 47, y: 58 }, { x: 71, y: 48 }],
+  },
+  hall: {
+    blocks: [
+      { x: 80, y: 250, w: 840, h: 250, heat: 0.4, roof: 'saw' },
+      { x: 120, y: 390, w: 120, h: 110, heat: 0.86 },
+      { x: 700, y: 300, w: 190, h: 200, heat: 0.3, win: true },
+    ],
+    spots: [
+      { cx: 480, cy: 250, rx: 420, ry: 60, heat: 0.95 },
+      { cx: 180, cy: 440, rx: 110, ry: 70, heat: 0.85 },
+      { cx: 450, cy: 470, rx: 260, ry: 40, heat: 0.2 },
+    ],
+    chipAt: [{ x: 44, y: 32 }, { x: 18, y: 66 }, { x: 62, y: 80 }],
+  },
+};
+const cfg = V[variant];
+
+/** Thermal palette: cool blue to hot red, through the brand mint. */
+const STOPS: [number, [number, number, number]][] = [
+  [0, [20, 56, 108]], [0.25, [38, 132, 176]], [0.45, [120, 205, 190]], [0.62, [236, 214, 108]], [0.8, [255, 140, 82]], [1, [214, 44, 66]],
+];
+function heat(h: number) {
+  const v = Math.max(0, Math.min(1, h));
+  for (let i = 1; i < STOPS.length; i++) {
+    const [p1, c1] = STOPS[i];
+    const [p0, c0] = STOPS[i - 1];
+    if (v <= p1) {
+      const k = (v - p0) / (p1 - p0);
+      const c = c0.map((x, j) => Math.round(x + (c1[j] - x) * k));
+      return `rgb(${c.join(',')})`;
+    }
+  }
+  return 'rgb(214,44,66)';
+}
+
+function roofPath(b: Block) {
+  if (b.roof === 'gable') return `M${b.x} ${b.y} L${b.x + b.w / 2} ${b.y - 70} L${b.x + b.w} ${b.y} Z`;
+  if (b.roof === 'saw') {
+    const n = 6, step = b.w / n;
+    let d = `M${b.x} ${b.y}`;
+    for (let i = 0; i < n; i++) d += ` L${b.x + step * i + step * 0.78} ${b.y - 56} L${b.x + step * (i + 1)} ${b.y - 56} L${b.x + step * (i + 1)} ${b.y}`;
+    return d + ' Z';
+  }
+  return '';
+}
+---
+<figure class:list={['tscan', cls, { 'tscan--framed': framed }]} data-tscan id={uid}>
+  <div class="tscan__stage" style="--x:50%">
+    <svg class="tscan__svg" viewBox="0 0 1000 560" role="img" aria-label={caption} preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id={`${uid}-win`} width="34" height="40" patternUnits="userSpaceOnUse">
+          <rect x="7" y="9" width="20" height="24" fill="none" stroke="currentColor" stroke-width="1.2" />
+        </pattern>
+        <pattern id={`${uid}-grid`} width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-width="0.6" />
+        </pattern>
+        {cfg.spots.map((s, i) => (
+          <radialGradient id={`${uid}-s${i}`}>
+            <stop offset="0" stop-color={heat(s.heat)} stop-opacity="0.95" />
+            <stop offset="0.55" stop-color={heat(s.heat * 0.85)} stop-opacity="0.45" />
+            <stop offset="1" stop-color={heat(s.heat * 0.7)} stop-opacity="0" />
+          </radialGradient>
+        ))}
+        {cfg.blocks.map((b, i) => (
+          <linearGradient id={`${uid}-b${i}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color={heat(b.heat + 0.18)} />
+            <stop offset="0.55" stop-color={heat(b.heat)} />
+            <stop offset="1" stop-color={heat(b.heat - 0.22)} />
+          </linearGradient>
+        ))}
+        <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a2b3b" />
+          <stop offset="1" stop-color="#05202c" />
+        </linearGradient>
+        <clipPath id={`${uid}-clip`} clipPathUnits="objectBoundingBox">
+          <rect class="tscan__cliprect" x="0" y="0" width="0.5" height="1" />
+        </clipPath>
+      </defs>
+
+      <!-- Survey drawing -->
+      <g class="tscan__survey">
+        <rect width="1000" height="560" fill={`url(#${uid}-sky)`} />
+        <rect width="1000" height="560" fill={`url(#${uid}-grid)`} class="tscan__gridlines" />
+        <line x1="0" x2="1000" y1={ground} y2={ground} class="tscan__ground" />
+        {cfg.blocks.map((b) => (
+          <g>
+            {b.roof && b.roof !== 'flat' ? <path d={roofPath(b)} class="tscan__line" /> : null}
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} class="tscan__line" />
+            {b.win && <rect x={b.x + 6} y={b.y + 6} width={b.w - 12} height={b.h - 12} fill={`url(#${uid}-win)`} class="tscan__windows" />}
+          </g>
+        ))}
+        <g class="tscan__dims" aria-hidden="true">
+          <line x1="60" x2="60" y1={ground} y2="150" />
+          <line x1="52" x2="68" y1="150" y2="150" />
+          <line x1="52" x2="68" y1={ground} y2={ground} />
+        </g>
+      </g>
+
+      <!-- Thermal drawing, clipped by the divider -->
+      <g class="tscan__thermal" clip-path={`url(#${uid}-clip)`}>
+        <rect width="1000" height="560" fill="#0b1630" />
+        <rect y={ground} width="1000" height={560 - ground} fill={heat(0.12)} />
+        {cfg.blocks.map((b, i) => (
+          <g>
+            {b.roof && b.roof !== 'flat' ? <path d={roofPath(b)} fill={heat(b.heat + 0.3)} /> : null}
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={`url(#${uid}-b${i})`} />
+            {b.win && <rect x={b.x + 6} y={b.y + 6} width={b.w - 12} height={b.h - 12} fill={`url(#${uid}-win)`} class="tscan__twin" />}
+          </g>
+        ))}
+        {cfg.spots.map((s, i) => <ellipse cx={s.cx} cy={s.cy} rx={s.rx} ry={s.ry} fill={`url(#${uid}-s${i})`} class="tscan__spot" style={`--i:${i}`} />)}
+      </g>
+    </svg>
+
+    <div class="tscan__divider" aria-hidden="true"><span class="tscan__handle"></span></div>
+    <span class="tscan__tag tscan__tag--before mono" aria-hidden="true">{labelBefore}</span>
+    <span class="tscan__tag tscan__tag--after mono" aria-hidden="true">{labelAfter}</span>
+
+    {chips.length > 0 && (
+      <ul class="tscan__chips" role="list" aria-hidden="true">
+        {chips.map((c, i) => (
+          <li class="tscan__chip" style={`--cx:${cfg.chipAt[i]?.x ?? 50}%;--cxn:${cfg.chipAt[i]?.x ?? 50};--cy:${cfg.chipAt[i]?.y ?? 50}%;--ci:${i}`}>
+            <span class="tscan__dot" aria-hidden="true"></span><span>{c}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <input class="tscan__range" type="range" min="0" max="100" value="50" step="1" aria-label={sliderLabel} data-tscan-range />
+  </div>
+  {chips.length > 0 && (
+    <ul class="tscan__chiplist" role="list">
+      {chips.map((c) => <li><span class="tscan__dot" aria-hidden="true"></span>{c}</li>)}
+    </ul>
+  )}
+  <figcaption class="tscan__caption mono">
+    <span class="tscan__scale" aria-hidden="true"><span></span></span>
+    {caption}
+  </figcaption>
+</figure>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-tscan]').forEach((fig) => {
+    const stage = fig.querySelector<HTMLElement>('.tscan__stage')!;
+    const range = fig.querySelector<HTMLInputElement>('[data-tscan-range]')!;
+    const clip = fig.querySelector<SVGRectElement>('.tscan__cliprect')!;
+    let raf = 0;
+    let auto = !reduce;
+    const set = (pct: number) => {
+      const p = Math.max(0, Math.min(100, pct));
+      stage.style.setProperty('--x', `${p}%`);
+      clip.setAttribute('width', String(p / 100));
+      range.value = String(Math.round(p));
+    };
+    const stop = () => { auto = false; cancelAnimationFrame(raf); fig.classList.add('is-manual'); };
+    range.addEventListener('input', () => { stop(); set(Number(range.value)); });
+    range.addEventListener('pointerdown', stop);
+    range.addEventListener('keydown', stop);
+
+    if (!auto) { set(62); return; }
+    // Sweep: reveal the thermal view left to right, then settle at 62 %.
+    let start = 0;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && auto && !start) raf = requestAnimationFrame(step);
+    }, { threshold: 0.25 });
+    io.observe(fig);
+    set(0);
+    function step(t: number) {
+      if (!auto) return;
+      if (!start) start = t;
+      const k = Math.min(1, (t - start) / 2600);
+      const e = k < 1 ? (k < 0.7 ? (k / 0.7) * 100 : 100 - ((k - 0.7) / 0.3) * 38) : 62;
+      set(e);
+      if (k < 1) raf = requestAnimationFrame(step);
+      else { fig.classList.add('is-settled'); io.disconnect(); }
+    }
+  });
+</script>
+
+<style>
+  .tscan { position: relative; margin: 0; color: var(--off-white); }
+  .tscan__stage {
+    position: relative;
+    aspect-ratio: 1000 / 560;
+    overflow: hidden;
+    border: 1px solid var(--line-dark-strong);
+    background: var(--navy-900);
+    touch-action: pan-y;
+  }
+  .tscan--framed .tscan__stage { box-shadow: 0 40px 80px -40px rgba(3, 24, 32, 0.6); }
+  .tscan__svg { inline-size: 100%; block-size: 100%; }
+  .tscan__survey { color: rgba(151, 216, 196, 0.5); }
+  .tscan__gridlines { color: rgba(151, 216, 196, 0.07); }
+  .tscan__line { fill: rgba(7, 36, 51, 0.65); stroke: var(--mint-400); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .tscan__windows { color: rgba(151, 216, 196, 0.38); }
+  .tscan__twin { color: rgba(5, 15, 30, 0.28); }
+  .tscan__ground { stroke: var(--mint-400); stroke-width: 1.4; opacity: 0.8; }
+  .tscan__dims line { stroke: rgba(151, 216, 196, 0.55); stroke-width: 1; }
+  .tscan__spot { mix-blend-mode: screen; }
+  html.motion .tscan__spot { animation: breathe 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.8s); transform-box: fill-box; transform-origin: center; }
+  @keyframes breathe { 50% { opacity: 0.72; transform: scale(1.06); } }
+
+  .tscan__divider {
+    position: absolute; inset-block: 0; inset-inline-start: var(--x);
+    inline-size: 2px; margin-inline-start: -1px;
+    background: var(--white); box-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+  }
+  .tscan__handle {
+    position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
+    inline-size: 44px; block-size: 44px; margin: -22px 0 0 -22px;
+    border-radius: 50%; background: var(--white);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    opacity: 0; transform: scale(0.6); transition: opacity 0.4s, transform 0.4s var(--ease-out);
+  }
+  .tscan__handle::before, .tscan__handle::after {
+    content: ''; position: absolute; inset-block-start: 50%; inline-size: 7px; block-size: 7px; margin-block-start: -3.5px;
+    border: solid var(--navy-900); border-width: 0 0 2px 2px;
+  }
+  .tscan__handle::before { inset-inline-start: 11px; transform: rotate(45deg); }
+  .tscan__handle::after { inset-inline-end: 11px; transform: rotate(-135deg); }
+  .tscan.is-settled .tscan__handle, .tscan.is-manual .tscan__handle, html:not(.motion) .tscan__handle { opacity: 1; transform: none; }
+  .tscan__stage:has(.tscan__range:focus-visible) .tscan__handle { outline: 3px solid var(--mint-400); outline-offset: 3px; }
+
+  .tscan__range {
+    position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0;
+    opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent;
+  }
+  .tscan__range::-webkit-slider-thumb { -webkit-appearance: none; inline-size: 56px; block-size: 400px; }
+  .tscan__range::-moz-range-thumb { inline-size: 56px; block-size: 400px; border: 0; }
+
+  .tscan__tag {
+    position: absolute; inset-block-start: 12px; padding: 4px 8px;
+    background: rgba(3, 24, 32, 0.72); color: var(--off-white); font-size: 0.62rem; pointer-events: none;
+  }
+  .tscan__tag--before { inset-inline-end: 12px; }
+  .tscan__tag--after { inset-inline-start: 12px; }
+
+  .tscan__chips { position: absolute; inset: 0; pointer-events: none; }
+  .tscan__chip {
+    position: absolute; inset-inline-start: var(--cx); inset-block-start: var(--cy);
+    display: none; align-items: center; gap: 8px;
+    padding: 6px 10px 6px 8px;
+    background: rgba(3, 24, 32, 0.84); border: 1px solid var(--line-dark-strong);
+    font-size: 0.78rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
+    /* anchor proportionally to the x position so a chip never leaves the frame */
+    transform: translate(calc(var(--cxn) * -1%), -50%);
+  }
+  html.motion .tscan__chip { opacity: 0; animation: chip-in 0.7s var(--ease-out) forwards; animation-delay: calc(2.2s + var(--ci) * 0.25s); }
+  @keyframes chip-in { from { opacity: 0; transform: translate(calc(var(--cxn) * -1%), -30%); } to { opacity: 1; transform: translate(calc(var(--cxn) * -1%), -50%); } }
+  .tscan__dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--heat-500); box-shadow: 0 0 0 4px rgba(255, 122, 89, 0.25); flex: none; }
+  .tscan__chip:nth-child(3) .tscan__dot { background: var(--mint-400); box-shadow: 0 0 0 4px rgba(151, 216, 196, 0.25); }
+
+  .tscan__caption { display: flex; align-items: center; gap: 12px; margin-block-start: 12px; font-size: 0.66rem; color: var(--steel-400); }
+  .tscan__scale { inline-size: 64px; block-size: 6px; background: linear-gradient(90deg, rgb(20, 56, 108), rgb(38, 132, 176), rgb(120, 205, 190), rgb(236, 214, 108), rgb(255, 140, 82), rgb(214, 44, 66)); flex: none; }
+
+  .tscan__chiplist { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-block-start: 12px; font-size: 0.84rem; color: var(--steel-300); }
+  .tscan__chiplist li { display: inline-flex; align-items: center; gap: 8px; }
+  .tscan__chiplist li:nth-child(3) .tscan__dot { background: var(--mint-400); box-shadow: 0 0 0 4px rgba(151, 216, 196, 0.25); }
+  @media (min-width: 640px) {
+    .tscan__chip { display: inline-flex; }
+    .tscan__chiplist { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+</style>

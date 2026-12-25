@@ -2,49 +2,235 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "^fr.*" }], "destination": "/fr/", "permanent": false },
-    { "source": "/", "destination": "/en/", "permanent": false },
-
-    { "source": "/ces", "destination": "/en/ces-2027/", "permanent": false },
-    { "source": "/ces/", "destination": "/en/ces-2027/", "permanent": false },
-    { "source": "/fr/ces", "destination": "/fr/ces-2027/", "permanent": false },
-    { "source": "/fr/ces/", "destination": "/fr/ces-2027/", "permanent": false },
-
-    { "source": "/about", "destination": "/fr/a-propos/", "permanent": true },
-    { "source": "/about/", "destination": "/fr/a-propos/", "permanent": true },
-    { "source": "/a-propos", "destination": "/fr/a-propos/", "permanent": true },
-    { "source": "/a-propos/", "destination": "/fr/a-propos/", "permanent": true },
-    { "source": "/nos-solutions-2", "destination": "/fr/solutions/", "permanent": true },
-    { "source": "/nos-solutions-2/", "destination": "/fr/solutions/", "permanent": true },
-    { "source": "/nos-solutions", "destination": "/fr/solutions/", "permanent": true },
-    { "source": "/nos-solutions/", "destination": "/fr/solutions/", "permanent": true },
-    { "source": "/services", "destination": "/fr/recherche-innovation/", "permanent": true },
-    { "source": "/services/", "destination": "/fr/recherche-innovation/", "permanent": true },
-    { "source": "/actualites", "destination": "/fr/actualites/", "permanent": true },
-    { "source": "/actualites/", "destination": "/fr/actualites/", "permanent": true },
-    { "source": "/contact", "destination": "/fr/contact/", "permanent": true },
-    { "source": "/contact/", "destination": "/fr/contact/", "permanent": true },
-    { "source": "/feed/:path*", "destination": "/fr/actualites/", "permanent": true }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "^fr.*"
+        }
+      ],
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/en/ces-2027",
+      "destination": "/ces/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ces-2027/",
+      "destination": "/ces/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/ces-2027",
+      "destination": "/ces/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/ces-2027/",
+      "destination": "/ces/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ces",
+      "destination": "/ces/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ces/",
+      "destination": "/ces/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/ces",
+      "destination": "/ces/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/ces/",
+      "destination": "/ces/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/ces/demo",
+      "destination": "/ces/demo/",
+      "permanent": false
+    },
+    {
+      "source": "/ces/fr/demo",
+      "destination": "/ces/demo/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/ces/fr/demo/",
+      "destination": "/ces/demo/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/fr/a-propos/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/fr/a-propos/",
+      "permanent": true
+    },
+    {
+      "source": "/a-propos",
+      "destination": "/fr/a-propos/",
+      "permanent": true
+    },
+    {
+      "source": "/a-propos/",
+      "destination": "/fr/a-propos/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-solutions-2",
+      "destination": "/fr/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-solutions-2/",
+      "destination": "/fr/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-solutions",
+      "destination": "/fr/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/nos-solutions/",
+      "destination": "/fr/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/fr/recherche-innovation/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/fr/recherche-innovation/",
+      "permanent": true
+    },
+    {
+      "source": "/actualites",
+      "destination": "/fr/actualites/",
+      "permanent": true
+    },
+    {
+      "source": "/actualites/",
+      "destination": "/fr/actualites/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/fr/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/fr/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/:path*",
+      "destination": "/fr/actualites/",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
       ]
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/_astro/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/ces/demo/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/ces/demo/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/ces/demo/"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/ces/demo/app/",
+      "destination": "https://ru-heat-check.netlify.app/"
+    },
+    {
+      "source": "/ces/demo/app/:path*",
+      "destination": "https://ru-heat-check.netlify.app/:path*"
     }
   ]
 }

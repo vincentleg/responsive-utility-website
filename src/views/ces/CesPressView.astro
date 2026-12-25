@@ -1,0 +1,155 @@
+---
+import '../../styles/ces.css';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import SplitTitle from '../../components/SplitTitle.astro';
+import { IMAGES } from '../../lib/images';
+import { getCes } from '../../content/ces';
+import { ROUTES, type Lang } from '../../i18n/routes';
+import { CES, COMPANY } from '../../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getCes(lang);
+const p = c.press;
+const fr = lang === 'fr';
+const photos = [
+  { src: IMAGES.teamLab, alt: c.science.photoAlt },
+  { src: IMAGES.switchgear, alt: c.scienceTeam.gallery[1].alt },
+  { src: IMAGES.generator, alt: c.scienceTeam.gallery[2].alt },
+  { src: IMAGES.demo, alt: c.scienceTeam.gallery[4].alt },
+];
+---
+<Base lang={lang} routeKey="cesPress" variant="ces" title={c.meta.press.title} description={c.meta.press.description}
+  breadcrumbs={[{ name: 'CES 2027', key: 'ces' }, { name: c.nav.press, key: 'cesPress' }]}>
+  <section class="ces-hero on-dark press-hero" data-hero>
+    <div class="container press-hero__grid">
+      <div>
+        <p class="ces-hero__badge" data-reveal style="--delay:0.1s">{p.eyebrow}</p>
+        <SplitTitle as="h1" text={p.title} />
+        <p class="lead" data-reveal>{p.lead}</p>
+      </div>
+      <aside class="press-contact" data-reveal style="--delay:0.5s" aria-label={p.contactLabel}>
+        <p class="mono">{p.contactLabel}</p>
+        <p class="press-contact__name">Flavie Lorre</p>
+        <p>{p.founderRole}</p>
+        <a class="with-icon" href={`mailto:${COMPANY.email}`}><Icon name="mail" />{COMPANY.email}</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="brief-h">
+    <div class="container ces-split ces-split--top">
+      <div class="stack">
+        <h2 id="brief-h" class="h3">{p.briefTitle}</h2>
+        <p class="lead">{p.brief}</p>
+        <dl class="press-facts">
+          <div><dt>{fr ? 'Raison sociale' : 'Legal name'}</dt><dd>{COMPANY.legalName}</dd></div>
+          <div><dt>SIREN</dt><dd>{COMPANY.siren}</dd></div>
+          <div><dt>{fr ? 'Siège' : 'Country'}</dt><dd>France</dd></div>
+          <div><dt>{fr ? 'Recherche' : 'Research'}</dt><dd>LabCom PE4A · UPJV</dd></div>
+        </dl>
+      </div>
+      <div class="stack">
+        <h2 class="h3">{p.showTitle}</h2>
+        <ul class="ces-deliver" role="list">{p.show.map((s) => <li><strong>{s.t}</strong><span>{s.d}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="founder-h">
+    <div class="container ces-split ces-split--top">
+      <div>
+        <p class="eyebrow">{p.founderTitle}</p>
+        <h2 id="founder-h" class="founder__h">Flavie Lorre</h2>
+        <p class="mono founder__role">{p.founderRole}</p>
+      </div>
+      <div class="stack">
+        <p class="lead">{p.bio}</p>
+        <p class="muted">{p.award}</p>
+        <blockquote class="founder__q"><p>“{c.scienceTeam.quote}”</p></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="bp-h">
+    <div class="container ces-split ces-split--top">
+      <div class="stack">
+        <h2 id="bp-h" class="h3">{p.boilerTitle}</h2>
+        <p class="mono bp__k">{p.boilerShortLabel}</p>
+        <p class="bp__t">{p.boilerShort}</p>
+        <p class="mono bp__k">{p.boilerLongLabel}</p>
+        <p class="bp__t">{p.boilerLong}</p>
+      </div>
+      <div class="stack">
+        <h2 class="h3">{p.techTitle}</h2>
+        <ul class="ces-deliver" role="list">{p.tech.map((s) => <li><strong>{s.t}</strong><span>{s.d}</span></li>)}</ul>
+        <p><a class="link-arrow" href={ROUTES.cesScience[lang]}>{c.nav.science}<Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="dl-h">
+    <div class="container">
+      <ul class="dl" role="list">
+        <li class="dl__item dl__item--ok">
+          <div><h2 id="dl-h" class="dl__t">{p.logoPack.t}</h2><p class="dl__d">{p.logoPack.d}</p></div>
+          <div class="dl__actions">
+            <a class="btn btn--mint" href="/brand/logo-on-dark.svg" download="responsive-utility-logo-on-dark.svg">{p.logoPack.dark}</a>
+            <a class="btn btn--ghost-light" href="/brand/logo-on-light.svg" download="responsive-utility-logo-on-light.svg">{p.logoPack.light}</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="ph-h">
+    <div class="container">
+      <div class="ces-head"><h2 id="ph-h" class="h3">{p.photosTitle}</h2><p class="muted">{p.photosNote}</p></div>
+      <div class="press-photos">
+        {photos.map((ph) => <figure><Photo src={ph.src} alt={ph.alt} sizes="(min-width: 900px) 25vw, 50vw" widths={[480, 768]} /></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep" aria-labelledby="pi-h">
+    <div class="container ces-split ces-split--top">
+      <div><p class="eyebrow">{c.meet.eyebrow}</p><h2 id="pi-h">{c.meet.title}</h2></div>
+      <div>
+        <dl class="ces-facts">{c.meet.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
+        <p class="press-plan"><a class="link-arrow" href={CES.floorplanUrl} target="_blank" rel="noopener">{c.common.floorplan}<span class="visually-hidden"> {c.common.newTab}</span><Icon name="external" /></a></p>
+        <p class="press-plan"><a class="link-arrow" href={ROUTES.cesContact[lang]}>{c.nav.talk}<Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .press-hero__grid { display: grid; gap: 40px; align-items: end; }
+  .press-hero :global(h1) { margin-block: 22px 18px; }
+  .press-contact { display: grid; gap: 6px; padding: 24px; border: 1px solid var(--line-dark-strong); background: rgba(7, 36, 51, 0.6); color: var(--steel-300); }
+  .press-contact .mono { color: var(--mint-400); }
+  .press-contact__name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--off-white); }
+  .with-icon { display: inline-flex; align-items: center; gap: 10px; color: var(--off-white); overflow-wrap: anywhere; }
+  .with-icon :global(svg) { inline-size: 18px; block-size: 18px; flex: none; }
+  @media (min-width: 1000px) { .press-hero__grid { grid-template-columns: 1.4fr 1fr; } }
+  .press-facts { display: grid; grid-template-columns: 1fr 1fr; border-block-start: 1px solid var(--line); }
+  .press-facts div { padding-block: 12px; border-block-end: 1px solid var(--line); }
+  .press-facts dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); }
+  .press-facts dd { font-weight: 600; }
+  .founder__h { margin-block: 18px 10px; font-size: var(--fs-h1); }
+  .founder__role { color: var(--teal-700); }
+  .founder__q { margin: 0; padding-inline-start: 18px; border-inline-start: 3px solid var(--teal-600); font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; line-height: 1.45; }
+  .bp__k { color: var(--teal-700); margin-block-start: 8px; }
+  .bp__t { padding: 16px 18px; background: var(--paper); border-inline-start: 3px solid var(--teal-600); color: var(--ink); }
+  .dl { display: grid; border-block-start: 1px solid var(--line-dark); }
+  .dl__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 22px; border-block-end: 1px solid var(--line-dark); }
+  .dl__t { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+  .dl__f { margin-inline-start: 8px; color: var(--steel-400); font-size: 0.64rem; }
+  .dl__d { color: var(--steel-300); font-size: 0.94rem; }
+  .dl__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .press-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .press-photos figure { margin: 0; }
+  .press-photos :global(.photo) { aspect-ratio: 4 / 3; }
+  @media (min-width: 900px) { .press-photos { grid-template-columns: repeat(4, 1fr); } }
+  .press-plan { margin-block-start: 20px; }
+</style>

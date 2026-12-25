@@ -1,0 +1,28 @@
+---
+import { getCes } from '../../content/ces';
+import type { Lang } from '../../i18n/routes';
+interface Props { lang: Lang; note?: string }
+const { lang } = Astro.props;
+const c = getCes(lang);
+const note = Astro.props.note ?? (lang === 'fr'
+  ? 'Rôles : UPJV, partenaire académique du LabCom PE4A ; CHU Amiens-Picardie, partenaire de recherche de PE4A Santé ; Région Hauts-de-France et Union européenne (FEDER), financeurs ; Gazelec, partenaire de R&D de FlexinGrid®. Aucun de ces partenaires n’est présenté comme client.'
+  : 'Roles: UPJV, academic partner of LabCom PE4A; CHU Amiens-Picardie, research partner of PE4A Santé; Hauts-de-France Region and the European Union (ERDF), funders; Gazelec, R&D partner of FlexinGrid®. None of them is presented as a client.');
+---
+<section class="section section--tight section--white" aria-labelledby={`pt-${lang}`}>
+  <div class="container">
+    <h2 id={`pt-${lang}`} class="pt__h">{c.partners.title}</h2>
+    <ul class="ces-partners" role="list">
+      {c.partners.items.map((p) => <li><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>)}
+    </ul>
+    {note && <p class="ces-partners__note">{note}</p>}
+  </div>
+</section>
+<style>
+.ces-partners { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 56px); }
+.ces-partners li { display: grid; place-items: center; block-size: 72px; }
+.ces-partners img { max-block-size: 64px; inline-size: auto; max-inline-size: 180px; object-fit: contain; filter: grayscale(1); opacity: 0.85; transition: filter 0.3s, opacity 0.3s; }
+.ces-partners li:hover img { filter: none; opacity: 1; }
+.ces-partners__note { margin-block-start: 24px; text-align: center; font-size: 0.82rem; color: var(--ink-soft); }
+  .ces-partners__note { max-inline-size: 80ch; margin-inline: auto; }
+  .pt__h { font-size: 1rem; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; color: var(--ink-soft); margin-block-end: 28px; }
+</style>

@@ -9,10 +9,10 @@ const outY = (i: number) => 80 + i * ((H.h - 160) / (outputs.length - 1));
 const coreBox = { x: 380, y: 120, w: 240, h: 200 };
 
 // Vertical layout (mobile)
-const V = { w: 360, h: 720 };
+const V = { w: 360, h: 490 };
 const srcX = (i: number) => 36 + i * ((V.w - 72) / (sources.length - 1));
 const outX = (i: number) => 54 + i * ((V.w - 108) / (outputs.length - 1));
-const vCore = { x: 40, y: 250, w: 280, h: 170 };
+const vCore = { x: 40, y: 165, w: 280, h: 170 };
 ---
 <figure class="approach" data-diagram>
   <svg class="approach__h" viewBox={`0 0 ${H.w} ${H.h}`} role="img" aria-label={label}>
@@ -50,10 +50,10 @@ const vCore = { x: 40, y: 250, w: 280, h: 170 };
   <svg class="approach__v" viewBox={`0 0 ${V.w} ${V.h}`} role="img" aria-label={label}>
     <g class="flows">
       {sources.map((_, i) => (
-        <path class="flow" style={`--i:${i}`} d={`M${srcX(i)} 90 C ${srcX(i)} 170, ${V.w / 2} 170, ${V.w / 2} ${vCore.y}`} />
+        <path class="flow" style={`--i:${i}`} d={`M${srcX(i)} 90 C ${srcX(i)} 130, ${V.w / 2} 130, ${V.w / 2} ${vCore.y}`} />
       ))}
       {outputs.map((_, i) => (
-        <path class="flow flow--out" style={`--i:${i + 5}`} d={`M${V.w / 2} ${vCore.y + vCore.h} C ${V.w / 2} 500, ${outX(i)} 500, ${outX(i)} 580`} />
+        <path class="flow flow--out" style={`--i:${i + 5}`} d={`M${V.w / 2} ${vCore.y + vCore.h} C ${V.w / 2} 380, ${outX(i)} 380, ${outX(i)} 420`} />
       ))}
     </g>
     <g class="nodes">
@@ -65,8 +65,8 @@ const vCore = { x: 40, y: 250, w: 280, h: 170 };
       ))}
       {outputs.map((s, i) => (
         <g class="node node--out" style={`--i:${i + 6}`}>
-          <circle cx={outX(i)} cy="580" r="5" />
-          <text x={outX(i)} y={i % 2 ? 630 : 610} text-anchor="middle">{s}</text>
+          <circle cx={outX(i)} cy="420" r="5" />
+          <text x={outX(i)} y={i % 2 ? 470 : 450} text-anchor="middle">{s}</text>
         </g>
       ))}
     </g>
