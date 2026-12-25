@@ -67,6 +67,8 @@
 *::after { box-sizing: border-box; }
 * { margin: 0; }
 html {
+  /* Locking scroll while the mobile menu is open must not make the page jump sideways. */
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* --scroll-offset is kept in sync with the real header height by main.ts */

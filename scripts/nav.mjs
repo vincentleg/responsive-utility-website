@@ -11,6 +11,10 @@
 //  4. Clicking each header, dropdown, footer and CTA link (desktop), and each mobile and tablet menu link,
 //     reaches the advertised page.
 //  5. In-page anchor clicks, and browser back / forward between anchors and pages.
+//  6. Regressions found in user testing: mobile menu panel under the header (never over the close button) at the top
+//     of the page and after scrolling, scroll position kept when it closes, menu closed on resize to desktop;
+//     dropdowns closed after a choice and after back navigation, touch tap on a top-level label navigates directly,
+//     keyboard opening and Escape; rapid successive navigation through the menu; no horizontal overflow when menus open.
 import { chromium, firefox, webkit } from 'playwright';
 import { readFileSync } from 'node:fs';
 
@@ -38,7 +42,7 @@ async function landing(page) {
     const h = el.matches('h1,h2,h3,h4') ? el : el.querySelector('h1,h2,h3') || el;
     const hr = h.getBoundingClientRect();
     const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
-    return { headTop: Math.round(hr.top), headBottom: Math.round(hr.bottom), headerBottom: Math.round(headerBottom), vh: window.innerHeight, atBottom, text: h.textContent.replace(/\s+/g, ' ').trim(), focusable: document.activeElement === el };
+    return { hidden: !!hdr?.classList.contains('is-hidden'), headTop: Math.round(hr.top), headBottom: Math.round(hr.bottom), headerBottom: Math.round(headerBottom), vh: window.innerHeight, atBottom, text: h.textContent.replace(/\s+/g, ' ').trim(), focusable: document.activeElement === el };
   });
 }
 function checkLanding(L, where) {
@@ -46,6 +50,9 @@ function checkLanding(L, where) {
   ok(L.headTop >= L.headerBottom, `${where}: heading hidden under header (top ${L.headTop}, header ${L.headerBottom})`);
   ok(L.headBottom <= L.vh, `${where}: heading below the fold (${L.headTop}–${L.headBottom}, viewport ${L.vh})`);
   ok(L.atBottom || L.headTop <= 200, `${where}: heading lands too low (${L.headTop}px from top)`);
+  // Regression: the header used to hide itself during the scroll to an anchor, leaving an empty band above the heading.
+  ok(!L.hidden, `${where}: header hid itself during the scroll to the anchor`);
+  ok(L.atBottom || L.headTop - L.headerBottom <= 100, `${where}: gap of ${L.headTop - L.headerBottom}px between header and heading`);
 }
 // CTAs that open a form section are worded as an action; the form heading is worded differently on purpose.
 const FORM_SECTIONS = { assessment: /assess|evalu|resilien/, team: /contact|team|equipe|flexib|investor|investisseur/ };
@@ -166,7 +173,7 @@ for (const width of [390, 820]) {
       const loc = page.locator('[data-menu] a[href]').nth(i);
       await loc.scrollIntoViewIfNeeded();
       await clickAndCheck(page, loc, it.href, `${start} @${width} menu “${it.label.slice(0, 40)}”`);
-      ok(await page.evaluate(() => document.documentElement.style.overflow !== 'hidden'), `${start} @${width} menu “${it.label}”: page scroll still locked after navigation`);
+      ok(await page.evaluate(() => !document.documentElement.classList.contains('menu-open')), `${start} @${width} menu “${it.label}”: page scroll still locked after navigation`);
     }
     await page.close();
   }
@@ -216,6 +223,146 @@ for (const width of [390, 820]) {
   await page.goForward(); await page.waitForURL('**/fr/solutions/#flexibilite'); await page.waitForTimeout(SETTLE);
   checkLanding(await landing(page), 'history forward to /fr/solutions/#flexibilite');
   await page.close();
+}
+
+// ------------------------------------------------------------------ 6: regressions from user testing
+const tapAt = async (page, sel) => { const r = await page.$eval(sel, (e) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; }); await page.touchscreen.tap(r[0], r[1]); };
+const menuGeom = (page) => page.evaluate(() => {
+  const t = document.querySelector('[data-menu-toggle]').getBoundingClientRect();
+  const m = document.querySelector('[data-menu]'); const mr = m.getBoundingClientRect();
+  const hd = document.querySelector('[data-header]').getBoundingClientRect();
+  const hit = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2);
+  const first = m.querySelector('a')?.getBoundingClientRect();
+  return { open: !m.hidden && mr.height > 100, menuTop: Math.round(mr.top), hdrTop: Math.round(hd.top), hdrBot: Math.round(hd.bottom), toggleReachable: !!hit?.closest('[data-menu-toggle]'), firstTop: Math.round(first?.top ?? -1), y: Math.round(scrollY), overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
+});
+for (const [w, h] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1180, 820]]) {
+  const mctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true });
+  for (const start of ['/fr/', '/en/solutions/', '/fr/a-propos/', '/ces/', '/ces/fr/health/', '/ces/press/']) {
+    const page = await mctx.newPage();
+    await page.goto(BASE + start, { waitUntil: 'load' }); await page.waitForTimeout(500);
+    for (const sy of [0, 1600]) {
+      const where = `${start} @${w} scrolled ${sy}`;
+      if (sy) { await page.evaluate((y) => scrollTo(0, y), sy); await page.waitForTimeout(300); await page.mouse.wheel(0, -80); await page.waitForTimeout(700); }
+      const y0 = await page.evaluate(() => Math.round(scrollY));
+      await tapAt(page, '[data-menu-toggle]'); await page.waitForTimeout(350);
+      const g = await menuGeom(page);
+      ok(g.open, `${where}: menu did not open`);
+      ok(g.hdrTop >= 0, `${where}: header off screen while menu open (top ${g.hdrTop})`);
+      ok(Math.abs(g.menuTop - g.hdrBot) <= 1, `${where}: menu panel top ${g.menuTop} ≠ header bottom ${g.hdrBot}`);
+      ok(g.toggleReachable, `${where}: close button covered while menu open`);
+      ok(g.firstTop >= g.hdrBot, `${where}: first menu link under the header`);
+      ok(!g.overflowX, `${where}: horizontal overflow with menu open`);
+      await tapAt(page, '[data-menu-toggle]'); await page.waitForTimeout(350);
+      const st = await page.evaluate(() => ({ hidden: document.querySelector('[data-menu]').hidden, locked: document.documentElement.classList.contains('menu-open'), y: Math.round(scrollY) }));
+      ok(st.hidden && !st.locked, `${where}: menu did not close or scroll stayed locked`);
+      ok(Math.abs(st.y - y0) <= 2, `${where}: page moved from ${y0} to ${st.y} when the menu opened and closed`);
+    }
+    // Escape closes and returns focus to the button
+    await tapAt(page, '[data-menu-toggle]'); await page.waitForTimeout(250);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    ok(await page.evaluate(() => document.querySelector('[data-menu]').hidden && document.activeElement?.matches('[data-menu-toggle]')), `${start} @${w}: Escape did not close the menu and refocus its button`);
+    await page.close();
+  }
+  await mctx.close();
+}
+{ // Resize to desktop with the menu open
+  const rctx = await browser.newContext({ viewport: { width: 1024, height: 800 } });
+  const page = await rctx.newPage();
+  await page.goto(BASE + '/fr/', { waitUntil: 'load' });
+  await page.locator('[data-menu-toggle]').click(); await page.waitForTimeout(200);
+  await page.setViewportSize({ width: 1400, height: 800 }); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => document.querySelector('[data-menu]').hidden && !document.documentElement.classList.contains('menu-open') && !document.querySelector('[data-header]').classList.contains('is-open')), 'resize to desktop: mobile menu stayed open or scroll stayed locked');
+  await page.setViewportSize({ width: 800, height: 800 }); await page.waitForTimeout(200);
+  await page.locator('[data-menu-toggle]').click(); await page.waitForTimeout(200);
+  await page.setViewportSize({ width: 800, height: 500 }); await page.waitForTimeout(200);
+  const g = await menuGeom(page);
+  ok(Math.abs(g.menuTop - g.hdrBot) <= 1, `resize with menu open: panel top ${g.menuTop} ≠ header bottom ${g.hdrBot}`);
+  await rctx.close();
+}
+{ // Desktop dropdowns
+  const dctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await dctx.newPage();
+  const panelOpen = () => page.evaluate(() => [...document.querySelectorAll('.site-nav .subnav')].filter((s) => getComputedStyle(s).visibility === 'visible').length);
+  for (const start of ['/fr/', '/en/news/']) {
+    await page.goto(BASE + start, { waitUntil: 'load' }); await page.waitForTimeout(400);
+    const n = await page.locator('.site-nav .has-sub').count();
+    for (let i = 0; i < n; i++) {
+      const li = page.locator('.site-nav .has-sub').nth(i);
+      await li.locator('.site-nav__link').hover(); await page.waitForTimeout(300);
+      ok((await panelOpen()) === 1, `${start} dropdown ${i}: hover did not open exactly one panel`);
+      const last = li.locator('.subnav a').last(); const box = await last.boundingBox();
+      await page.mouse.move(box.x + 20, box.y + box.height / 2, { steps: 15 }); await page.waitForTimeout(200);
+      ok((await panelOpen()) === 1, `${start} dropdown ${i}: panel closed while moving the pointer into it`);
+      await page.mouse.move(700, 700, { steps: 5 }); await page.waitForTimeout(400);
+      ok((await panelOpen()) === 0, `${start} dropdown ${i}: panel stayed open after the pointer left`);
+    }
+    // choose an item, then come back: no panel left open
+    await page.locator('.site-nav .has-sub').first().locator('.site-nav__link').hover(); await page.waitForTimeout(300);
+    const item = page.locator('.site-nav .has-sub').first().locator('.subnav a').first();
+    const href = await item.getAttribute('href');
+    await Promise.all([page.waitForURL((u) => u.pathname === href), item.click()]);
+    await page.mouse.move(700, 700); await page.waitForTimeout(300);
+    ok((await panelOpen()) === 0, `${start}: a dropdown panel is open after choosing ${href}`);
+    await page.goBack({ waitUntil: 'load' }); await page.mouse.move(700, 700); await page.waitForTimeout(400);
+    ok((await panelOpen()) === 0, `${start}: a dropdown panel is open after coming back from ${href}`);
+    // keyboard: Tab into the first top-level link opens its panel, Escape closes it
+    await page.goto(BASE + start, { waitUntil: 'load' }); await page.mouse.move(700, 700);
+    await page.locator('.site-nav .has-sub .site-nav__link').first().focus();
+    await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await page.waitForTimeout(250);
+    ok((await panelOpen()) === 1, `${start}: keyboard focus on a top-level item did not open its panel`);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(250);
+    ok((await panelOpen()) === 0, `${start}: Escape did not close the panel`);
+    // mouse click on a top-level label navigates, no panel stuck open on the new page
+    const top = page.locator('.site-nav .has-sub .site-nav__link').nth(1); const thref = await top.getAttribute('href');
+    await Promise.all([page.waitForURL((u) => u.pathname === thref), top.click()]);
+    await page.mouse.move(700, 700); await page.waitForTimeout(300);
+    ok((await panelOpen()) === 0, `${start}: panel open after clicking top-level ${thref}`);
+  }
+  // Rapid successive navigation through the header
+  await page.goto(BASE + '/fr/', { waitUntil: 'load' });
+  const seq = ['Solutions', 'Secteurs', 'À propos', 'Actualités', 'Recherche'];
+  const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  for (const label of seq) {
+    const l = page.locator('.site-nav .site-nav__link', { hasText: label }).first(); const hh = await l.getAttribute('href');
+    await Promise.all([page.waitForURL((u) => u.pathname === hh, { waitUntil: 'commit' }), l.click()]);
+  }
+  await page.waitForLoadState('load'); await page.waitForTimeout(300);
+  ok(page.url().endsWith('/fr/recherche-innovation/') && errs.length === 0, `rapid header navigation ended on ${page.url()} with ${errs.length} JS errors`);
+  for (let i = 0; i < 4; i++) await page.goBack({ waitUntil: 'commit' });
+  await page.waitForLoadState('load');
+  ok(new URL(page.url()).pathname === '/fr/solutions/', `rapid back navigation ended on ${page.url()}`);
+  await dctx.close();
+}
+{ // Touch tablet in landscape with the desktop header: tapping a top-level label navigates at once
+  const tctx = await browser.newContext({ viewport: { width: 1366, height: 1024 }, hasTouch: true, isMobile: engine !== 'firefox' });
+  const page = await tctx.newPage();
+  await page.goto(BASE + '/en/', { waitUntil: 'load' });
+  if (await page.locator('.site-nav').isVisible()) {
+    const top = page.locator('.site-nav .has-sub .site-nav__link').first(); const thref = await top.getAttribute('href');
+    const r = await top.boundingBox();
+    await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2);
+    await page.waitForURL((u) => u.pathname === thref, { timeout: 5000 }).catch(() => {});
+    ok(new URL(page.url()).pathname === thref, `touch 1366: tapping “${thref}” did not navigate (${page.url()})`);
+    // chevron opens the panel on touch
+    await tapAt(page, '.site-nav [data-subnav-toggle]'); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => document.querySelector('.site-nav [data-subnav-toggle]').getAttribute('aria-expanded') === 'true' && getComputedStyle(document.querySelector('.site-nav .subnav')).visibility === 'visible'), 'touch 1366: chevron did not open the panel');
+    await page.touchscreen.tap(700, 900); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => getComputedStyle(document.querySelector('.site-nav .subnav')).visibility === 'hidden'), 'touch 1366: tapping elsewhere did not close the panel');
+  }
+  await tctx.close();
+}
+{ // Header after back/forward to a deep position: visible, nothing jumps afterwards
+  const hctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await hctx.newPage();
+  await page.goto(BASE + '/fr/', { waitUntil: 'load' });
+  await page.mouse.wheel(0, 2400); await page.waitForTimeout(800);
+  const yBefore = await page.evaluate(() => Math.round(scrollY));
+  await page.goto(BASE + '/fr/a-propos/', { waitUntil: 'load' });
+  await page.goBack({ waitUntil: 'load' }); await page.waitForTimeout(900);
+  const s1 = await page.evaluate(() => ({ y: Math.round(scrollY), hidden: document.querySelector('[data-header]').classList.contains('is-hidden') }));
+  ok(Math.abs(s1.y - yBefore) < 60, `back to /fr/: scroll ${s1.y}, expected about ${yBefore}`);
+  ok(!s1.hidden, 'back to /fr/: header hidden after the browser restored the position');
+  await hctx.close();
 }
 
 // ------------------------------------------------------------------ deployed site only: redirects and Heat Check

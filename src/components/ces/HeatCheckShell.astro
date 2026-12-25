@@ -112,7 +112,9 @@ const app = CES.heatCheckAppPath;
         dismissed = false;
         end.hidden = true;
         err.hidden = true;
-        frame.src = app + '?r=' + Date.now();
+        // replace(), not src =: a restart must not add an entry to the browser history, so Back still leaves the demo.
+        const url = app + '?r=' + Date.now();
+        try { frame.contentWindow.location.replace(url); } catch { frame.src = url; }
         frame.focus();
       }
       document.querySelector('[data-restart]').addEventListener('click', restart);

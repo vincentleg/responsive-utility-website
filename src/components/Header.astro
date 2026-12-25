@@ -96,7 +96,8 @@ const showCes = CES.mode !== 'off';
     </div>
   </div>
 
-  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+</header>
+<div class="mobile-menu" id="mobile-menu" data-menu hidden>
     <nav class="container mobile-menu__inner" aria-label={ui.mainNav}>
       <ul role="list" class="mobile-menu__list">
         <li><a href={ROUTES.home[lang]} aria-current={activeKey === 'home' ? 'page' : undefined}>{ui.nav.home}</a></li>
@@ -122,4 +123,3 @@ const showCes = CES.mode !== 'off';
       <a class="mobile-menu__lang" href={altHref} hreflang={alt} lang={alt}>{ui.langSwitch}</a>
     </nav>
   </div>
-</header>

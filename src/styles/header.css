@@ -16,7 +16,9 @@
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     box-shadow: 0 1px 0 var(--line-dark);
   }
-  .site-header.is-hidden { transform: translateY(-100%); }
+  /* Menu open: opaque header, so the page underneath never shows through behind the close button. */
+  .site-header.is-open { background: var(--navy-950); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-header.is-hidden:not(.is-open) { transform: translateY(-100%); }
   .site-header__inner { display: flex; align-items: center; gap: 24px; block-size: var(--header-h); }
   .site-header__brand { display: inline-flex; text-decoration: none; font-size: 0.86rem; margin-inline-end: auto; }
   .site-nav { display: none; }
@@ -59,8 +61,10 @@
     opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.2s, transform 0.25s var(--ease-out), visibility 0s linear 0.25s;
   }
   .subnav::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: -12px; block-size: 12px; }
-  .has-sub:hover .subnav, .has-sub:focus-within .subnav, .subnav__toggle[aria-expanded='true'] + .subnav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .has-sub.is-closed .subnav { opacity: 0; visibility: hidden; }
+  .has-sub:has(:focus-visible) .subnav, .subnav__toggle[aria-expanded='true'] + .subnav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  /* Hover opens the panel only with a real hover pointer: on touch screens a tap on the label navigates directly. */
+  @media (hover: hover) and (pointer: fine) { .has-sub:hover .subnav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; } }
+  .has-sub.is-closed .subnav, .has-sub.is-closed:hover .subnav { opacity: 0; visibility: hidden; }
   .subnav a { display: grid; gap: 2px; padding: 10px 12px; text-decoration: none; color: var(--off-white); transition: background-color 0.2s; }
   .subnav a:hover, .subnav a:focus-visible { background: var(--navy-850); }
   .subnav a[aria-current='page'] .subnav__l { color: var(--mint-400); }
@@ -107,9 +111,12 @@
   .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:first-child { top: 4.25px; transform: rotate(45deg); }
   .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:last-child { top: 4.25px; transform: rotate(-45deg); }
 
+  /* The panel is a sibling of the header, not a child: a transformed or backdrop-filtered header would otherwise
+     become its containing block. Its top is set by main.ts to the header's real bottom edge (banner included). */
   .mobile-menu {
     position: fixed;
-    inset: var(--header-h) 0 0 0;
+    inset: var(--menu-top, var(--header-h)) 0 0 0;
+    z-index: 99;
     background: var(--navy-950);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -141,3 +148,6 @@
     .site-header__brand { margin-inline-end: 0; }
     .site-nav { margin-inline: auto; }
   }
+
+/* Scroll lock while the mobile menu is open (class set by main.ts). */
+html.menu-open { overflow: hidden; }

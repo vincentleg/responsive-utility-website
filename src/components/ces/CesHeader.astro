@@ -54,7 +54,8 @@ const archived = CES.mode === 'past';
       </button>
     </div>
   </div>
-  <div class="mobile-menu" id="ces-menu" data-menu hidden>
+</header>
+<div class="mobile-menu" id="ces-menu" data-menu hidden>
     <nav class="container mobile-menu__inner" aria-label={c.nav.label}>
       <ul role="list" class="mobile-menu__list">
         <li><a href={ROUTES.ces[lang]} aria-current={routeKey === 'ces' ? 'page' : undefined}>{c.nav.home}</a></li>
@@ -72,7 +73,6 @@ const archived = CES.mode === 'past';
       <a class="mobile-menu__lang" href={altHref} hreflang={alt} lang={alt}>{c.nav.langSwitch}</a>
     </nav>
   </div>
-</header>
 <style>
   .ces-bar { position: relative; z-index: 101; background: var(--navy-950); color: var(--steel-300); border-block-end: 1px solid var(--line-dark); }
   .ces-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 38px; padding-block: 6px; }
