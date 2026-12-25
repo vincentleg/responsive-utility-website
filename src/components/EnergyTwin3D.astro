@@ -126,7 +126,11 @@ const poster = (m: TwinMode, w: number) => `/twin/${m}-${w}.webp`;
     }
     // Live scene after the page has loaded, when the figure is on screen. With reduced motion, the poster stays
     // until the visitor uses a control (the live scene then renders single frames, without animation).
-    if (!reduce) {
+    // On phones and tablets the poster stays until the first touch on the stage or a control: booting WebGL
+    // unprompted there costs seconds of main-thread time on modest hardware.
+    const auto = matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)').matches;
+    fig.querySelector('.et__stage')?.addEventListener('pointerdown', () => boot(), { once: true, passive: true });
+    if (!reduce && auto) {
       const start = () => {
         const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); ('requestIdleCallback' in window ? (window as any).requestIdleCallback : setTimeout)(boot, { timeout: 1500 }); } });
         io.observe(fig);
