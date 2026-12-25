@@ -16,9 +16,11 @@ La version en ligne (https://responsive-utility-website.vercel.app) n'a pas ét�
 - Accueil plus court : −18 % de hauteur sur ordinateur, −15 % sur mobile. Le bloc santé est renvoyé vers les pages dédiées, la section vision est resserrée.
 - Vérifications faites : build et TypeScript sans erreur, lint des contenus, contrôle visuel des trois expériences (ordinateur, mobile, tablette pour le hero), aucune erreur JavaScript après correction d'un bug de pas de temps dans la scène 3D.
 
-## Reste à faire pour reprendre
+## Clôture (25/12/2026, soir)
 
-1. Relancer une fois `npm run test:nav` sur Chromium, puis WebKit. Le dernier passage a été interrompu volontairement pendant l'inventaire, sans aucun échec relevé jusque-là.
-2. Mesurer Lighthouse sur l'accueil, PE4A® Healthcare et FlexinGrid®. Le serveur local ne compresse pas les fichiers : comparer avec la phase 3 dans les mêmes conditions, ou mesurer après déploiement.
-3. Déployer : `npx vercel deploy`. Les prévisualisations sont protégées par la connexion Vercel. Une URL sans authentification suppose de déployer en production (`--prod`, restaurable par `npx vercel rollback responsive-utility-website-5th4r0csk-vincentleg.vercel.app`) : c'est à décider.
-4. Non traité en phase 4 : comparateurs thermiques du CES, microsite CES, nouvelles actualités et photos, pages sectorielles.
+- Déployée sur https://responsive-utility-website.vercel.app (déploiement `8arseg7c9`), noindex actif.
+- Retour à la version stable : `npx vercel rollback responsive-utility-website-5th4r0csk-vincentleg.vercel.app`.
+- Navigation : Chromium en local, 3 922 contrôles sans échec. WebKit en local : 3 échecs, provoqués par une recompilation lancée pendant le test. Ces 3 points ont été revérifiés sur le site en ligne avec WebKit, à 1440 et 390 px, sans échec.
+- Lighthouse en ligne (mobile / ordinateur) : accueil FR 99 / 100, accueil EN 99 / 100, PE4A® Healthcare 100 / 100, FlexinGrid® 100 / 100. Accessibilité et bonnes pratiques à 100. Le SEO est limité à 66–69 par le noindex volontaire.
+- Sur téléphone et tablette, la maquette 3D affiche une image fixe jusqu'au premier toucher. Sans ce réglage, l'accueil mobile tombait à 68.
+- Hors périmètre de la phase 4 : comparateurs thermiques du CES, microsite CES, nouvelles actualités et photos, pages sectorielles.
