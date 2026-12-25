@@ -67,3 +67,10 @@ Consultées en vue publique, sans connexion, le 25/12/2026. Les dates sont dédu
 Non consultés : la page LinkedIn [PE4A](https://www.linkedin.com/company/pe4a) et les publications des partenaires (UPJV, Gazelec, Business France), à vérifier pour d'éventuelles photos du laboratoire ou du lancement du 13/10/2025.
 
 Photos publiées sur le site : les six photos fournies avec le microsite CES (inventaire et statut dans ASSETS.md). Aucune photo LinkedIn n'est publiée.
+
+
+## Phase 4 : contenus à faire relire (25/12/2026)
+
+- Maquette 3D de l'accueil : textes des six points d'intérêt et des trois scénarios (`src/content/twin3d.ts`). Mention « Émulation de réseau basse tension sur la Banque de l’énergie® » reprise des sources déjà validées.
+- Coupe d'hôpital PE4A® Healthcare : fiches des 13 espaces (`src/content/cutaway.ts`). Niveaux qualitatifs d'un hôpital type, à faire valider par l'équipe scientifique.
+- Curseur horaire FlexinGrid® : horaires des usages flexibles purement illustratifs.

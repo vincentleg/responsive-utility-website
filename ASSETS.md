@@ -102,3 +102,12 @@ Manrope, Inter (SIL Open Font License) et IBM Plex Mono (OFL), auto-hébergées 
 - Restent communes à toutes les pages CES, par construction : la photo de l'équipe dans le bloc « Science » de l'accueil et de Science & équipe, et la photo de démonstration dans le bloc Heat Check présent en bas de chaque page CES.
 - Textes alternatifs neutralisés là où l'identité des personnes ou le lieu ne sont pas établis (« deux personnes », « une équipe de recherche », sans mention de l'UPJV ni d'un hôpital).
 - Aucune photo n'illustre un événement auquel elle ne correspond pas sans le dire : l'actualité CES 2027 et l'actualité du lancement de PE4A portent une légende qui précise que la photo n'a pas été prise lors de l'événement.
+
+## Phase 4 (25/12/2026) : visuels originaux
+
+| Fichier | Nature | Usage | Statut |
+| --- | --- | --- | --- |
+| `public/twin/{normal,heat,grid}-{800,1200,1600}.webp` | Rendus de la maquette 3D procédurale du site (`src/scripts/twin3d.ts`), générés par `scripts/twin-posters.mjs` | Premier affichage et solution de repli du hero d'accueil | Création originale, illustrative, sans données réelles ; mention affichée sur la maquette |
+| Coupe d'hôpital (`HospitalCutaway.astro`) | SVG dessiné au build | Page PE4A® Healthcare | Création originale, hôpital type, niveaux qualitatifs |
+
+Aucune photographie, aucun modèle 3D et aucune texture tiers n'ont été ajoutés en phase 4.

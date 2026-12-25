@@ -112,3 +112,10 @@ Sur le build servi en local (ou un site déployé via `QA_BASE`), le script : v�
 ### Ancres et défilement
 
 `src/scripts/main.ts` gère les liens `#ancre` : saut immédiat (sans animation) au chargement d'une URL avec ancre, puis recalage après le chargement des polices et des images ; défilement doux pour les clics dans la même page (désactivé si l'utilisateur demande moins d'animations) ; position calculée sur le titre de la section et la hauteur réelle de l'en-tête (`--scroll-offset`).
+
+## Expériences interactives (phase 4)
+
+- `src/components/EnergyTwin3D.astro` et `src/scripts/twin3d.ts` : maquette 3D de l'accueil (Three.js, chargée après le chargement de la page et seulement à l'écran). Contenus dans `src/content/twin3d.ts`.
+- Après toute modification de la scène, régénérer les images fixes et les positions des points d'intérêt : servir le build sur :4321, puis `node scripts/twin-posters.mjs`. Reporter les positions affichées dans la constante `ANCHORS` d'`EnergyTwin3D.astro`.
+- `src/components/offers/HospitalCutaway.astro` : coupe d'hôpital, contenus dans `src/content/cutaway.ts`.
+- `src/components/offers/FlexChart.astro` : graphique FlexinGrid® avec curseur horaire.
