@@ -32,6 +32,7 @@ Chaque déploiement est conservé. Dans le tableau de bord Vercel, « Instant Ro
 
 | Version | Déploiement | Code |
 | --- | --- | --- |
+| Consolidation finale (actuelle, 25/12/2026) | `responsive-utility-website-5th4r0csk-vincentleg.vercel.app` | commit `7b2b7b7` |
 | Phase 3, avant la consolidation finale | `responsive-utility-website-b9wxbh46n-vincentleg.vercel.app` | commit `99fa768` |
 | Phase 2 | `responsive-utility-website-nlrw59l8m-vincentleg.vercel.app` | tag `phase2-final` |
 

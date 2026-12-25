@@ -2,6 +2,18 @@
 
 Branche `phase-3-premium-optimization`, comparée à la fin de phase 2 (tag `phase2-final`, commit `1ddd4f7`). Les mesures « avant » sont prises sur un build du tag `phase2-final` servi en local, dans les mêmes conditions que les mesures « après ».
 
+
+## Consolidation finale de la navigation (25/12/2026)
+
+Bugs trouvés en simulant un vrai visiteur (tapotements, molette, clavier) et corrigés à la source :
+- Menu mobile et tablette : en haut de page, le panneau recouvrait le logo et le bouton Fermer. Après défilement, il ne s'affichait plus. Cause : le panneau était imbriqué dans le header, dont le `transform` et le `backdrop-filter` en faisaient le repère. Le panneau est sorti du header et placé sous son bord réel.
+- Header masqué pendant les défilements automatiques (ancres, retour arrière, chargement d'une URL avec ancre). Il laissait une bande vide au-dessus du titre. Il reste désormais visible.
+- Retour arrière sur WebKit : la position était restaurée trop bas. Le site la mémorise et la réapplique lui-même.
+- Menus déroulants : ouverture au survol réservée aux souris (sur tablette, un tap sur l'intitulé ouvre directement la page). Fermeture après un choix et au retour arrière.
+- Heat Check : le bouton Relancer n'ajoute plus d'entrée à l'historique, donc Précédent quitte bien la démo.
+
+Tests : `npm run test:nav`, section 6 ajoutée. Chromium : 3924 contrôles, 0 échec. Firefox : 3924 contrôles, 0 échec, mesuré juste avant le dernier correctif WebKit. WebKit : 2 échecs au dernier passage complet, sur le retour arrière, corrigés depuis. Le correctif est vérifié par le build, mais sans nouveau passage complet WebKit. Sur l'ancienne version en ligne, ces tests donnaient 482 échecs : ils détectent bien les bugs. Vérification en ligne : codes HTTP, noindex, menu et ancres (64 contrôles OK), retour depuis Heat Check à 1280 et 390 px.
+
 ## Contrôles
 
 | Contrôle | Résultat |
