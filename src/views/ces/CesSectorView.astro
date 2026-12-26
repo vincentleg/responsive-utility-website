@@ -64,7 +64,7 @@ const service = {
         <ul class="ces-hero__features" role="list" data-reveal style="--delay:0.7s">{s.features.map((f) => <li>{f}</li>)}</ul>
       </div>
       <div data-reveal style="--delay:0.3s">
-        <ThermalScan variant={scanOf[sector]} chips={s.chips} caption={c.common.illustrativeScan} labelBefore={fr ? 'Relevé' : 'Survey'} labelAfter={fr ? 'Thermique' : 'Thermal'} sliderLabel={fr ? 'Comparer le relevé et la vue thermique' : 'Compare the survey and thermal views'} />
+        <ThermalScan lang={lang} variant={scanOf[sector]} chips={s.chips} caption={c.common.illustrativeScan} labelBefore={fr ? 'Relevé' : 'Survey'} labelAfter={fr ? 'Thermique' : 'Thermal'} sliderLabel={fr ? 'Comparer le relevé et la vue thermique' : 'Compare the survey and thermal views'} />
       </div>
     </div>
   </section>
