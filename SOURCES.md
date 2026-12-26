@@ -122,3 +122,14 @@ Leurs sources primaires restent à joindre (voir `VALIDATION.md`) :
 | Publications LinkedIn de l'entreprise visibles sans connexion | Vérifié | Page entreprise consultée le 26/12/2026 : aucune publication nouvelle depuis l'annonce CES du 23/12/2026 |
 
 Mariannes du Climat, LabCom PE4A, unités de recherche, Pr Humberto Henao, Région Hauts-de-France (AAP EMILE) et FEDER, CES 2027 et VivaTech 2026 : sources inchangées, voir les tableaux ci-dessus.
+
+## Phase 6 (26/12/2026) : ressources éditoriales
+
+| Affirmation | Statut | Source |
+| --- | --- | --- |
+| Éco Énergie Tertiaire (décret du 23/07/2019) : −40 % en 2030, −50 % en 2040, −60 % en 2050 par rapport à une année de référence, ou valeur absolue ; déclaration annuelle sur OPERAT | Vérifié | [Ministère, Éco Énergie Tertiaire](https://www.ecologie.gouv.fr/politiques-publiques/eco-energie-tertiaire-eet) |
+| Décret BACS : bâtiments existants > 290 kW au 1er janvier 2025 ; > 70 kW reporté au 1er janvier 2030 (décret du 26/12/2025) | Vérifié | [Guide BACS janvier 2026](https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/guide_bacs_janvier_2026.pdf), [Banque des Territoires](https://www.banquedesterritoires.fr/batiments-tertiaires-le-calendrier-de-mise-en-oeuvre-des-systemes-dautomatisation-et-de-controle). Des sites anciens citent encore 2027 |
+| 85 à 95 % des bâtiments actuels de l'UE encore debout en 2050 | Vérifié | [Commission européenne, Renovation Wave](https://energy.ec.europa.eu/topics/energy-efficiency/energy-performance-buildings/renovation-wave_en) (COM(2020) 662) |
+| TRACC, ECOSTRESS, VERTPOM | Vérifié | Sources déjà listées ci-dessus, reprises dans les ressources |
+
+Les quatre ressources sont signées « Responsive Utility » (aucune attribution personnelle) et datées du 26/12/2026. Elles ne contiennent aucun chiffre de performance de l'entreprise.

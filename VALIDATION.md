@@ -83,3 +83,11 @@ Photos publiées sur le site : les six photos fournies avec le microsite CES (in
 - **Établissement de Saint-Ouen-sur-Seine** (ouvert le 18/11/2024) : rôle à préciser si l'on souhaite le mentionner ailleurs que dans les mentions légales.
 - **Fiche Entrepreneurs pour la planète** : elle décrit encore l'entreprise au stade « idée ». Mise à jour à demander à l'association.
 - **CTA des offres** : PE4A® Healthcare et FlexinGrid® mènent désormais au formulaire de contact permanent (sujet présélectionné), et non au questionnaire CES. Choix à confirmer après le salon.
+
+## Phase 6 (26/12/2026)
+
+- **Ressources éditoriales** : relecture par Flavie des quatre articles (jumeau numérique énergétique, risques thermiques des hôpitaux, flexibilité, décret tertiaire et BACS). Ils sont signés « Responsive Utility », sans nom de personne. Une signature nominative suppose l'accord de la personne concernée.
+- **Scénario illustratif de la coupe d'hôpital** (canicule, perte du froid, coupure, secours) : qualitatif, cohérent avec la brochure PE4A® Healthcare ; formulation à valider.
+- **Comparateur thermique CES** : les points numérotés reprennent les libellés existants du microsite ; les zones marquées « vulnérables » sont illustratives.
+- **Chaîne technologique** (Recherche & Innovation) : huit étapes décrites en termes généraux, sans interface produit ; à confirmer par l'équipe scientifique.
+- **Non réalisé faute d'accès** : traduction française et version hors ligne de Heat Check (dépôt source non accessible), vérification du QR code intégré à l'application originale.
