@@ -115,3 +115,9 @@ Vercel répond 308 pour les redirections permanentes ; Google les traite comme d
 ## 5. Après le CES
 
 Dans `src/config/site.ts`, passer `CES.mode` à `'past'` : le bandeau institutionnel disparaît, le microsite passe en archive (plus de rendez-vous ni de lien Heat Check). `'off'` retire en plus toute mention CES du site institutionnel ; les pages `/ces/` restent en ligne comme archive non liée. Ajouter ensuite une actualité dans `src/content/fr.ts` et `en.ts`.
+
+## Phase 5 (26/12/2026)
+
+- Prévisualisation distincte : `https://responsive-utility-website-gwe3qxauw-vincentleg.vercel.app` (branche `phase-5-final-excellence`). Elle est protégée par la connexion Vercel, comme toutes les prévisualisations du projet.
+- L'adresse principale `responsive-utility-website.vercel.app` sert toujours la phase 4 (déploiement `8arseg7c9`). Pour y passer la phase 5, après validation : `npx vercel promote responsive-utility-website-gwe3qxauw-vincentleg.vercel.app`.
+- Sauvegardes : tags `phase3-final` (`9e91f42`) et `phase4-final` (`87a2d5a`).
