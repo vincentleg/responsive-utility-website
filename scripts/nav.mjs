@@ -116,7 +116,7 @@ async function clickAndCheck(page, loc, expectPath, where) {
   // A link to the current page reloads it: wait for that navigation to finish too, or the next goto collides with it (WebKit).
   const samePage = new URL(page.url()).pathname === expectPath.split('#')[0];
   const nav = samePage ? page.waitForEvent('load', { timeout: 15000 }).catch(() => {}) : Promise.resolve();
-  await Promise.all([page.waitForURL((u) => u.pathname + u.search === expectPath.split('#')[0] || u.href.includes(expectPath), { timeout: 15000 }).catch(() => {}), loc.click()]);
+  await Promise.all([page.waitForURL((u) => u.pathname + u.search === expectPath.split('#')[0] && (!expectPath.includes('#') || u.hash === '#' + expectPath.split('#')[1]), { timeout: 15000 }).catch(() => {}), loc.click()]);
   if (samePage && !expectPath.includes('#')) await nav;
   await page.waitForLoadState('load');
   const u = new URL(page.url());
@@ -332,7 +332,7 @@ for (const [w, h] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1180, 8
   }
   await page.waitForLoadState('load'); await page.waitForTimeout(300);
   ok(page.url().endsWith('/fr/recherche-innovation/') && errs.length === 0, `rapid header navigation ended on ${page.url()} with ${errs.length} JS errors`);
-  for (let i = 0; i < 4; i++) await page.goBack({ waitUntil: 'commit' });
+  for (let i = 0; i < 4; i++) { await page.goBack({ waitUntil: 'commit' }).catch(() => {}); await page.waitForLoadState('load'); }
   await page.waitForLoadState('load');
   ok(new URL(page.url()).pathname === '/fr/solutions/', `rapid back navigation ended on ${page.url()}`);
   await dctx.close();
