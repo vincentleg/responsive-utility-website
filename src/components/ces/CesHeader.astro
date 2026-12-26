@@ -19,19 +19,20 @@ const links: { key: RouteKey; label: string }[] = [
 ];
 const archived = CES.mode === 'past';
 ---
-<div class="ces-bar" role="region" aria-label="CES 2027">
+<div class="ces-bar" role="region" aria-label={c.nav.signature}>
   <div class="container ces-bar__inner">
+    <p class="ces-bar__sig"><span class="ces-bar__chip mono">CES 2027</span><span class="ces-bar__label">{c.nav.signature}</span></p>
     <p class="ces-bar__facts mono">
-      {c.eventBar.map((item, i) => <span class:list={['ces-bar__item', { 'ces-bar__item--opt': i === 1 || i === 4 }]}>{item}</span>)}
+      {c.eventBar.slice(1).map((item, i) => <span class:list={['ces-bar__item', { 'ces-bar__item--opt': i === 0 || i === 3 }]}>{item}</span>)}
     </p>
-    <a class="ces-bar__back" href={ROUTES.home[lang]}><Icon name="arrow" /><span>{c.nav.back}</span></a>
+    <a class="ces-bar__back" href={ROUTES.home[lang]}><Icon name="arrow" /><span class="ces-bar__back-l">{c.nav.back}</span><span class="ces-bar__back-s" aria-hidden="true">{c.nav.backShort}</span></a>
   </div>
 </div>
-<header class="site-header ces-header" data-header>
+<header class="site-header ces-header" data-header data-header-keep>
   <div class="container site-header__inner">
     <a class="site-header__brand" href={ROUTES.ces[lang]} aria-label={`Responsive Utility, ${c.nav.home}`}>
       <Logo tone="light" />
-      <span class="ces-header__tag mono" aria-hidden="true">CES 2027</span>
+      <span class="ces-header__tag" aria-hidden="true"><span class="ces-header__tag-k mono">CES</span><span class="ces-header__tag-y">2027</span></span>
     </a>
     <nav class="site-nav" aria-label={c.nav.label}>
       <ul role="list" class="site-nav__list">
@@ -74,19 +75,38 @@ const archived = CES.mode === 'past';
     </nav>
   </div>
 <style>
-  .ces-bar { position: relative; z-index: 101; background: var(--navy-950); color: var(--steel-300); border-block-end: 1px solid var(--line-dark); }
-  .ces-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 38px; padding-block: 6px; }
-  .ces-bar__facts { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 0.64rem; line-height: 1.5; min-inline-size: 0; }
-  .ces-bar__item:first-child { color: var(--mint-400); }
-  .ces-bar__item + .ces-bar__item::before { content: '·'; margin-inline: 8px; opacity: 0.5; }
+  /* Event strip: sticky above the CES header, so the space and the way back stay visible after scrolling. */
+  .ces-bar {
+    position: sticky; inset-block-start: 0; z-index: 101; block-size: var(--ces-bar-h);
+    background: linear-gradient(90deg, #0b4d55 0%, var(--navy-950) 55%); color: var(--steel-300);
+    border-block-end: 1px solid color-mix(in srgb, var(--mint-400) 35%, transparent);
+  }
+  .ces-bar__inner { display: flex; align-items: center; gap: 16px; block-size: 100%; }
+  .ces-bar__sig { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+  .ces-bar__chip { padding: 3px 8px; background: var(--mint-400); color: var(--navy-950); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; }
+  .ces-bar__label { font-size: 0.82rem; font-weight: 600; color: var(--white); white-space: nowrap; }
+  .ces-bar__facts { display: none; flex-wrap: nowrap; overflow: hidden; min-inline-size: 0; font-size: 0.64rem; line-height: 1.5; white-space: nowrap; }
+  .ces-bar__item + .ces-bar__item::before { content: '·'; margin-inline: 8px; color: var(--steel-400); }
   .ces-bar__item--opt { display: none; }
-  .ces-bar__back { display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: 0.8rem; color: var(--off-white); text-decoration: none; min-block-size: 32px; }
-  .ces-bar__back :global(svg) { inline-size: 14px; block-size: 14px; transform: scaleX(-1); transition: transform 0.3s var(--ease-out); }
-  .ces-bar__back:hover :global(svg) { transform: scaleX(-1) translateX(3px); }
-  .ces-bar__back:hover span { text-decoration: underline; text-underline-offset: 3px; }
-  .ces-header__tag { margin-inline-start: 12px; padding: 3px 7px; border: 1px solid var(--line-dark-strong); color: var(--mint-300); font-size: 0.6rem; align-self: center; white-space: nowrap; }
+  .ces-bar__back {
+    margin-inline-start: auto; flex: none; display: inline-flex; align-items: center; gap: 8px;
+    min-block-size: 32px; padding: 4px 12px; border: 1px solid color-mix(in srgb, var(--off-white) 45%, transparent);
+    color: var(--white); font-size: 0.8rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .ces-bar__back:hover, .ces-bar__back:focus-visible { background: var(--off-white); color: var(--navy-950); border-color: var(--off-white); }
+  .ces-bar__back :global(svg) { inline-size: 14px; block-size: 14px; transform: scaleX(-1); }
+  .ces-bar__back-s { display: none; }
+  /* CES header: never hidden on scroll (see data-header-keep), sits just below the strip. */
+  .ces-header { inset-block-start: var(--ces-bar-h); }
+  .ces-header__tag { display: inline-flex; align-items: stretch; margin-inline-start: 14px; align-self: center; border: 1px solid var(--mint-400); white-space: nowrap; line-height: 1; }
+  .ces-header__tag-k { padding: 6px 7px; background: var(--mint-400); color: var(--navy-950); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; }
+  .ces-header__tag-y { padding: 6px 8px; color: var(--mint-300); font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; letter-spacing: 0.02em; }
   .ces-header__hc { display: none; min-block-size: 42px; padding: 0.6rem 1rem; font-size: 0.88rem; }
-  @media (max-width: 479px) { .ces-header__tag { display: none; } .ces-bar__back span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } }
-  @media (min-width: 900px) { .ces-bar__item--opt { display: inline; } }
+  @media (max-width: 559px) { .ces-bar__back-l { display: none; } .ces-bar__back-s { display: inline; } }
+  @media (max-width: 559px) { .ces-bar__label { display: none; } }
+  @media (max-width: 419px) { .ces-header :global(.lang-switch) { display: none; } .ces-header__tag { margin-inline-start: 10px; } }
+  @media (min-width: 900px) { .ces-bar__facts { display: flex; } }
+  @media (min-width: 1280px) { .ces-bar__item--opt { display: inline; } }
   @media (min-width: 1200px) { .ces-header__hc { display: inline-flex; } }
 </style>

@@ -72,7 +72,11 @@
   .subnav__h { font-size: 0.8rem; color: var(--steel-400); }
   .mobile-menu__sub { margin-block: -6px 6px; padding-inline-start: 14px; border-inline-start: 1px solid var(--line-dark); }
   .mobile-menu__list .mobile-menu__sub a { padding-block: 9px; border: 0; font-family: var(--font-body); font-size: 1rem; font-weight: 500; color: var(--steel-300); }
-  .site-nav__ces { color: var(--mint-300); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; }
+  /* Access to the temporary CES space: a bordered chip, distinct from the permanent menu entries. */
+  .site-nav__ces { color: var(--mint-300); font-size: 0.82rem; font-weight: 600; padding: 7px 12px; border: 1px solid color-mix(in srgb, var(--mint-400) 55%, transparent); white-space: nowrap; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  .site-nav__ces::after { display: none; }
+  .site-nav__ces:hover, .site-nav__ces:focus-visible, .site-nav__ces[aria-current='page'] { background: var(--mint-400); color: var(--navy-950); border-color: var(--mint-400); }
+  .site-nav__ces:hover .pulse, .site-nav__ces:focus-visible .pulse { background: var(--navy-950); }
   .pulse { position: relative; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--mint-400); }
   .pulse::after {
     content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--mint-400);

@@ -82,7 +82,7 @@ export const en: Content = {
       sub: 'Two stress tests to decide before investing: PE4A® Healthcare for hospitals, FlexinGrid® for flexibility and grid capacity.',
       primary: 'Explore our solutions',
       secondary: 'Contact us',
-      secondaryCes: 'Meet us at CES 2027',
+      secondaryCes: 'CES 2027 Experience',
       imageAlt: 'Glass facade of an office building lit up at night, floors visible through the windows',
       overlay: [
         { label: 'Facade', value: 'solar gains' },
@@ -100,7 +100,7 @@ export const en: Content = {
         { k: 'Venue', v: 'Venetian Expo, Eureka Park' },
         { k: 'Pavilion', v: 'French Pavilion, island 60400' },
       ],
-      cta: 'Explore our CES 2027 pages',
+      cta: 'Enter the CES 2027 Experience',
       pastTitle: 'Looking back at CES 2027.',
       pastText:
         'From January 6 to 9, 2027, Responsive Utility presented its approach to hospital resilience and the FlexinGrid® project in Las Vegas.',

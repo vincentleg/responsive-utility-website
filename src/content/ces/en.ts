@@ -24,8 +24,10 @@ export const cesEn = {
     press: 'Press kit',
     heatCheck: 'Heat Check',
     talk: 'Talk to us',
-    back: 'Main website',
-    backLong: 'Back to responsiveutility.com',
+    back: 'Back to corporate website',
+    backShort: 'Corporate site',
+    backLong: 'Back to the corporate website, responsiveutility.com',
+    signature: 'CES 2027 Experience',
     menu: 'Menu',
     close: 'Close',
     langSwitch: 'Version française',
@@ -67,6 +69,8 @@ export const cesEn = {
   },
 
   hero: {
+    event: 'Responsive Utility at CES 2027',
+    dateline: 'Las Vegas · January 6–9, 2027 · Eureka Park',
     title: ['Predict energy risks.', 'Protect what matters.'],
     eyebrow: 'Energy and thermal stress tests for critical buildings',
     lead: 'We combine predictive AI and physics-based digital twins to show how extreme heat and power disruptions could affect hospitals, public buildings and industrial sites, and which investments reduce the risk first.',

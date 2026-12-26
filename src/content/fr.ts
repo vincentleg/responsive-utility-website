@@ -80,7 +80,7 @@ export const fr = {
       sub: 'Deux stress tests pour décider avant d’investir : PE4A® Healthcare pour les hôpitaux, FlexinGrid® pour la flexibilité et la capacité.',
       primary: 'Découvrir nos solutions',
       secondary: 'Nous contacter',
-      secondaryCes: 'Nous rencontrer au CES 2027',
+      secondaryCes: 'Espace CES 2027',
       imageAlt: 'Façade vitrée d’un bâtiment tertiaire éclairée de nuit, étages visibles à travers les vitres',
       overlay: [
         { label: 'Façade', value: 'apports thermiques' },
@@ -98,7 +98,7 @@ export const fr = {
         { k: 'Lieu', v: 'Venetian Expo, Eureka Park' },
         { k: 'Pavillon', v: 'Pavillon France, îlot 60400' },
       ],
-      cta: 'Découvrir nos pages CES 2027',
+      cta: 'Entrer dans l’espace CES 2027',
       pastTitle: 'Retour sur le CES 2027.',
       pastText:
         'Du 6 au 9 janvier 2027, Responsive Utility a présenté à Las Vegas son approche de la résilience des hôpitaux et le projet FlexinGrid®.',
@@ -783,7 +783,7 @@ export const fr = {
         imageCaption: 'Présentation de Heat Check avant le salon, et non au CES. Photo : Responsive Utility.',
         sources: [{ label: 'Annonce de Responsive Utility sur LinkedIn, 23 décembre 2026', href: 'https://www.linkedin.com/posts/responsive-utility_ces2027-energyresilience-deeptech-activity-7541490936263106560-51o_' }, { label: 'Liste officielle des exposants du CES 2027', href: 'https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-list.cfm' }],
         link: 'ces',
-        linkLabel: 'Découvrir nos pages CES 2027',
+        linkLabel: 'Entrer dans l’espace CES 2027',
       },
       {
         id: 'vivatech-2026',

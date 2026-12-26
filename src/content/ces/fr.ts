@@ -26,8 +26,10 @@ export const cesFr: CesContent = {
     press: 'Presse',
     heatCheck: 'Heat Check',
     talk: 'Contact',
-    back: 'Site principal',
-    backLong: 'Retour sur responsiveutility.com',
+    back: 'Retour au site principal',
+    backShort: 'Site principal',
+    backLong: 'Retour au site principal responsiveutility.com',
+    signature: 'Espace CES 2027',
     menu: 'Menu',
     close: 'Fermer',
     langSwitch: 'English version',
@@ -69,6 +71,8 @@ export const cesFr: CesContent = {
   },
 
   hero: {
+    event: 'Responsive Utility au CES 2027',
+    dateline: 'Las Vegas · 6–9 janvier 2027 · Eureka Park',
     title: ['Anticipez les risques énergétiques.', 'Protégez l’essentiel.'],
     eyebrow: 'Stress tests énergétiques et thermiques des bâtiments critiques',
     lead: 'Nous associons IA prédictive et jumeaux numériques fondés sur la physique pour montrer comment la chaleur extrême et les coupures d’électricité pourraient affecter hôpitaux, bâtiments publics et sites industriels, et quels investissements réduisent le risque en priorité.',

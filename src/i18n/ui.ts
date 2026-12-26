@@ -15,7 +15,7 @@ export const UI = {
       about: 'Entreprise',
       news: 'Actualités',
       contact: 'Contact',
-      ces: 'CES 2027',
+      ces: 'Espace CES 2027',
     },
     menu: 'Menu',
     close: 'Fermer',
@@ -42,7 +42,7 @@ export const UI = {
     cesBanner: {
       label: 'CES 2027',
       text: 'Las Vegas, 6–9 janvier · Eureka Park, Pavillon France',
-      link: 'Nous rencontrer',
+      link: 'Espace CES 2027',
     },
     footer: {
       about:
@@ -126,7 +126,7 @@ export const UI = {
       about: 'Company',
       news: 'News',
       contact: 'Contact',
-      ces: 'CES 2027',
+      ces: 'CES 2027 Experience',
     },
     menu: 'Menu',
     close: 'Close',
@@ -153,7 +153,7 @@ export const UI = {
     cesBanner: {
       label: 'CES 2027',
       text: 'Las Vegas, January 6–9 · Eureka Park, French Pavilion',
-      link: 'Meet us',
+      link: 'CES 2027 Experience',
     },
     footer: {
       about:

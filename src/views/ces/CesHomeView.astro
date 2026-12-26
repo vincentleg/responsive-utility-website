@@ -45,14 +45,16 @@ const event = {
   <section class="ces-hero on-dark" data-hero>
     <div class="container ces-hero__grid">
       <div>
-        <p class="eyebrow" data-reveal style="--delay:0.1s">{c.hero.eyebrow}</p>
-        <h1 data-split aria-label={c.hero.title.join(' ')}>
+        <h1 data-split aria-label={`${c.hero.event}. ${c.hero.title.join(' ')}`}>
+          <span class="ces-hero__event" aria-hidden="true">{c.hero.event}</span>
+          <span class="ces-hero__dateline mono" aria-hidden="true">{c.hero.dateline}</span>
           {c.hero.title.map((line, li) => (
             <span class:list={['hero-line', { 'accent-line': li === 1 }]} aria-hidden="true">
               {line.split(' ').map((w, i) => <Fragment><span class="split-line"><span style={`--d:${li * 4 + i}`}>{w}</span></span>{' '}</Fragment>)}
             </span>
           ))}
         </h1>
+        <p class="eyebrow ces-hero__eyebrow" data-reveal>{c.hero.eyebrow}</p>
         <p class="lead" data-reveal>{c.hero.lead}</p>
         <div class="btn-row" data-reveal style="--delay:0.65s">
           <a class="btn btn--mint" href={`${ROUTES.cesContact[lang]}#assessment`}>{c.common.ctaAssess}<Icon name="arrow" /></a>
