@@ -1,5 +1,25 @@
 # Rapport de tests, v3 : phase 3, optimisation (24 décembre 2026)
 
+## Phase 6 (26/12/2026) : expérience scientifique
+
+Contrôles ciblés, sur build local servi sans compression :
+- `astro check` : 0 erreur, 0 avertissement. Lint de contenu : OK. Build : 52 pages HTML.
+- Navigation (`scripts/nav.mjs`, 52 pages, 165 liens internes) : Chromium 4427 contrôles, 0 échec ; WebKit 4427 contrôles, 0 échec.
+- Contrôle visuel desktop (1280 à 1440) et mobile (390) : comparateur thermique (quatre variantes, trois comparaisons), maquette 3D (images fixes régénérées), scénario de la coupe d'hôpital, graphique FlexinGrid, chaîne technologique, page Secteurs, ressources. Aucune erreur JavaScript, aucun débordement horizontal.
+- Correctif d'accessibilité : sur mobile, le bouton « Retour au site principal » du bandeau CES n'avait plus de nom accessible, et le nom du logo CES ne reprenait pas son texte visible. Les deux défauts sont corrigés (accessibilité 97 → 100).
+
+Lighthouse local (mobile / desktop ; SEO limité à 69 par le noindex volontaire de la prévisualisation) :
+
+| Page | Perf. mobile | Perf. desktop | Accessibilité | Bonnes pratiques | LCP mobile | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| /fr/ | 90 | 100 | 100 | 100 | 3,1 s | 0 |
+| /ces/ | 97 | 100 | 100 | 100 | 2,1 s | 0 |
+| /ces/fr/health/ | 96 | n. m. | 100 | 100 | 2,3 s | 0 |
+| /fr/solutions/pe4a-healthcare/ | 95 | 100 | 100 | 100 | 2,4 s | 0 |
+| /en/research-innovation/ | 95 | 100 | 100 | 100 | 2,6 s | 0 |
+
+Le serveur local ne compresse pas les fichiers : en phase 5, /fr/ mesurait 91 en local et 99 en ligne. Il s'agit de mesures de laboratoire et non de données réelles d'utilisateurs. Non testés : Firefox, appareils physiques.
+
 Branche `phase-3-premium-optimization`, comparée à la fin de phase 2 (tag `phase2-final`, commit `1ddd4f7`). Les mesures « avant » sont prises sur un build du tag `phase2-final` servi en local, dans les mêmes conditions que les mesures « après ».
 
 
