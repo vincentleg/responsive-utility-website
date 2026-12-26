@@ -121,3 +121,10 @@ Dans `src/config/site.ts`, passer `CES.mode` à `'past'` : le bandeau institutio
 - Prévisualisation distincte : `https://responsive-utility-website-gwe3qxauw-vincentleg.vercel.app` (branche `phase-5-final-excellence`). Elle est protégée par la connexion Vercel, comme toutes les prévisualisations du projet.
 - L'adresse principale `responsive-utility-website.vercel.app` sert toujours la phase 4 (déploiement `8arseg7c9`). Pour y passer la phase 5, après validation : `npx vercel promote responsive-utility-website-gwe3qxauw-vincentleg.vercel.app`.
 - Sauvegardes : tags `phase3-final` (`9e91f42`) et `phase4-final` (`87a2d5a`).
+
+## Phase 6 (26/12/2026)
+
+- Sauvegarde : tag `phase5-final` (= `20846e4`, version en ligne avant la phase 6, déploiement `responsive-utility-website-fmzh4w9v4-vincentleg.vercel.app`).
+- Branche : `phase-6-ultimate-scientific-experience`, fusionnée dans `main` après vérifications.
+- Retour arrière immédiat : `npx vercel rollback responsive-utility-website-fmzh4w9v4-vincentleg.vercel.app` (réaffecte l'adresse principale à la version précédente sans rebuild). Retour du code : `git revert -m 1 <commit de fusion>` ou redéploiement du tag `phase5-final`.
+- Nouvelles URL : `/fr/actualites/ressources/*` et `/en/news/resources/*` (sitemap et hreflang automatiques). Le noindex de la prévisualisation est inchangé.

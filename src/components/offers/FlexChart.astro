@@ -12,7 +12,11 @@ const y = (v: number) => T + (1 - v) * (H - T - B);
 const g = (h: number, mu: number, s: number) => Math.exp(-((h - mu) ** 2) / (2 * s * s));
 const solar = Array.from({ length: n }, (_, i) => { const h = i / 2; return h < 6.5 || h > 20 ? 0 : 0.82 * g(h, 13, 2.6); });
 const initial = Array.from({ length: n }, (_, i) => { const h = i / 2; return 0.2 + 0.12 * g(h, 8, 1.5) + 0.14 * g(h, 13, 3) + 0.46 * g(h, 18.2, 1.6); });
-const shifted = initial.map((v, i) => { const h = i / 2; return v - 0.28 * g(h, 18.2, 1.5) + 0.24 * g(h, 13, 2.1); });
+// Energy is conserved: the area removed in the evening (0.28 x 1.5) equals the area added at midday (0.24 x 1.75).
+const shifted = initial.map((v, i) => { const h = i / 2; return v - 0.28 * g(h, 18.2, 1.5) + 0.24 * g(h, 13, 1.75); });
+const CAP = 0.6;
+const under = (arr: number[]) => `M${x(0)},${y(0)} L${pts(arr).split(' ').join(' L')} L${x(n - 1)},${y(0)} Z`;
+const hx = (h: number) => L + (h / 24) * (W - L - R);
 const pts = (arr: number[]) => arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
 const area = `M${x(0)},${y(0)} L${pts(solar).split(' ').join(' L')} L${x(n - 1)},${y(0)} Z`;
 const peakIdx = (arr: number[]) => arr.reduce((m, v, i) => (v > arr[m] ? i : m), 0);
@@ -29,6 +33,11 @@ const TX = {
   import: fr ? 'appel au réseau' : 'drawing from the grid',
   surplus: fr ? 'surplus local' : 'local surplus',
   even: fr ? 'à l’équilibre' : 'balanced',
+  cap: fr ? 'Capacité de raccordement' : 'Grid connection capacity',
+  over: fr ? 'Dépassement' : 'Exceedance',
+  avoid: fr ? 'Pic à écrêter' : 'Peak to shave',
+  fav: fr ? 'Heures favorables' : 'Favourable hours',
+  units: fr ? 'Puissance relative, sans unité. Courbes synthétiques : l’énergie déplacée est conservée, la surface retirée le soir est égale à la surface ajoutée en milieu de journée.' : 'Relative power, no units. Synthetic curves: shifted energy is conserved, the area removed in the evening equals the area added at midday.',
   loadsTitle: fr ? 'Usages flexibles à cette heure' : 'Flexible loads at this hour',
   loads: fr ? ['Recharge des véhicules', 'Eau chaude sanitaire', 'Pompes à chaleur', 'Équipements industriels décalables', 'Batteries'] : ['Vehicle charging', 'Water heating', 'Heat pumps', 'Shiftable industrial equipment', 'Batteries'],
   st: fr ? { on: 'en marche', off: 'à l’arrêt', boost: 'en avance de phase', charge: 'en charge', discharge: 'restitue l’énergie', idle: 'en attente' } : { on: 'running', off: 'off', boost: 'running early', charge: 'charging', discharge: 'discharging', idle: 'idle' },
@@ -44,7 +53,15 @@ const fmtH = (half: number) => { const h = Math.floor(half / 2), m = half % 2 ? 
     {[0.25, 0.5, 0.75].map((v) => <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class="fc__grid" />)}
     <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} class="fc__axis" />
     {hours.map((h) => <text x={L + (h / 24) * (W - L - R)} y={H - 14} text-anchor="middle" class="fc__tick">{fmt(h)}</text>)}
+    <rect x={hx(11)} y={T} width={hx(15) - hx(11)} height={H - T - B} class="fc__band fc__band--fav" />
+    <rect x={hx(17)} y={T} width={hx(20) - hx(17)} height={H - T - B} class="fc__band fc__band--avoid" />
+    <text x={(hx(11) + hx(15)) / 2} y={T + 12} text-anchor="middle" class="fc__bandl fc__bandl--fav">{TX.fav}</text>
+    <text x={(hx(17) + hx(20)) / 2} y={T + 12} text-anchor="middle" class="fc__bandl fc__bandl--avoid">{TX.avoid}</text>
     <path d={area} class="fc__solar" />
+    <clipPath id={`fc-cap-${lang}`}><rect x={L} y="0" width={W - L - R} height={y(CAP)} /></clipPath>
+    <path d={under(initial)} class="fc__over" clip-path={`url(#fc-cap-${lang})`} data-fc-over />
+    <line x1={L} x2={W - R} y1={y(CAP)} y2={y(CAP)} class="fc__cap" />
+    <text x={L + 6} y={y(CAP) - 6} class="fc__capl">{TX.cap}</text>
     <polyline points={pts(initial)} class="fc__ghost" data-fc-ghost />
     <polyline points={pts(initial)} class="fc__demand" data-fc-line />
     <g class="fc__cursor" data-fc-cursor transform={`translate(${x(36)} 0)`}>
@@ -74,8 +91,10 @@ const fmtH = (half: number) => { const h = Math.floor(half / 2), m = half % 2 ? 
   <ul class="fc__legend" role="list">
     <li><span class="sw sw--solar" aria-hidden="true"></span>{c.production}</li>
     <li><span class="sw sw--demand" aria-hidden="true"></span><span data-fc-legend>{c.initial}</span></li>
+    <li><span class="sw sw--cap" aria-hidden="true"></span>{TX.cap}</li>
+    <li><span class="sw sw--over" aria-hidden="true"></span>{TX.over}</li>
   </ul>
-  <figcaption class="fc__note">{c.note}</figcaption>
+  <figcaption class="fc__note">{c.note} {TX.units}</figcaption>
 </figure>
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,12 +107,15 @@ const fmtH = (half: number) => { const h = Math.floor(half / 2), m = half % 2 ? 
     const ghost = fig.querySelector<SVGPolylineElement>('[data-fc-ghost]')!;
     const peak = fig.querySelector<SVGGElement>('[data-fc-peak]')!;
     const legend = fig.querySelector<HTMLElement>('[data-fc-legend]')!;
+    const over = fig.querySelector<SVGPathElement>('[data-fc-over]')!;
     const btns = [...fig.querySelectorAll<HTMLButtonElement>('[data-mode]')];
     const x = (i: number) => L + (i / (n - 1)) * (W - L - R);
     const y = (v: number) => T + (1 - v) * (H - T - B);
     let k = 0, raf = 0;
     const draw = (t: number) => {
-      line.setAttribute('points', A.map((a, i) => `${x(i).toFixed(1)},${y(a + (Bv[i] - a) * t).toFixed(1)}`).join(' '));
+      const P = A.map((a, i) => `${x(i).toFixed(1)},${y(a + (Bv[i] - a) * t).toFixed(1)}`);
+      line.setAttribute('points', P.join(' '));
+      over.setAttribute('d', `M${x(0)},${y(0)} L${P.join(' L')} L${x(n - 1)},${y(0)} Z`);
       const px = peaks[0][0] + (peaks[1][0] - peaks[0][0]) * t, py = peaks[0][1] + (peaks[1][1] - peaks[0][1]) * t;
       peak.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)})`);
     };
@@ -168,6 +190,15 @@ const fmtH = (half: number) => { const h = Math.floor(half / 2), m = half % 2 ? 
   .fc__tick { fill: var(--steel-400); font: 12px var(--font-mono); }
   .fc__solar { fill: rgba(244, 191, 79, 0.32); stroke: var(--amber-400); stroke-width: 2; }
   .fc__demand { fill: none; stroke: var(--mint-400); stroke-width: 3; stroke-linejoin: round; }
+  .fc__band--fav { fill: rgba(107, 221, 206, 0.07); }
+  .fc__band--avoid { fill: rgba(229, 83, 63, 0.08); }
+  .fc__bandl { font: 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+  .fc__bandl--fav { fill: var(--mint-300); } .fc__bandl--avoid { fill: #ff9a86; }
+  .fc__over { fill: rgba(229, 83, 63, 0.55); }
+  .fc__cap { stroke: #ff7a59; stroke-width: 2; stroke-dasharray: 8 5; }
+  .fc__capl { fill: #ff9a86; font: 12px var(--font-mono); }
+  .sw--cap { block-size: 0; border-block-start: 2px dashed #ff7a59; }
+  .sw--over { background: rgba(229, 83, 63, 0.55); }
   .fc__ghost { fill: none; stroke: var(--steel-400); stroke-width: 1.5; stroke-dasharray: 5 5; transition: opacity 0.5s; }
   .fc__peak circle { fill: var(--navy-950); stroke: var(--mint-400); stroke-width: 2.5; }
   .fc__peak text { fill: var(--mint-300); font: 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }

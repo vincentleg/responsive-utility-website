@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_URL } from '../config/site';
+import { ROUTES, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getContent } from '../content';
+import { resourceOf, RESOURCES, type ResKey } from '../content/resources';
+interface Props { lang: Lang; k: ResKey }
+const { lang, k } = Astro.props;
+const r = resourceOf(k);
+const C = getContent(lang);
+const ui = t(lang);
+const fr = lang === 'fr';
+const crumbs = [{ name: ui.nav.news, key: 'news' as const }, { name: r.title[lang], key: k }];
+const dateLabel = new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: r.title[lang],
+  description: r.summary[lang],
+  datePublished: r.date,
+  dateModified: r.date,
+  inLanguage: fr ? 'fr-FR' : 'en',
+  url: SITE_URL + ROUTES[k][lang],
+  mainEntityOfPage: SITE_URL + ROUTES[k][lang],
+  author: { '@id': `${SITE_URL}/#organization` },
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  citation: r.sources.map((s) => s.href),
+}];
+const others = RESOURCES.filter((x) => x.key !== k);
+---
+<Base lang={lang} routeKey={k} title={`${r.title[lang]} | Responsive Utility`} description={r.summary[lang]} breadcrumbs={crumbs} jsonLd={jsonLd}>
+  <PageHero lang={lang} eyebrow={`${fr ? 'Ressources' : 'Resources'} · ${r.category[lang]}`} title={r.title[lang]} lead={r.summary[lang]} crumbs={crumbs} seed={41} compact />
+  <article class="section section--white res">
+    <div class="container res__grid">
+      <div class="res__body">
+        <p class="res__meta mono"><time datetime={r.date}>{dateLabel}</time> · {fr ? 'Rédaction : Responsive Utility' : 'By Responsive Utility'}</p>
+        {r.sections.map((s) => (
+          <section>
+            <h2>{s.h[lang]}</h2>
+            {s.p[lang].map((p) => <p>{p}</p>)}
+          </section>
+        ))}
+      </div>
+      <aside class="res__side">
+        <div class="res__box">
+          <h2 class="res__k mono">{fr ? 'Sources' : 'Sources'}</h2>
+          <ul role="list">{r.sources.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}<span class="visually-hidden"> {fr ? '(nouvel onglet)' : '(new tab)'}</span></a></li>)}</ul>
+        </div>
+        <div class="res__box">
+          <h2 class="res__k mono">{fr ? 'Pour aller plus loin' : 'Go further'}</h2>
+          <ul role="list">{r.related.map((x) => <li><a class="link-arrow" href={ROUTES[x.key][lang]}>{x.label[lang]}<Icon name="arrow" /></a></li>)}</ul>
+        </div>
+        <div class="res__box">
+          <h2 class="res__k mono">{fr ? 'Autres ressources' : 'More resources'}</h2>
+          <ul role="list">{others.map((x) => <li><a href={ROUTES[x.key][lang]}>{x.title[lang]}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+  <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.contact} />
+</Base>
+<style>
+  .res__grid { display: grid; gap: clamp(32px, 4vw, 64px); }
+  .res__body { max-inline-size: 70ch; }
+  .res__body section + section { margin-block-start: clamp(28px, 3vw, 40px); }
+  .res__body h2 { font-size: var(--fs-h3); margin-block-end: 12px; }
+  .res__body p { color: var(--ink-soft); line-height: 1.7; }
+  .res__body p + p { margin-block-start: 14px; }
+  .res__meta { font-size: 0.78rem; color: var(--ink-soft); margin-block-end: 24px; }
+  .res__side { display: grid; gap: 20px; align-content: start; }
+  .res__box { padding: 20px; border: 1px solid var(--line-strong); border-inline-start: 3px solid var(--teal-600); }
+  .res__k { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-block-end: 10px; }
+  .res__box ul { display: grid; gap: 10px; font-size: 0.92rem; }
+  @media (min-width: 1000px) { .res__grid { grid-template-columns: minmax(0, 1fr) 340px; } .res__side { position: sticky; inset-block-start: calc(var(--scroll-offset, 96px) + 8px); } }
+</style>

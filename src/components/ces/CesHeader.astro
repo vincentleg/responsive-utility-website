@@ -25,14 +25,14 @@ const archived = CES.mode === 'past';
     <p class="ces-bar__facts mono">
       {c.eventBar.slice(1).map((item, i) => <span class:list={['ces-bar__item', { 'ces-bar__item--opt': i === 0 || i === 3 }]}>{item}</span>)}
     </p>
-    <a class="ces-bar__back" href={ROUTES.home[lang]}><Icon name="arrow" /><span class="ces-bar__back-l">{c.nav.back}</span><span class="ces-bar__back-s" aria-hidden="true">{c.nav.backShort}</span></a>
+    <a class="ces-bar__back" href={ROUTES.home[lang]}><Icon name="arrow" /><span class="ces-bar__back-l">{c.nav.back}</span><span class="ces-bar__back-s">{c.nav.backShort}</span></a>
   </div>
 </div>
 <header class="site-header ces-header" data-header data-header-keep>
   <div class="container site-header__inner">
-    <a class="site-header__brand" href={ROUTES.ces[lang]} aria-label={`Responsive Utility, ${c.nav.home}`}>
+    <a class="site-header__brand" href={ROUTES.ces[lang]}>
       <Logo tone="light" />
-      <span class="ces-header__tag" aria-hidden="true"><span class="ces-header__tag-k mono">CES</span><span class="ces-header__tag-y">2027</span></span>
+      <span class="ces-header__tag"><span class="ces-header__tag-k mono">CES</span> <span class="ces-header__tag-y">2027</span></span><span class="visually-hidden">, {lang === 'fr' ? 'accueil' : 'home'}</span>
     </a>
     <nav class="site-nav" aria-label={c.nav.label}>
       <ul role="list" class="site-nav__list">

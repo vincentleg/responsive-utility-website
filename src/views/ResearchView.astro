@@ -5,6 +5,7 @@ import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import SplitTitle from '../components/SplitTitle.astro';
+import TechChain from '../components/TechChain.astro';
 import { IMAGES } from '../lib/images';
 import { ROUTES, type Lang } from '../i18n/routes';
 import { t } from '../i18n/ui';
@@ -32,6 +33,8 @@ const crumbs = [{ name: ui.nav.research, key: 'research' as const }];
       </dl>
     </div>
   </section>
+
+  <TechChain lang={lang} />
 
   <!-- PE4A -->
   <section class="section section--tight section--white map" aria-labelledby="map-t">

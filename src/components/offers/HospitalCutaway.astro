@@ -32,7 +32,7 @@ const labelOf = (id: string, w: number) => (w < 260 && S[id].short ? S[id].short
 const data = Object.fromEntries(c.spaces.map((s) => [s.id, { label: s.label, issues: s.issues, vulns: s.vulns, params: s.params, links: s.links, decisions: s.decisions }]));
 const first = S.icu;
 ---
-<figure class="hcx" data-hcx data-view="arch" data-sel="icu" data-copy={JSON.stringify(data)} data-legends={JSON.stringify(Object.fromEntries(views.map((v) => [v, c.views[v].legend])))}>
+<figure class="hcx" data-hcx data-view="arch" data-sel="icu" data-scen="0" data-steps={JSON.stringify(c.scenario.steps.map((st) => st.text))} data-copy={JSON.stringify(data)} data-legends={JSON.stringify(Object.fromEntries(views.map((v) => [v, c.views[v].legend])))}>
   <div class="hcx__top">
     <div class="hcx__views" role="group" aria-label={c.viewsLabel}>
       {views.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-hcx-view={v}>{c.views[v].label}</button>)}
@@ -40,6 +40,15 @@ const first = S.icu;
     <label class="hcx__exp"><input type="checkbox" data-hcx-exp /> <span>{c.exploded}</span></label>
   </div>
   <p class="hcx__legend-text" aria-live="polite" data-hcx-legend>{c.views.arch.legend}</p>
+  <div class="hcx__scen" data-hcx-scen-bar>
+    <span class="hcx__scen-label mono">{c.scenario.label}</span>
+    <div class="hcx__steps" role="group" aria-label={c.scenario.label}>
+      {c.scenario.steps.map((st, i) => <button type="button" aria-pressed="false" data-hcx-step={i + 1}>{st.title}</button>)}
+    </div>
+    <button type="button" class="hcx__play" data-hcx-play data-play={c.scenario.play} data-pause={c.scenario.pause}>{c.scenario.play}</button>
+    <button type="button" class="hcx__exit" data-hcx-exit hidden>{c.scenario.exit}</button>
+    <p class="hcx__scen-text" aria-live="polite" data-hcx-scen-text hidden></p>
+  </div>
 
   <div class="hcx__grid">
     <div class="hcx__stage">
@@ -72,6 +81,8 @@ const first = S.icu;
           {L.slice(1, 5).map((l) => <path d={`M880 ${l.y + 20} H${X1}`} class="hcx__net hcx__net--cold hcx__net--thin" />)}
           <path d="M610 84 H902 V420" class="hcx__net hcx__net--air" />
           <path d="M560 540 H920 V120" class="hcx__net hcx__net--power" />
+          <g class="hcx__alert" transform="translate(235 40)"><circle r="13" /><text y="5" text-anchor="middle">!</text></g>
+          <g class="hcx__alert hcx__alert--grid" transform="translate(66 452)"><circle r="13" /><text y="5" text-anchor="middle">!</text></g>
           {L.slice(1, 5).map((l) => <path d={`M920 ${l.y + l.h - 16} H${X1}`} class="hcx__net hcx__net--power hcx__net--thin" />)}
         </g>
       </svg>
@@ -125,6 +136,31 @@ const first = S.icu;
       fig.querySelectorAll('[data-hcx-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       legend.textContent = legends[b.dataset.hcxView!];
     }));
+    // Illustrative scenario: four qualitative steps, step by step or played automatically.
+    const steps = JSON.parse(fig.dataset.steps!) as string[];
+    const stepBtns = [...fig.querySelectorAll<HTMLButtonElement>('[data-hcx-step]')];
+    const play = fig.querySelector<HTMLButtonElement>('[data-hcx-play]')!;
+    const exit = fig.querySelector<HTMLButtonElement>('[data-hcx-exit]')!;
+    const stext = fig.querySelector<HTMLElement>('[data-hcx-scen-text]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = 0;
+    const stopPlay = () => { clearInterval(timer); timer = 0; play.textContent = play.dataset.play!; };
+    function step(n: number) {
+      fig.dataset.scen = String(n);
+      stepBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hcxStep) === n)));
+      stext.hidden = exit.hidden = n === 0;
+      stext.textContent = n ? steps[n - 1] : '';
+    }
+    stepBtns.forEach((b) => b.addEventListener('click', () => { stopPlay(); step(Number(b.dataset.hcxStep)); }));
+    exit.addEventListener('click', () => { stopPlay(); step(0); });
+    play.addEventListener('click', () => {
+      if (timer) return stopPlay();
+      const cur = Number(fig.dataset.scen);
+      step(cur >= steps.length || cur === 0 ? 1 : cur + 1);
+      if (reduce) return;
+      play.textContent = play.dataset.pause!;
+      timer = window.setInterval(() => { const n = Number(fig.dataset.scen); if (n >= steps.length) stopPlay(); else step(n + 1); }, 3600);
+    });
     // On small screens the labels inside the drawing are hidden: the list of spaces is opened instead.
     if (window.matchMedia('(max-width: 640px)').matches) fig.querySelector<HTMLDetailsElement>('[data-hcx-all]')!.open = true;
     fig.querySelector<HTMLInputElement>('[data-hcx-exp]')!.addEventListener('change', (e) => fig.classList.toggle('is-exploded', (e.target as HTMLInputElement).checked));
@@ -232,4 +268,49 @@ const first = S.icu;
     .hcx__floor { display: none; }
     .hcx__views button { flex: 1 1 auto; padding-inline: 10px; font-size: 0.8rem; }
   }
+
+  /* illustrative scenario */
+  .hcx__scen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border: 1px solid var(--line-dark); background: rgba(255, 255, 255, 0.02); }
+  .hcx__scen-label { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-400); }
+  .hcx__steps { display: flex; flex-wrap: wrap; gap: 4px; }
+  .hcx__steps button, .hcx__play, .hcx__exit { min-block-size: 38px; padding: 4px 12px; border: 1px solid var(--line-dark-strong); font-size: 0.8rem; color: var(--steel-300); }
+  .hcx__steps button[aria-pressed='true'] { background: var(--amber-400); border-color: var(--amber-400); color: var(--navy-950); font-weight: 600; }
+  .hcx__play { border-color: var(--mint-400); color: var(--mint-300); font-weight: 600; }
+  .hcx__steps button:hover, .hcx__play:hover, .hcx__exit:hover { color: var(--white); }
+  .hcx__scen-text { flex-basis: 100%; font-size: 0.9rem; color: var(--off-white); }
+  .hcx__alert { opacity: 0; transition: opacity 0.4s; }
+  .hcx__alert circle { fill: #e5533f; stroke: #061824; stroke-width: 3; }
+  .hcx__alert text { font: 700 16px var(--font-body); fill: #fff; }
+  .hcx:not([data-scen='0']) .hcx__nets { opacity: 1; }
+  .hcx:not([data-scen='0']) .hcx__sun { opacity: 1; }
+  .hcx[data-scen='1'] [data-t='0'] rect { fill: #2f6f9f; }
+  .hcx[data-scen='1'] [data-t='1'] rect { fill: #f2b84b; }
+  .hcx[data-scen='1'] [data-t='2'] rect { fill: #e5533f; }
+  .hcx[data-scen='1'] [data-t='0'] text { fill: #e9efed; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) [data-v='0'] rect { fill: #3d6b7c; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) [data-v='0'] text { fill: #e9efed; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) [data-v='1'] rect { fill: #f2b84b; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) [data-v='2'] rect { fill: #e5533f; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) :is([data-sp='power'], [data-sp='gensets']) rect { fill: #3d6b7c; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) :is([data-sp='power'], [data-sp='gensets']) text { fill: #e9efed; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) [data-sp='chillers'] rect { fill: #e5533f; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) [data-v='2'] text, .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) [data-sp='chillers'] text { fill: #fff; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) .hcx__net--cold { stroke: #4a6470; animation: none !important; }
+  .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) .hcx__alert:not(.hcx__alert--grid) { opacity: 1; }
+  .hcx:is([data-scen='3'], [data-scen='4']) .hcx__alert--grid { opacity: 1; }
+  .hcx[data-scen='3'] .hcx__net--power { stroke: #4a6470; animation: none !important; }
+  .hcx[data-scen='3'] [data-sp='power'] rect { fill: #e5533f; }
+  .hcx[data-scen='3'] [data-sp='gensets'] rect { fill: #f2b84b; }
+  .hcx[data-scen='3'] :is([data-sp='power'], [data-sp='gensets']) text { fill: #0a2433; }
+  .hcx[data-scen='3'] .hcx__sp:not([data-sp='power']):not([data-sp='gensets']) { opacity: 0.55; }
+  .hcx[data-scen='4'] :is([data-sp='gensets'], [data-sp='power']) rect { fill: #6bddce; }
+  .hcx[data-scen='4'] :is([data-sp='gensets'], [data-sp='power']) text { fill: #0a2433; }
+  .hcx[data-scen='4'] [data-v='0']:not([data-sp='power']):not([data-sp='gensets']) { opacity: 0.5; }
+  .hcx[data-scen='4'] .hcx__net--power { stroke: #6bddce; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hcx[data-scen='4'] .hcx__net--power { animation: hcx-flow 1.1s linear infinite reverse; }
+    .hcx:is([data-scen='2'], [data-scen='3'], [data-scen='4']) :is([data-v='2'], [data-sp='chillers']) rect { animation: hcx-pulse 1.6s ease-in-out infinite; }
+  }
+  @keyframes hcx-pulse { 50% { opacity: 0.72; } }
+  @media (max-width: 640px) { .hcx__steps { display: grid; grid-template-columns: 1fr 1fr; inline-size: 100%; } .hcx__steps button { font-size: 0.74rem; } }
 </style>

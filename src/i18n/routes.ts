@@ -22,6 +22,11 @@ export const ROUTES = {
   },
   about: { fr: '/fr/a-propos/', en: '/en/about/' },
   news: { fr: '/fr/actualites/', en: '/en/news/' },
+  /* Expert resources, under News */
+  resTwin: { fr: '/fr/actualites/ressources/jumeau-numerique-energetique/', en: '/en/news/resources/energy-digital-twin/' },
+  resHospital: { fr: '/fr/actualites/ressources/risques-thermiques-hopitaux/', en: '/en/news/resources/hospital-thermal-risk/' },
+  resFlex: { fr: '/fr/actualites/ressources/flexibilite-energetique/', en: '/en/news/resources/energy-flexibility/' },
+  resRegulation: { fr: '/fr/actualites/ressources/decret-tertiaire-bacs/', en: '/en/news/resources/tertiary-bacs-decrees/' },
   pe4aHealthcare: { fr: '/fr/solutions/pe4a-healthcare/', en: '/en/solutions/pe4a-healthcare/' },
   flexingrid: { fr: '/fr/solutions/flexingrid/', en: '/en/solutions/flexingrid/' },
   /* CES 2027 microsite: own layout and menu, same URLs as the team's original microsite */

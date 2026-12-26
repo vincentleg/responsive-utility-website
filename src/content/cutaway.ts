@@ -15,6 +15,7 @@ export interface CutCopy {
   fields: { issues: string; vulns: string; params: string; links: string; decisions: string };
   network: { cold: string; power: string; air: string }; note: string; aria: string; sun: string;
   floors: string[]; spaces: CutSpace[];
+  scenario: { label: string; play: string; pause: string; exit: string; steps: { title: string; text: string }[] };
 }
 
 const fr: CutCopy = {
@@ -36,6 +37,16 @@ const fr: CutCopy = {
   network: { cold: 'Eau glacée', power: 'Électricité', air: 'Air traité' },
   note: 'Hôpital type, niveaux qualitatifs et illustratifs : ce ne sont ni des mesures ni des seuils.',
   aria: 'Coupe illustrative d’un hôpital sur six niveaux, des locaux techniques en sous-sol aux groupes froids en toiture.',
+  scenario: {
+    label: 'Scénario illustratif',
+    play: 'Lire', pause: 'Pause', exit: 'Quitter le scénario',
+    steps: [
+      { title: '1 · Canicule prolongée', text: 'Plusieurs jours de chaleur : les étages hauts et les façades exposées se réchauffent en premier, la demande de froid augmente.' },
+      { title: '2 · Perte du froid', text: 'Un groupe froid s’arrête ou atteint sa limite : les services et locaux les plus sensibles à une perte de froid, en rouge, sont touchés en premier.' },
+      { title: '3 · Coupure du réseau', text: 'L’alimentation électrique du réseau est interrompue : les installations électriques basculent, les groupes électrogènes démarrent.' },
+      { title: '4 · Secours électrique', text: 'Le secours reprend les usages prioritaires. Si les équipements de froid ne sont pas secourus, la chaleur continue de monter : c’est précisément ce que le stress test vérifie.' },
+    ],
+  },
   sun: 'Soleil',
   floors: ['Toiture', 'Niveau 4', 'Niveau 3', 'Niveau 2', 'Niveau 1', 'Sous-sol'],
   spaces: [
@@ -74,6 +85,16 @@ const en: CutCopy = {
   network: { cold: 'Chilled water', power: 'Electricity', air: 'Conditioned air' },
   note: 'Typical hospital, qualitative and illustrative levels: neither measurements nor thresholds.',
   aria: 'Illustrative cross-section of a six-level hospital, from technical rooms in the basement to chillers on the roof.',
+  scenario: {
+    label: 'Illustrative scenario',
+    play: 'Play', pause: 'Pause', exit: 'Exit scenario',
+    steps: [
+      { title: '1 · Prolonged heatwave', text: 'Several days of heat: upper floors and exposed façades warm up first, and cooling demand rises.' },
+      { title: '2 · Loss of cooling', text: 'A chiller stops or reaches its limit: the services and rooms most sensitive to a loss of cooling, in red, are affected first.' },
+      { title: '3 · Grid outage', text: 'Grid power is interrupted: the electrical installations switch over and the backup generators start.' },
+      { title: '4 · Backup power', text: 'Backup power takes over priority loads. If the cooling equipment is not on backup, heat keeps building: this is exactly what the stress test checks.' },
+    ],
+  },
   sun: 'Sun',
   floors: ['Roof', 'Level 4', 'Level 3', 'Level 2', 'Level 1', 'Basement'],
   spaces: [

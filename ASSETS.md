@@ -111,3 +111,13 @@ Manrope, Inter (SIL Open Font License) et IBM Plex Mono (OFL), auto-hébergées 
 | Coupe d'hôpital (`HospitalCutaway.astro`) | SVG dessiné au build | Page PE4A® Healthcare | Création originale, hôpital type, niveaux qualitatifs |
 
 Aucune photographie, aucun modèle 3D et aucune texture tiers n'ont été ajoutés en phase 4.
+
+## Phase 6 (26/12/2026)
+
+| Élément | Origine | Usage | Statut |
+| --- | --- | --- | --- |
+| Comparateur thermique CES (`ThermalScan.astro`) | Scènes axonométriques générées au build en SVG (campus, hôpital, patrimoine public, halle industrielle), cinq couches de géométrie identique | Accueil et pages secteurs du microsite CES | Création originale. Palette relative « échanges faibles → forts », sans température ni mesure ; mention affichée |
+| Maquette 3D (`twin3d.ts`) : rues, parking des bornes, arbres, bandeaux vitrés | Géométrie procédurale Three.js (MIT, déjà installé) | Hero d'accueil ; images fixes `public/twin/*` régénérées | Création originale |
+| Scénario de la coupe d'hôpital, graphique FlexinGrid, chaîne technologique | SVG et CSS dessinés au build | PE4A® Healthcare, FlexinGrid®, Recherche & Innovation | Création originale, qualitative |
+
+Aucune nouvelle dépendance, aucune photographie, aucun modèle 3D, aucune texture et aucun code tiers ajoutés en phase 6.
