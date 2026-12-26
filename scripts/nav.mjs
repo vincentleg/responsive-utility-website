@@ -113,7 +113,11 @@ for (const [href, { label, from }] of links) {
 
 // ------------------------------------------------------------------ 4: real clicks in menus
 async function clickAndCheck(page, loc, expectPath, where) {
-  await Promise.all([page.waitForURL((u) => u.pathname + u.search === expectPath.split('#')[0] || u.href.includes(expectPath), { timeout: 15000 }).catch(() => {}), loc.click()]);
+  // A link to the current page reloads it: wait for that navigation to finish too, or the next goto collides with it (WebKit).
+  const samePage = new URL(page.url()).pathname === expectPath.split('#')[0];
+  const nav = samePage ? page.waitForEvent('load', { timeout: 15000 }).catch(() => {}) : Promise.resolve();
+  await Promise.all([page.waitForURL((u) => u.pathname + u.search === expectPath.split('#')[0] && (!expectPath.includes('#') || u.hash === '#' + expectPath.split('#')[1]), { timeout: 15000 }).catch(() => {}), loc.click()]);
+  if (samePage && !expectPath.includes('#')) await nav;
   await page.waitForLoadState('load');
   const u = new URL(page.url());
   ok(u.pathname + u.search === expectPath.split('#')[0], `${where}: click led to ${u.pathname}, expected ${expectPath}`);
@@ -320,7 +324,7 @@ for (const [w, h] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1180, 8
   }
   // Rapid successive navigation through the header
   await page.goto(BASE + '/fr/', { waitUntil: 'load' });
-  const seq = ['Solutions', 'Secteurs', 'À propos', 'Actualités', 'Recherche'];
+  const seq = ['Solutions', 'Secteurs', 'Entreprise', 'Actualités', 'Recherche'];
   const errs = []; page.on('pageerror', (e) => errs.push(e.message));
   for (const label of seq) {
     const l = page.locator('.site-nav .site-nav__link', { hasText: label }).first(); const hh = await l.getAttribute('href');
@@ -328,7 +332,7 @@ for (const [w, h] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1180, 8
   }
   await page.waitForLoadState('load'); await page.waitForTimeout(300);
   ok(page.url().endsWith('/fr/recherche-innovation/') && errs.length === 0, `rapid header navigation ended on ${page.url()} with ${errs.length} JS errors`);
-  for (let i = 0; i < 4; i++) await page.goBack({ waitUntil: 'commit' });
+  for (let i = 0; i < 4; i++) { await page.goBack({ waitUntil: 'commit' }).catch(() => {}); await page.waitForLoadState('load'); }
   await page.waitForLoadState('load');
   ok(new URL(page.url()).pathname === '/fr/solutions/', `rapid back navigation ended on ${page.url()}`);
   await dctx.close();
@@ -355,7 +359,7 @@ for (const [w, h] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1180, 8
   const hctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await hctx.newPage();
   await page.goto(BASE + '/fr/', { waitUntil: 'load' });
-  await page.mouse.wheel(0, 2400); await page.waitForTimeout(800);
+  await page.mouse.wheel(0, 2400); await page.waitForFunction(() => scrollY > 2000, null, { timeout: 5000 }).catch(() => {}); await page.waitForTimeout(500);
   const yBefore = await page.evaluate(() => Math.round(scrollY));
   await page.goto(BASE + '/fr/a-propos/', { waitUntil: 'load' });
   await page.goBack({ waitUntil: 'load' }); await page.waitForTimeout(900);

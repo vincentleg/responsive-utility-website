@@ -10,13 +10,13 @@ import FlexChart from '../components/offers/FlexChart.astro';
 import { getOffers } from '../content/offers';
 import { t } from '../i18n/ui';
 import { ROUTES, type Lang } from '../i18n/routes';
-import { CES, SITE_URL } from '../config/site';
+import { SITE_URL } from '../config/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const o = getOffers(lang);
 const f = o.flex;
 const ui = t(lang);
-const ctaHref = CES.mode === 'off' ? ROUTES.contact[lang] : `${ROUTES.cesContact[lang]}?as=owner#team`;
+const ctaHref = `${ROUTES.contact[lang]}?subject=flexibility`;
 const crumbs = [{ name: ui.nav.solutions, key: 'solutions' as const }, { name: 'FlexinGrid®', key: 'flexingrid' as const }];
 const service = {
   '@context': 'https://schema.org',

@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import HomeHero from '../components/HomeHero.astro';
 import ApproachDiagram from '../components/ApproachDiagram.astro';
-import DigitalTwin from '../components/DigitalTwin.astro';
 import SolutionsIndex from '../components/SolutionsIndex.astro';
 import SectorsStrip from '../components/SectorsStrip.astro';
 import NewsList from '../components/NewsList.astro';
@@ -61,23 +60,19 @@ const cesPast = CES.mode === 'past';
         <SplitTitle id="vision-title" text={h.vision.title} />
         <p class="lead" data-reveal>{h.vision.p1}</p>
         <p data-reveal class="muted">{h.vision.p2}</p>
+        <p class="vision__stat" data-reveal>
+          <span class="vision__num">{h.vision.figure}</span>
+          <span class="vision__stat-text">{h.vision.figureText} <a class="text-link vision__src" href={pnaccUrl} rel="noopener" target="_blank">{h.vision.figureSource}</a></span>
+        </p>
       </div>
-      <figure class="vision__figure">
-        <Photo src={IMAGES.parisMist} alt={h.vision.imageAlt} reveal parallax={5} position="center 88%" sizes="(min-width: 1000px) 42vw, 100vw" class="vision__photo" />
-        <figcaption class="vision__stat" data-reveal>
-          <span class="vision__num" data-drift>{h.vision.figure}</span>
-          <span class="vision__stat-text">{h.vision.figureText}</span>
-          <a class="text-link vision__src" href={pnaccUrl} rel="noopener" target="_blank">{h.vision.figureSource}</a>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="container compare" data-reveal>
-      <h3 class="compare__t">{h.vision.compare.title}</h3>
-      <table class="compare__table">
-        <caption class="visually-hidden">{h.vision.compare.title}</caption>
-        <thead><tr><th scope="col">{h.vision.compare.head[0]}</th><th scope="col">{h.vision.compare.head[1]}</th></tr></thead>
-        <tbody>{h.vision.compare.rows.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody>
-      </table>
+      <div class="compare" data-reveal>
+        <h3 class="compare__t">{h.vision.compare.title}</h3>
+        <table class="compare__table">
+          <caption class="visually-hidden">{h.vision.compare.title}</caption>
+          <thead><tr><th scope="col">{h.vision.compare.head[0]}</th><th scope="col">{h.vision.compare.head[1]}</th></tr></thead>
+          <tbody>{h.vision.compare.rows.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -135,41 +130,6 @@ const cesPast = CES.mode === 'past';
     </div>
     <div class="sectors-sec__strip">
       <SectorsStrip lang={lang} />
-    </div>
-  </section>
-
-  <!-- Healthcare -->
-  <section class="section section--dark on-dark health" aria-labelledby="health-title">
-    <div class="container">
-      <div class="health__intro">
-        <div>
-          <p class="eyebrow" data-reveal>{h.health.eyebrow}</p>
-          <SplitTitle id="health-title" text={h.health.title} class="health__title" />
-        </div>
-        <p class="lead" data-reveal>{h.health.lead}</p>
-      </div>
-
-      <div class="health__grid">
-        <ul class="health__qs" role="list">
-          {h.health.questions.map((q) => <li data-reveal>{q}</li>)}
-        </ul>
-        <figure class="health__map">
-          <div class="health__map-img">
-            <Photo src={IMAGES.heatMap} alt={h.health.mapAlt} reveal sizes="(min-width: 1000px) 55vw, 100vw" widths={[480, 768, 1080, 1440, 1876]} />
-            <div class="legend" aria-hidden="true">
-              <span class="mono">{h.health.legendLabel}</span>
-              <span class="legend__bar"></span>
-              <span class="legend__vals"><span>{h.health.legendMin}</span><span>{h.health.legendMax}</span></span>
-            </div>
-          </div>
-          <figcaption class="caption">{h.health.mapCaption}</figcaption>
-        </figure>
-      </div>
-
-      <div class="health__twin">
-        <DigitalTwin lang={lang} id="twin-home" />
-      </div>
-      <a class="link-arrow" href={ROUTES.health[lang]} data-reveal>{h.health.cta}<Icon name="arrow" /></a>
     </div>
   </section>
 
@@ -275,20 +235,18 @@ const cesPast = CES.mode === 'past';
   }
 
   /* Vision */
-  .vision__grid { display: grid; gap: clamp(32px, 4vw, 56px); align-items: center; }
+  .vision__grid { display: grid; gap: clamp(32px, 4vw, 56px); align-items: start; }
   .vision__text > * + * { margin-block-start: 24px; }
   .vision__text h2 { max-inline-size: 15ch; }
-  .vision__figure { position: relative; margin: 0; }
-  .vision__figure :global(.vision__photo) { aspect-ratio: 5 / 4; inline-size: 100%; }
   .vision__stat {
     position: relative; display: grid; gap: 10px;
-    margin: -72px 0 0 clamp(16px, 6vw, 64px); padding: clamp(24px, 3vw, 36px);
-    background: var(--navy-900); color: var(--off-white); max-inline-size: 440px;
+    grid-template-columns: auto 1fr; align-items: center; gap: 18px;
+    padding: 18px 22px; background: var(--navy-900); color: var(--off-white); max-inline-size: 560px;
   }
   .vision__num { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 1.8rem + 3vw, 4.2rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--mint-400); }
   .vision__stat-text { font-size: 0.95rem; color: var(--steel-300); }
   .vision__src { font-size: 0.8rem; color: var(--steel-400); justify-self: start; }
-  @media (min-width: 1000px) { .vision__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .vision__grid { grid-template-columns: 0.9fr 1.1fr; } }
 
   /* Approach */
   .approach-sec { overflow: hidden; isolation: isolate; }
@@ -370,7 +328,6 @@ const cesPast = CES.mode === 'past';
   .founder__award .mono { color: var(--teal-700); }
   .founder__li { align-self: center; }
   @media (min-width: 1000px) { .founder__grid { grid-template-columns: 0.8fr 1.2fr; } }
-  .compare { margin-block-start: clamp(32px, 4vw, 56px); }
   .compare__t { margin-block-end: 18px; max-inline-size: 36ch; }
   .compare__table { inline-size: 100%; border-collapse: collapse; font-size: 0.98rem; }
   @media (max-width: 600px) { .compare__table { font-size: 0.9rem; } .compare__table td, .compare__table th { padding: 10px; } }

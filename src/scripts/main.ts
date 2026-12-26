@@ -86,7 +86,9 @@ document.addEventListener('click', (e) => {
 // unless the visitor has started scrolling. Back/forward navigation keeps the position the browser restores.
 const navType = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
 const initial = targetOf(location.hash);
-if (initial && navType !== 'back_forward') {
+const savedY = (history.state as { ruY?: number } | null)?.ruY;
+// Back/forward without a saved position (WebKit may return an empty history.state) is treated like a direct load.
+if (initial && (navType !== 'back_forward' || typeof savedY !== 'number')) {
   let userMoved = false;
   const stop = () => { userMoved = true; };
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, stop, { once: true, passive: true }));
@@ -97,10 +99,12 @@ if (initial && navType !== 'back_forward') {
 }
 // Back/forward: browsers restore the scroll position at different moments (WebKit before fonts and images have
 // settled, which lands too low). The position is saved when leaving and re-applied once the page has settled.
-window.addEventListener('pagehide', () => {
-  try { history.replaceState({ ...(history.state || {}), ruY: Math.round(window.scrollY) }, ''); } catch { /* ignore */ }
-});
-const savedY = (history.state as { ruY?: number } | null)?.ruY;
+// WebKit drops history.replaceState calls made during pagehide, so the position is also saved while scrolling
+// (debounced, well under Safari's replaceState rate limit).
+const saveY = () => { try { history.replaceState({ ...(history.state || {}), ruY: Math.round(window.scrollY) }, ''); } catch { /* ignore */ } };
+let saveT = 0;
+window.addEventListener('scroll', () => { clearTimeout(saveT); saveT = window.setTimeout(saveY, 250); }, { passive: true });
+window.addEventListener('pagehide', saveY);
 if (navType === 'back_forward' && typeof savedY === 'number') {
   let userMoved = false;
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, () => { userMoved = true; }, { once: true, passive: true }));

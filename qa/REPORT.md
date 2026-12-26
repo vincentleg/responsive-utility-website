@@ -201,3 +201,14 @@ Captures pleine page à 390 et 1440 px de toutes les pages, revues à l'œil. Co
 - Appareils physiques iOS et Android (tests en émulation Chromium uniquement ; Safari/WebKit non testé).
 - Lecteurs d'écran réels (structure, libellés ARIA et focus vérifiés automatiquement et manuellement).
 - Performance sur le réseau Vercel réel (à mesurer après déploiement).
+
+
+## Phase 5 (26/12/2026)
+
+- Build, `astro check` (0 erreur, 0 avertissement) et lint des contenus : OK.
+- Navigation (`scripts/nav.mjs`, 44 pages, 145 liens, 3 911 contrôles), en local :
+  - WebKit : 0 échec, après correction de la restauration du défilement lors de l'avance dans l'historique vers une ancre (WebKit renvoyait un `history.state` vide et restaurait trop tôt) ;
+  - Chromium : 1 échec, venu du test (position lue avant la fin du défilement à la molette). Le test est corrigé, et le scénario a été revérifié isolément, 3 fois sur Chromium et 3 fois sur WebKit : position restaurée à 2 400 px, header visible.
+- Corrections du harnais de test : correspondance exacte des URL (le test du logo se terminait avant le clic) et séquence de retours rapides stabilisée sous WebKit.
+- Contrôle visuel du premier écran de 7 pages prioritaires, à 1440 et 390 px : aucune erreur JavaScript, aucun débordement horizontal.
+- Firefox et vrais appareils : non testés dans cette phase.

@@ -75,12 +75,14 @@ export const en: Content = {
   /* --------------------------------------------------------------------- HOME */
   home: {
     hero: {
-      eyebrow: 'Predict. Optimize. Protect.',
-      title: 'Turning energy data into actionable decisions.',
+      eyebrow: 'Energy intelligence. Infrastructure resilience.',
+      title: 'Predict. Simulate. Protect.',
       lead:
-        'Responsive Utility builds energy intelligence solutions for healthcare facilities, manufacturers, local authorities and building managers: understand consumption, anticipate stress and strengthen the resilience of critical infrastructure.',
+        'Responsive Utility combines predictive AI and physics-based digital twins to anticipate the energy and thermal risks of hospitals, public buildings and industrial sites, strengthen their resilience and manage their flexibility.',
+      sub: 'Two stress tests to decide before investing: PE4A® Healthcare for hospitals, FlexinGrid® for flexibility and grid capacity.',
       primary: 'Explore our solutions',
       secondary: 'Contact us',
+      secondaryCes: 'Meet us at CES 2027',
       imageAlt: 'Glass facade of an office building lit up at night, floors visible through the windows',
       overlay: [
         { label: 'Facade', value: 'solar gains' },
@@ -691,7 +693,7 @@ export const en: Content = {
   /* -------------------------------------------------------------------- ABOUT */
   about: {
     hero: {
-      eyebrow: 'About',
+      eyebrow: 'Company',
       title: 'A French deeptech company serving infrastructure.',
       lead:
         'Responsive Utility builds energy intelligence solutions to better understand, anticipate and optimize consumption while strengthening the resilience of buildings and networks.',
@@ -730,6 +732,8 @@ export const en: Content = {
       title: 'Milestones',
       items: [
         { d: 'Sept. 2018', t: 'Launch of the VERTPOM smart-grid demonstrator, whose ambition the Banque de l’énergie® carries forward.' },
+        { d: 'Dec. 2021', t: 'Responsive Utility is incorporated in Paris as a French simplified joint-stock company (SAS).' },
+        { d: 'Sept. 2022', t: 'The Amiens office opens, close to the company’s academic partners in Hauts-de-France.' },
         { d: 'Oct. 6, 2025', t: 'Flavie Lorre named a laureate of the Mariannes du Climat, Applied Research and Engineering category.' },
         { d: 'Oct. 13, 2025', t: 'Official launch of the PE4A joint research project with Université de Picardie Jules Verne.' },
         { d: 'June 2026', t: 'At VivaTech in Paris with the WEConnect International delegation.' },
@@ -769,9 +773,9 @@ export const en: Content = {
         publishedLabel: 'Announced December 23, 2026',
         dateLabel: 'January 6–9, 2027',
         tag: 'Event',
-        title: 'Responsive Utility exhibits at CES 2027 in Las Vegas',
+        title: 'Responsive Utility to exhibit at CES 2027 in Las Vegas',
         text: 'On the French Pavilion in Eureka Park, Responsive Utility presents PE4A® Healthcare, its energy and thermal stress test for hospitals, FlexinGrid®, and the Heat Check demo.',
-        body: 'The company appears in the official CES 2027 exhibitor list under island 60400, the French Pavilion organized by Business France in Eureka Park (Venetian Expo, Hall G). Visitors can see how predictive AI and physics-based digital twins show which hospital wards would overheat first in a prolonged heat wave, and how a site can adapt its electricity demand to local generation.',
+        body: 'The company appears in the official CES 2027 exhibitor list under island 60400, the French Pavilion organized by Business France in Eureka Park (Venetian Expo, Hall G). Visitors will be able to see how predictive AI and physics-based digital twins show which hospital wards would overheat first in a prolonged heat wave, and how a site can adapt its electricity demand to local generation.',
         image: 'demo',
         imageAlt: 'A presenter shows the Heat Check demo on a large screen to a seated audience',
         imageCaption: 'Heat Check presented before the show, not at CES. Photo: Responsive Utility.',
@@ -879,7 +883,9 @@ export const en: Content = {
         p: [
           'Responsive Utility, a French simplified joint-stock company (SAS).',
           'SIREN: 908 027 345.',
-          'Registered office and registration details: available in the French government business directory.',
+          'Registered on 7 December 2021. Main activity: engineering and technical studies (NAF 71.12B).',
+          'Registered office in Paris (20th arrondissement); offices in Amiens and Saint-Ouen-sur-Seine. Full addresses and registration details in the French government business directory.',
+          'President: Responsive Utility Group, represented by its manager, Flavie Lorre.',
           'Publication director: Flavie Lorre.',
         ],
         link: { label: 'Responsive Utility in the French business directory', href: 'https://annuaire-entreprises.data.gouv.fr/entreprise/908027345' },
@@ -892,7 +898,7 @@ export const en: Content = {
         h: 'Intellectual property',
         p: [
           'The text, visual identity, diagrams and original illustrations on this website are the property of Responsive Utility. Reproduction without permission is prohibited.',
-          'Banque de l’énergie® is a registered trademark. Third-party names and trademarks belong to their respective owners. Their mention does not imply a partnership unless stated otherwise.',
+          'Banque de l’énergie®, PE4A® and FlexinGrid® are names used by Responsive Utility. Third-party names and trademarks belong to their respective owners. Their mention does not imply a partnership unless stated otherwise.',
         ],
       },
       {

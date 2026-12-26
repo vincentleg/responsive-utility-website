@@ -27,7 +27,6 @@ const fr = lang === 'fr';
           <Photo src={img(it.image)} alt={it.imageAlt} reveal parallax={5} sizes="(min-width: 1000px) 40vw, 100vw" widths={[480, 768, 1080, 1440]} />
         </div>
         <div class="sector-sec__text">
-          <p class="eyebrow" data-reveal>{ui.nav.sectors}</p>
           <SplitTitle id={`${it.id}-t`} text={it.title} />
           <p class="lead" data-reveal>{it.challenge}</p>
           <h3 class="sector-sec__k">{fr ? 'Ce que nous étudions' : 'What we assess'}</h3>

@@ -1,0 +1,235 @@
+---
+/**
+ * Interactive cross-section of a typical hospital (PE4A® Healthcare). SVG drawn at build time, five views
+ * (architecture, thermal, energy, critical equipment, vulnerabilities), an exploded view and one detail panel per
+ * space. Levels are qualitative and illustrative. Every space is a keyboard button; the panel text is in the HTML.
+ */
+import { cutawayCopy, type CutView } from '../../content/cutaway';
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const c = cutawayCopy(lang);
+const views: CutView[] = ['arch', 'thermal', 'energy', 'equipment', 'vuln'];
+const X0 = 70, X1 = 850;
+type R = { id: string; x: number; y: number; w: number; h: number; lv: number };
+const L = [
+  { y: 46, h: 54 }, { y: 108, h: 78 }, { y: 190, h: 78 }, { y: 272, h: 78 }, { y: 354, h: 78 }, { y: 452, h: 78 },
+];
+const split = (lv: number, parts: [string, number][]) => {
+  const total = parts.reduce((s, p) => s + p[1], 0); let x = X0; const gap = 4;
+  return parts.map(([id, f]) => { const w = ((X1 - X0) - gap * (parts.length - 1)) * (f / total); const r = { id, x, y: L[lv].y, w, h: L[lv].h, lv }; x += w + gap; return r; });
+};
+const rects: R[] = [
+  { id: 'chillers', x: 110, y: L[0].y + 10, w: 250, h: L[0].h - 10, lv: 0 },
+  { id: 'ahu', x: 420, y: L[0].y + 16, w: 190, h: L[0].h - 16, lv: 0 },
+  ...split(1, [['rooms', 1]]),
+  ...split(2, [['maternity', 1], ['dialysis', 1]]),
+  ...split(3, [['icu', 0.9], ['or', 1.1]]),
+  ...split(4, [['radiology', 1], ['mri', 0.9], ['labs', 1.2]]),
+  ...split(5, [['power', 1.1], ['gensets', 1], ['it', 0.9]]),
+];
+const S = Object.fromEntries(c.spaces.map((s) => [s.id, s]));
+const labelOf = (id: string, w: number) => (w < 260 && S[id].short ? S[id].short! : S[id].label);
+const data = Object.fromEntries(c.spaces.map((s) => [s.id, { label: s.label, issues: s.issues, vulns: s.vulns, params: s.params, links: s.links, decisions: s.decisions }]));
+const first = S.icu;
+---
+<figure class="hcx" data-hcx data-view="arch" data-sel="icu" data-copy={JSON.stringify(data)} data-legends={JSON.stringify(Object.fromEntries(views.map((v) => [v, c.views[v].legend])))}>
+  <div class="hcx__top">
+    <div class="hcx__views" role="group" aria-label={c.viewsLabel}>
+      {views.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-hcx-view={v}>{c.views[v].label}</button>)}
+    </div>
+    <label class="hcx__exp"><input type="checkbox" data-hcx-exp /> <span>{c.exploded}</span></label>
+  </div>
+  <p class="hcx__legend-text" aria-live="polite" data-hcx-legend>{c.views.arch.legend}</p>
+
+  <div class="hcx__grid">
+    <div class="hcx__stage">
+      <svg viewBox="0 0 1000 580" role="group" aria-label={c.aria}>
+        <defs>
+          <pattern id={`hcx-hatch-${lang}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hcx__hatchl" /></pattern>
+        </defs>
+        <g class="hcx__sun" aria-hidden="true">
+          <circle cx="26" cy="150" r="14" />
+          {[0, 1, 2, 3].map((i) => <line x1="44" x2="64" y1={128 + i * 70} y2={140 + i * 70} />)}
+          <text x="26" y="124" text-anchor="middle">{c.sun}</text>
+        </g>
+        <line x1="40" x2="960" y1="444" y2="444" class="hcx__ground" />
+        <rect x="40" y="444" width="920" height="96" fill={`url(#hcx-hatch-${lang})`} class="hcx__soil" />
+        {L.map((l, i) => (
+          <g class="hcx__lvl" data-lvl={i}>
+            {i > 0 && <rect x={X0 - 6} y={l.y - 4} width={X1 - X0 + 12} height="4" class="hcx__slab" />}
+            <text x="962" y={l.y + l.h / 2 + 4} class="hcx__floor">{c.floors[i]}</text>
+            {rects.filter((r) => r.lv === i).map((r) => (
+              <g class="hcx__sp" role="button" tabindex="0" aria-pressed={r.id === 'icu' ? 'true' : 'false'} aria-label={S[r.id].label} data-sp={r.id} data-t={S[r.id].thermal} data-e={S[r.id].energy} data-v={S[r.id].vuln} data-c={S[r.id].critical ? 1 : 0}>
+                <rect x={r.x} y={r.y} width={r.w} height={r.h} rx="2" />
+                <text x={r.x + r.w / 2} y={r.y + r.h / 2 + 5} text-anchor="middle">{labelOf(r.id, r.w)}</text>
+              </g>
+            ))}
+          </g>
+        ))}
+        <g class="hcx__nets" aria-hidden="true">
+          <rect x="866" y="52" width="70" height="480" class="hcx__shaft" />
+          <path d="M360 76 H880 V500" class="hcx__net hcx__net--cold" />
+          {L.slice(1, 5).map((l) => <path d={`M880 ${l.y + 20} H${X1}`} class="hcx__net hcx__net--cold hcx__net--thin" />)}
+          <path d="M610 84 H902 V420" class="hcx__net hcx__net--air" />
+          <path d="M560 540 H920 V120" class="hcx__net hcx__net--power" />
+          {L.slice(1, 5).map((l) => <path d={`M920 ${l.y + l.h - 16} H${X1}`} class="hcx__net hcx__net--power hcx__net--thin" />)}
+        </g>
+      </svg>
+      <ul class="hcx__key" role="list">
+        <li class="hcx__key--levels"><span class="sw sw0"></span>{c.levels[0]}</li>
+        <li class="hcx__key--levels"><span class="sw sw1"></span>{c.levels[1]}</li>
+        <li class="hcx__key--levels"><span class="sw sw2"></span>{c.levels[2]}</li>
+        <li class="hcx__key--net"><span class="ln ln--cold"></span>{c.network.cold}</li>
+        <li class="hcx__key--net"><span class="ln ln--air"></span>{c.network.air}</li>
+        <li class="hcx__key--net"><span class="ln ln--power"></span>{c.network.power}</li>
+      </ul>
+      <p class="hcx__note">{c.note}</p>
+    </div>
+
+    <aside class="hcx__panel" aria-live="polite">
+      <h3 data-hcx-title>{first.label}</h3>
+      <dl>
+        {(['issues', 'vulns', 'params', 'links', 'decisions'] as const).map((k) => <div><dt>{c.fields[k]}</dt><dd data-hcx-f={k}>{first[k]}</dd></div>)}
+      </dl>
+      <details class="hcx__all" data-hcx-all>
+        <summary>{c.spacesLabel}</summary>
+        <ul role="list">
+          {c.spaces.map((s) => <li><button type="button" data-hcx-pick={s.id}>{s.label}</button></li>)}
+        </ul>
+      </details>
+    </aside>
+  </div>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hcx]').forEach((fig) => {
+    const copy = JSON.parse(fig.dataset.copy!) as Record<string, Record<string, string>>;
+    const legends = JSON.parse(fig.dataset.legends!) as Record<string, string>;
+    const title = fig.querySelector<HTMLElement>('[data-hcx-title]')!;
+    const legend = fig.querySelector<HTMLElement>('[data-hcx-legend]')!;
+    const spaces = [...fig.querySelectorAll<SVGGElement>('[data-sp]')];
+    function select(id: string) {
+      fig.dataset.sel = id;
+      spaces.forEach((g) => g.setAttribute('aria-pressed', String(g.dataset.sp === id)));
+      const d = copy[id];
+      title.textContent = d.label;
+      fig.querySelectorAll<HTMLElement>('[data-hcx-f]').forEach((el) => { el.textContent = d[el.dataset.hcxF!]; });
+    }
+    spaces.forEach((g) => {
+      g.addEventListener('click', () => select(g.dataset.sp!));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g.dataset.sp!); } });
+    });
+    fig.querySelectorAll<HTMLButtonElement>('[data-hcx-pick]').forEach((b) => b.addEventListener('click', () => select(b.dataset.hcxPick!)));
+    fig.querySelectorAll<HTMLButtonElement>('[data-hcx-view]').forEach((b) => b.addEventListener('click', () => {
+      fig.dataset.view = b.dataset.hcxView!;
+      fig.querySelectorAll('[data-hcx-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      legend.textContent = legends[b.dataset.hcxView!];
+    }));
+    // On small screens the labels inside the drawing are hidden: the list of spaces is opened instead.
+    if (window.matchMedia('(max-width: 640px)').matches) fig.querySelector<HTMLDetailsElement>('[data-hcx-all]')!.open = true;
+    fig.querySelector<HTMLInputElement>('[data-hcx-exp]')!.addEventListener('change', (e) => fig.classList.toggle('is-exploded', (e.target as HTMLInputElement).checked));
+  });
+</script>
+
+<style>
+  .hcx { margin: 0; display: grid; gap: 14px; color: var(--off-white); }
+  .hcx__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+  .hcx__views { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hcx__views button { min-block-size: 40px; padding: 6px 14px; border: 1px solid var(--line-dark-strong); color: var(--steel-300); font-size: 0.85rem; font-weight: 600; transition: color 0.2s, background-color 0.2s, border-color 0.2s; }
+  .hcx__views button:hover { color: var(--white); }
+  .hcx__views button[aria-pressed='true'] { background: var(--mint-400); border-color: var(--mint-400); color: var(--navy-950); }
+  .hcx__exp { display: inline-flex; align-items: center; gap: 8px; min-block-size: 40px; font-size: 0.85rem; color: var(--steel-300); cursor: pointer; }
+  .hcx__exp input { inline-size: 18px; block-size: 18px; accent-color: var(--mint-400); }
+  .hcx__legend-text { font-size: 0.9rem; color: var(--steel-300); min-block-size: 1.5em; }
+  .hcx__grid { display: grid; gap: 18px; }
+  .hcx__stage { background: #061824; border: 1px solid var(--line-dark); padding: 10px 10px 12px; }
+  .hcx svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+
+  .hcx__lvl { transition: transform 0.6s var(--ease-out); }
+  .hcx.is-exploded [data-lvl='0'] { transform: translateY(-28px); }
+  .hcx.is-exploded [data-lvl='1'] { transform: translateY(-16px); }
+  .hcx.is-exploded [data-lvl='2'] { transform: translateY(-5px); }
+  .hcx.is-exploded [data-lvl='3'] { transform: translateY(6px); }
+  .hcx.is-exploded [data-lvl='4'] { transform: translateY(17px); }
+  .hcx.is-exploded [data-lvl='5'] { transform: translateY(32px); }
+  .hcx__slab { fill: #3a5a68; }
+  .hcx__floor { font-family: var(--font-mono); font-size: 11px; fill: var(--steel-400); letter-spacing: 0.06em; text-transform: uppercase; }
+  .hcx__ground { stroke: #6f8f9c; stroke-width: 2; }
+  .hcx__hatchl { stroke: rgba(143, 179, 194, 0.18); stroke-width: 2; }
+  .hcx__soil { pointer-events: none; }
+
+  .hcx__sp { cursor: pointer; outline: none; }
+  .hcx__sp rect { fill: #dfe7e5; stroke: #0e3a4a; stroke-width: 1.5; transition: fill 0.45s var(--ease-out), stroke 0.2s, opacity 0.45s; }
+  .hcx__sp text { font-family: var(--font-body); font-size: 15px; font-weight: 600; fill: #0a2433; pointer-events: none; transition: fill 0.3s; }
+  .hcx__sp:hover rect { stroke: var(--mint-400); stroke-width: 2.5; }
+  .hcx__sp:focus-visible rect { stroke: var(--white); stroke-width: 3; }
+  .hcx__sp[aria-pressed='true'] rect { stroke: var(--mint-400); stroke-width: 4; }
+
+  /* thermal */
+  .hcx[data-view='thermal'] [data-t='0'] rect { fill: #2f6f9f; }
+  .hcx[data-view='thermal'] [data-t='1'] rect { fill: #f2b84b; }
+  .hcx[data-view='thermal'] [data-t='2'] rect { fill: #e5533f; }
+  /* energy */
+  .hcx[data-view='energy'] [data-e='0'] rect { fill: #1d4a5a; }
+  .hcx[data-view='energy'] [data-e='1'] rect { fill: #2f9c92; }
+  .hcx[data-view='energy'] [data-e='2'] rect { fill: #6bddce; }
+  /* critical equipment */
+  .hcx[data-view='equipment'] [data-c='0'] rect { fill: #1a3746; }
+  .hcx[data-view='equipment'] [data-c='1'] rect { fill: #6bddce; }
+  /* vulnerabilities */
+  .hcx[data-view='vuln'] [data-v='0'] rect { fill: #3d6b7c; }
+  .hcx[data-view='vuln'] [data-v='1'] rect { fill: #f2b84b; }
+  .hcx[data-view='vuln'] [data-v='2'] rect { fill: #e5533f; }
+  .hcx[data-view='thermal'] [data-t='0'] text, .hcx[data-view='energy'] [data-e='0'] text, .hcx[data-view='equipment'] [data-c='0'] text, .hcx[data-view='vuln'] [data-v='0'] text { fill: #e9efed; }
+  .hcx[data-view='equipment'] [data-c='0'] text { fill: #8aa3ae; }
+
+  .hcx__sun { opacity: 0; transition: opacity 0.4s; }
+  .hcx[data-view='thermal'] .hcx__sun { opacity: 1; }
+  .hcx__sun circle { fill: #f2b84b; }
+  .hcx__sun line { stroke: #f2b84b; stroke-width: 2; stroke-dasharray: 4 4; }
+  .hcx__sun text { font-family: var(--font-mono); font-size: 10px; fill: #f2b84b; }
+
+  .hcx__shaft { fill: rgba(107, 221, 206, 0.04); stroke: rgba(143, 179, 194, 0.25); stroke-dasharray: 3 4; }
+  .hcx__nets { opacity: 0.18; transition: opacity 0.45s; pointer-events: none; }
+  .hcx[data-view='energy'] .hcx__nets, .hcx[data-view='equipment'] .hcx__nets { opacity: 1; }
+  .hcx__net { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 10 8; }
+  .hcx__net--thin { stroke-width: 2.5; }
+  .hcx__net--cold { stroke: #5fb8ff; }
+  .hcx__net--air { stroke: #c9d6dc; }
+  .hcx__net--power { stroke: #ffb347; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hcx[data-view='energy'] .hcx__net, .hcx[data-view='equipment'] .hcx__net { animation: hcx-flow 1.4s linear infinite; }
+    .hcx__net--power { animation-direction: reverse !important; }
+  }
+  @keyframes hcx-flow { to { stroke-dashoffset: -36; } }
+
+  .hcx__key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-block-start: 8px; font-size: 0.78rem; color: var(--steel-300); }
+  .hcx__key li { display: inline-flex; align-items: center; gap: 6px; }
+  .hcx__key .sw { inline-size: 12px; block-size: 12px; border-radius: 2px; }
+  .hcx__key .ln { inline-size: 18px; block-size: 3px; }
+  .ln--cold { background: #5fb8ff; } .ln--air { background: #c9d6dc; } .ln--power { background: #ffb347; }
+  .hcx__key--levels, .hcx__key--net { display: none !important; }
+  .hcx:not([data-view='arch']):not([data-view='equipment']) .hcx__key--levels { display: inline-flex !important; }
+  .hcx[data-view='energy'] .hcx__key--net, .hcx[data-view='equipment'] .hcx__key--net { display: inline-flex !important; }
+  .hcx[data-view='thermal'] .sw0 { background: #2f6f9f; } .hcx[data-view='thermal'] .sw1 { background: #f2b84b; } .hcx[data-view='thermal'] .sw2 { background: #e5533f; }
+  .hcx[data-view='energy'] .sw0 { background: #1d4a5a; } .hcx[data-view='energy'] .sw1 { background: #2f9c92; } .hcx[data-view='energy'] .sw2 { background: #6bddce; }
+  .hcx[data-view='vuln'] .sw0 { background: #3d6b7c; } .hcx[data-view='vuln'] .sw1 { background: #f2b84b; } .hcx[data-view='vuln'] .sw2 { background: #e5533f; }
+  .hcx__note { margin-block-start: 6px; font-size: 0.74rem; color: var(--steel-400); }
+
+  .hcx__panel { align-self: start; padding: 18px 20px; background: var(--navy-900); border: 1px solid var(--line-dark-strong); border-inline-start: 2px solid var(--mint-400); }
+  .hcx__panel h3 { font-size: 1.2rem; color: var(--white); }
+  .hcx__panel dl { display: grid; gap: 12px; margin-block-start: 12px; }
+  .hcx__panel dt { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mint-300); }
+  .hcx__panel dd { margin: 3px 0 0; font-size: 0.92rem; line-height: 1.5; color: var(--off-white); }
+  .hcx__all { margin-block-start: 14px; border-block-start: 1px solid var(--line-dark); padding-block-start: 10px; }
+  .hcx__all summary { cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--steel-300); min-block-size: 36px; display: flex; align-items: center; }
+  .hcx__all ul { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 8px; }
+  .hcx__all button { min-block-size: 36px; padding: 4px 10px; border: 1px solid var(--line-dark-strong); font-size: 0.8rem; color: var(--off-white); }
+  .hcx__all button:hover { border-color: var(--mint-400); }
+  @media (min-width: 1100px) { .hcx__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .hcx__sp text { display: none; }
+    .hcx__floor { display: none; }
+    .hcx__views button { flex: 1 1 auto; padding-inline: 10px; font-size: 0.8rem; }
+  }
+</style>

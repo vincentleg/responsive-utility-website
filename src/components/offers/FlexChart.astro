@@ -19,8 +19,23 @@ const peakIdx = (arr: number[]) => arr.reduce((m, v, i) => (v > arr[m] ? i : m),
 const hours = [0, 6, 12, 18, 24];
 const fmt = (h: number) => (lang === 'fr' ? `${h} h` : h === 0 || h === 24 ? '12 am' : h === 12 ? '12 pm' : h < 12 ? `${h} am` : `${h - 12} pm`);
 const pI = peakIdx(initial), pS = peakIdx(shifted);
+const fr = lang === 'fr';
+const TX = {
+  hour: fr ? 'Heure de la journée' : 'Time of day',
+  prod: fr ? 'Production locale' : 'Local production',
+  dem: fr ? 'Demande' : 'Demand',
+  bal: fr ? 'Bilan' : 'Balance',
+  lv: fr ? ['nulle', 'faible', 'moyenne', 'forte'] : ['none', 'low', 'medium', 'high'],
+  import: fr ? 'appel au réseau' : 'drawing from the grid',
+  surplus: fr ? 'surplus local' : 'local surplus',
+  even: fr ? 'à l’équilibre' : 'balanced',
+  loadsTitle: fr ? 'Usages flexibles à cette heure' : 'Flexible loads at this hour',
+  loads: fr ? ['Recharge des véhicules', 'Eau chaude sanitaire', 'Pompes à chaleur', 'Équipements industriels décalables', 'Batteries'] : ['Vehicle charging', 'Water heating', 'Heat pumps', 'Shiftable industrial equipment', 'Batteries'],
+  st: fr ? { on: 'en marche', off: 'à l’arrêt', boost: 'en avance de phase', charge: 'en charge', discharge: 'restitue l’énergie', idle: 'en attente' } : { on: 'running', off: 'off', boost: 'running early', charge: 'charging', discharge: 'discharging', idle: 'idle' },
+};
+const fmtH = (half: number) => { const h = Math.floor(half / 2), m = half % 2 ? '30' : '00'; return fr ? `${h} h ${m}` : `${((h + 11) % 12) + 1}:${m} ${h < 12 ? 'am' : 'pm'}`; };
 ---
-<figure class="fc" data-fc data-initial={JSON.stringify(initial)} data-shifted={JSON.stringify(shifted)} data-geo={JSON.stringify({ W, H, L, R, T, B, n })} data-peaks={JSON.stringify([[x(pI), y(initial[pI])], [x(pS), y(shifted[pS])]])}>
+<figure class="fc" data-fc data-t={JSON.stringify(TX)} data-solar={JSON.stringify(solar)} data-hours={JSON.stringify(Array.from({ length: n }, (_, i) => fmtH(i)))} data-initial={JSON.stringify(initial)} data-shifted={JSON.stringify(shifted)} data-geo={JSON.stringify({ W, H, L, R, T, B, n })} data-peaks={JSON.stringify([[x(pI), y(initial[pI])], [x(pS), y(shifted[pS])]])}>
   <div class="fc__toggle" role="group" aria-label={c.toggleLabel}>
     <button type="button" aria-pressed="true" data-mode="initial">{c.initial}</button>
     <button type="button" aria-pressed="false" data-mode="shifted">{c.shifted}</button>
@@ -32,10 +47,30 @@ const pI = peakIdx(initial), pS = peakIdx(shifted);
     <path d={area} class="fc__solar" />
     <polyline points={pts(initial)} class="fc__ghost" data-fc-ghost />
     <polyline points={pts(initial)} class="fc__demand" data-fc-line />
+    <g class="fc__cursor" data-fc-cursor transform={`translate(${x(36)} 0)`}>
+      <line x1="0" x2="0" y1="12" y2={H - B} />
+      <circle class="fc__cs" r="5" cy={y(solar[36])} data-fc-cs />
+      <circle class="fc__cd" r="6" cy={y(initial[36])} data-fc-cd />
+    </g>
     <g class="fc__peak" data-fc-peak transform={`translate(${x(pI)} ${y(initial[pI])})`}>
       <circle r="6" /><text y="-14" text-anchor="middle">{c.peak}</text>
     </g>
   </svg>
+  <div class="fc__time">
+    <label for={`fc-h-${lang}`}>{TX.hour} <output data-fc-hout>{fmtH(36)}</output></label>
+    <input id={`fc-h-${lang}`} type="range" min="0" max={n - 1} step="1" value="36" data-fc-hour />
+  </div>
+  <div class="fc__read" aria-live="polite">
+    <dl class="fc__now">
+      <div><dt>{TX.prod}</dt><dd data-fc-prod>–</dd></div>
+      <div><dt>{TX.dem}</dt><dd data-fc-dem>–</dd></div>
+      <div><dt>{TX.bal}</dt><dd data-fc-bal>–</dd></div>
+    </dl>
+    <div class="fc__loads">
+      <p class="fc__lt">{TX.loadsTitle}</p>
+      <ul role="list">{TX.loads.map((l, i) => <li data-fc-load={i}><span class="fc__ld" aria-hidden="true"></span><span>{l}</span> <em data-fc-ls>–</em></li>)}</ul>
+    </div>
+  </div>
   <ul class="fc__legend" role="list">
     <li><span class="sw sw--solar" aria-hidden="true"></span>{c.production}</li>
     <li><span class="sw sw--demand" aria-hidden="true"></span><span data-fc-legend>{c.initial}</span></li>
@@ -83,6 +118,43 @@ const pI = peakIdx(initial), pS = peakIdx(shifted);
       go(b.dataset.mode === 'shifted' ? 1 : 0);
     }));
     ghost.style.opacity = '0';
+
+    /* hour cursor: qualitative readout of production, demand and flexible loads (illustrative schedule) */
+    const TT = JSON.parse(fig.dataset.t!);
+    const solar = JSON.parse(fig.dataset.solar!) as number[];
+    const hoursL = JSON.parse(fig.dataset.hours!) as string[];
+    const range = fig.querySelector<HTMLInputElement>('[data-fc-hour]')!;
+    const cursor = fig.querySelector<SVGGElement>('[data-fc-cursor]')!;
+    const cs = fig.querySelector<SVGCircleElement>('[data-fc-cs]')!;
+    const cd = fig.querySelector<SVGCircleElement>('[data-fc-cd]')!;
+    const out = fig.querySelector<HTMLOutputElement>('[data-fc-hout]')!;
+    const lvl = (v: number) => TT.lv[v < 0.03 ? 0 : v < 0.3 ? 1 : v < 0.55 ? 2 : 3];
+    const inH = (h: number, a: number, b: number) => h >= a && h < b;
+    function loads(h: number, shifted: boolean): string[] {
+      const S = TT.st;
+      if (!shifted) return [inH(h, 17.5, 22) ? S.on : S.off, inH(h, 18, 21.5) ? S.on : S.off, inH(h, 6, 9) || inH(h, 17, 21) ? S.on : S.off, inH(h, 16, 20) ? S.on : S.off, S.idle];
+      return [inH(h, 11, 15) ? S.on : S.off, inH(h, 11.5, 14.5) ? S.on : S.off, inH(h, 12, 15) ? S.boost : inH(h, 6, 9) ? S.on : S.off, inH(h, 10, 14) ? S.on : S.off, inH(h, 10, 15) ? S.charge : inH(h, 17.5, 21) ? S.discharge : S.idle];
+    }
+    function hour() {
+      const i = +range.value, h = i / 2, shifted = fig.classList.contains('is-shifted');
+      const d = A[i] + (Bv[i] - A[i]) * k;
+      cursor.setAttribute('transform', `translate(${x(i).toFixed(1)} 0)`);
+      cs.setAttribute('cy', y(solar[i]).toFixed(1)); cd.setAttribute('cy', y(d).toFixed(1));
+      out.textContent = hoursL[i];
+      range.setAttribute('aria-valuetext', hoursL[i]);
+      fig.querySelector('[data-fc-prod]')!.textContent = lvl(solar[i]);
+      fig.querySelector('[data-fc-dem]')!.textContent = lvl(d);
+      fig.querySelector('[data-fc-bal]')!.textContent = d > solar[i] + 0.05 ? TT.import : solar[i] > d + 0.05 ? TT.surplus : TT.even;
+      loads(h, shifted).forEach((st, j) => {
+        const li = fig.querySelector<HTMLElement>(`[data-fc-load="${j}"]`)!;
+        li.querySelector('[data-fc-ls]')!.textContent = st;
+        li.dataset.on = String(st !== TT.st.off && st !== TT.st.idle);
+      });
+    }
+    range.addEventListener('input', hour);
+    // keep the readout in step with the demand curve while it animates between the two modes
+    btns.forEach((b) => b.addEventListener('click', () => { const t0 = performance.now(); const loop = () => { hour(); if (performance.now() - t0 < 1000) requestAnimationFrame(loop); }; loop(); }));
+    hour();
   });
 </script>
 <style>
@@ -105,4 +177,22 @@ const pI = peakIdx(initial), pS = peakIdx(shifted);
   .sw--solar { background: rgba(244, 191, 79, 0.55); border-block-start: 2px solid var(--amber-400); }
   .sw--demand { block-size: 3px; background: var(--mint-400); }
   .fc__note { font-size: 0.8rem; color: var(--steel-400); }
+  .fc__cursor line { stroke: rgba(233, 239, 237, 0.55); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .fc__cs { fill: var(--amber-400); stroke: var(--navy-950); stroke-width: 2; }
+  .fc__cd { fill: var(--mint-400); stroke: var(--navy-950); stroke-width: 2; }
+  .fc__time { display: grid; gap: 6px; }
+  .fc__time label { display: flex; justify-content: space-between; gap: 12px; font-size: 0.86rem; color: var(--steel-300); }
+  .fc__time output { font-family: var(--font-mono); color: var(--white); }
+  .fc__time input { inline-size: 100%; accent-color: var(--mint-400); min-block-size: 32px; }
+  .fc__read { display: grid; gap: 14px; padding: 14px 16px; background: rgba(4, 17, 27, 0.5); border: 1px solid var(--line-dark); }
+  .fc__now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .fc__now dt, .fc__lt { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel-400); }
+  .fc__now dd { margin: 2px 0 0; font-weight: 600; color: var(--white); font-size: 0.95rem; }
+  .fc__loads ul { display: grid; gap: 4px 18px; margin-block-start: 6px; font-size: 0.86rem; color: var(--steel-300); }
+  .fc__loads li { display: flex; align-items: baseline; gap: 8px; }
+  .fc__loads em { font-style: normal; color: var(--steel-400); margin-inline-start: auto; text-align: end; }
+  .fc__ld { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--steel-400); opacity: 0.5; flex: none; align-self: center; }
+  .fc__loads li[data-on='true'] .fc__ld { background: var(--mint-400); opacity: 1; }
+  .fc__loads li[data-on='true'] em { color: var(--mint-300); }
+  @media (min-width: 720px) { .fc__read { grid-template-columns: 0.8fr 1.2fr; } .fc__now { grid-template-columns: 1fr; } }
 </style>
