@@ -16,9 +16,16 @@ const C = getContent(lang);
 const s = C.sectors;
 const ui = t(lang);
 const fr = lang === 'fr';
+const SUBJECT: Record<string, string> = { sante: 'resilience', collectivites: 'project', industrie: 'flexibility', energie: 'flexibility', immobilier: 'project' };
 ---
 <Base lang={lang} routeKey="sectors" title={C.meta.sectors.title} description={C.meta.sectors.description} breadcrumbs={[{ name: ui.nav.sectors, key: 'sectors' }]}>
   <PageHero lang={lang} eyebrow={s.hero.eyebrow} title={s.hero.title} lead={s.hero.lead} crumbs={[{ name: ui.nav.sectors, key: 'sectors' }]} image={IMAGES.industry} imageAlt="" seed={8} />
+
+  <nav class="sector-index" aria-label={fr ? 'Secteurs' : 'Sectors'}>
+    <div class="container">
+      <ul role="list">{s.items.map((it, i) => <li><a href={`#${it.id}`}><span class="mono">{String(i + 1).padStart(2, '0')}</span>{it.title}</a></li>)}</ul>
+    </div>
+  </nav>
 
   {s.items.map((it, i) => (
     <section id={it.id} class:list={['section sector-sec', i % 2 ? 'section--light' : 'section--paper']} aria-labelledby={`${it.id}-t`}>
@@ -44,6 +51,7 @@ const fr = lang === 'fr';
           <div class="btn-row" data-reveal>
             {it.offer && <a class="btn" href={ROUTES[it.offer as 'pe4aHealthcare' | 'flexingrid'][lang]}>{it.offer === 'pe4aHealthcare' ? 'PE4A® Healthcare' : 'FlexinGrid®'}<Icon name="arrow" /></a>}
             {'link' in it && it.link && <a class="link-arrow" href={ROUTES.health[lang]}>{s.healthLink}<Icon name="arrow" /></a>}
+            <a class="link-arrow" href={`${ROUTES.contact[lang]}?subject=${SUBJECT[it.id] ?? 'project'}`}>{fr ? 'Parler de votre site' : 'Discuss your site'}<Icon name="arrow" /></a>
             {'ces' in it && it.ces && <a class="link-arrow" href={ROUTES[it.ces as 'cesCity' | 'cesIndustry'][lang]}>{fr ? 'Cas d’usage détaillé (CES 2027)' : 'Detailed use case (CES 2027)'}<Icon name="arrow" /></a>}
           </div>
         </div>
@@ -55,6 +63,11 @@ const fr = lang === 'fr';
   <CtaBand lang={lang} title={C.home.contact.title} text={C.home.contact.text} button={ui.cta.discuss} />
 </Base>
 <style>
+  .sector-index { position: relative; z-index: 1; background: var(--navy-950); border-block-end: 1px solid var(--line-dark); }
+  .sector-index ul { display: flex; gap: 4px 24px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; }
+  .sector-index a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-block-size: 40px; white-space: nowrap; font-size: 0.88rem; font-weight: 600; color: var(--steel-300); transition: color 0.2s; }
+  .sector-index a:hover, .sector-index a:focus-visible { color: var(--white); }
+  .sector-index .mono { font-size: 0.68rem; color: var(--mint-400); }
   .sector-sec__grid { display: grid; gap: clamp(28px, 3.5vw, 52px); align-items: center; }
   .sector-sec__media { aspect-ratio: 16 / 9; }
   @media (min-width: 1000px) { .sector-sec__media { aspect-ratio: 5 / 4; } }
