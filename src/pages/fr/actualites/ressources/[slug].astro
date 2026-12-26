@@ -1,0 +1,10 @@
+---
+import View from '../../../../views/ResourceView.astro';
+import { RESOURCES } from '../../../../content/resources';
+import { ROUTES } from '../../../../i18n/routes';
+export function getStaticPaths() {
+  return RESOURCES.map((r) => ({ params: { slug: ROUTES[r.key].fr.split('/').filter(Boolean).pop() }, props: { k: r.key } }));
+}
+const { k } = Astro.props;
+---
+<View lang="fr" k={k} />
