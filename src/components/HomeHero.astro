@@ -5,12 +5,10 @@ import { CES } from '../config/site';
 import EnergyTwin3D from './EnergyTwin3D.astro';
 import SplitTitle from './SplitTitle.astro';
 import { ROUTES, type Lang } from '../i18n/routes';
-import { t } from '../i18n/ui';
 import { getContent } from '../content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = getContent(lang).home.hero;
-const ui = t(lang);
 ---
 <section class="hero section--deep on-dark" aria-labelledby="hero-title" data-hero>
   <Isolines class="hero__iso" seed={11} density={14} animated />

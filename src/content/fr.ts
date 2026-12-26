@@ -695,7 +695,7 @@ export const fr = {
   /* ------------------------------------------------------------------ À PROPOS */
   about: {
     hero: {
-      eyebrow: 'À propos',
+      eyebrow: 'Entreprise',
       title: 'Une entreprise française deeptech au service des infrastructures.',
       lead:
         'Responsive Utility développe des solutions d’intelligence énergétique pour mieux comprendre, anticiper et optimiser les consommations, tout en renforçant la résilience des bâtiments et des réseaux.',
@@ -734,6 +734,8 @@ export const fr = {
       title: 'Repères',
       items: [
         { d: 'Sept. 2018', t: 'Lancement du démonstrateur smart grid VERTPOM, dont la Banque de l’énergie® prolonge l’ambition.' },
+        { d: 'Déc. 2021', t: 'Création de Responsive Utility, société par actions simplifiée, à Paris.' },
+        { d: 'Sept. 2022', t: 'Ouverture de l’établissement d’Amiens, au plus près des partenaires académiques des Hauts-de-France.' },
         { d: '6 oct. 2025', t: 'Flavie Lorre lauréate des Mariannes du Climat, catégorie Recherche appliquée et ingénierie.' },
         { d: '13 oct. 2025', t: 'Lancement officiel du projet de recherche commun PE4A avec l’Université de Picardie Jules Verne.' },
         { d: 'Juin 2026', t: 'À VivaTech, à Paris, avec la délégation WEConnect International.' },
@@ -773,9 +775,9 @@ export const fr = {
         publishedLabel: 'Annonce publiée le 23 décembre 2026',
         dateLabel: '6–9 janvier 2027',
         tag: 'Événement',
-        title: 'Responsive Utility expose au CES 2027 à Las Vegas',
+        title: 'Responsive Utility exposera au CES 2027 à Las Vegas',
         text: 'Sur le Pavillon France d’Eureka Park, Responsive Utility présente PE4A® Healthcare, son stress test énergétique et thermique des hôpitaux, FlexinGrid® et la démonstration Heat Check.',
-        body: 'L’entreprise figure dans la liste officielle des exposants du CES 2027, sur l’îlot 60400 du Pavillon France organisé par Business France à Eureka Park (Venetian Expo, Hall G). Les visiteurs y découvrent comment l’IA prédictive et des jumeaux numériques fondés sur la physique révèlent les services hospitaliers qui surchaufferaient en premier lors d’une canicule prolongée, et comment un site peut adapter sa demande d’électricité à la production locale.',
+        body: 'L’entreprise figure dans la liste officielle des exposants du CES 2027, sur l’îlot 60400 du Pavillon France organisé par Business France à Eureka Park (Venetian Expo, Hall G). Les visiteurs pourront y découvrir comment l’IA prédictive et des jumeaux numériques fondés sur la physique révèlent les services hospitaliers qui surchaufferaient en premier lors d’une canicule prolongée, et comment un site peut adapter sa demande d’électricité à la production locale.',
         image: 'demo',
         imageAlt: 'Une personne présente la démonstration Heat Check sur grand écran devant un public assis',
         imageCaption: 'Présentation de Heat Check avant le salon, et non au CES. Photo : Responsive Utility.',
@@ -884,7 +886,9 @@ export const fr = {
         p: [
           'Responsive Utility, société par actions simplifiée.',
           'SIREN : 908 027 345.',
-          'Siège social et informations d’immatriculation : consultables sur l’Annuaire des entreprises de l’État.',
+          'Immatriculée le 7 décembre 2021. Activité principale : ingénierie, études techniques (NAF 71.12B).',
+          'Siège social à Paris (20e) ; établissements à Amiens et à Saint-Ouen-sur-Seine. Adresses complètes et informations d’immatriculation sur l’Annuaire des entreprises de l’État.',
+          'Présidente : Responsive Utility Group, représentée par sa gérante, Flavie Lorre.',
           'Directrice de la publication : Flavie Lorre.',
         ],
         link: { label: 'Fiche Responsive Utility sur l’Annuaire des entreprises', href: 'https://annuaire-entreprises.data.gouv.fr/entreprise/908027345' },
@@ -897,7 +901,7 @@ export const fr = {
         h: 'Propriété intellectuelle',
         p: [
           'Les textes, la charte graphique, les schémas et les illustrations originales de ce site sont la propriété de Responsive Utility. Toute reproduction sans autorisation est interdite.',
-          'Banque de l’énergie® est une marque déposée. Les noms et marques de tiers cités appartiennent à leurs propriétaires respectifs. Leur mention ne vaut pas partenariat, sauf indication contraire.',
+          'Banque de l’énergie®, PE4A® et FlexinGrid® sont des dénominations utilisées par Responsive Utility. Les noms et marques de tiers cités appartiennent à leurs propriétaires respectifs. Leur mention ne vaut pas partenariat, sauf indication contraire.',
         ],
       },
       {

@@ -22,7 +22,7 @@ const o = getOffers(lang);
 const p = o.pe4a;
 const ces = getCes(lang);
 const ui = t(lang);
-const ctaHref = CES.mode === 'off' ? ROUTES.contact[lang] : `${ROUTES.cesContact[lang]}#assessment`;
+const ctaHref = `${ROUTES.contact[lang]}?subject=resilience`;
 const crumbs = [{ name: ui.nav.solutions, key: 'solutions' as const }, { name: 'PE4A® Healthcare', key: 'pe4aHealthcare' as const }];
 const service = {
   '@context': 'https://schema.org',

@@ -324,7 +324,7 @@ for (const [w, h] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1180, 8
   }
   // Rapid successive navigation through the header
   await page.goto(BASE + '/fr/', { waitUntil: 'load' });
-  const seq = ['Solutions', 'Secteurs', 'À propos', 'Actualités', 'Recherche'];
+  const seq = ['Solutions', 'Secteurs', 'Entreprise', 'Actualités', 'Recherche'];
   const errs = []; page.on('pageerror', (e) => errs.push(e.message));
   for (const label of seq) {
     const l = page.locator('.site-nav .site-nav__link', { hasText: label }).first(); const hh = await l.getAttribute('href');

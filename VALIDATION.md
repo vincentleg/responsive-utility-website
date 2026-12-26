@@ -74,3 +74,12 @@ Photos publiées sur le site : les six photos fournies avec le microsite CES (in
 - Maquette 3D de l'accueil : textes des six points d'intérêt et des trois scénarios (`src/content/twin3d.ts`). Mention « Émulation de réseau basse tension sur la Banque de l’énergie® » reprise des sources déjà validées.
 - Coupe d'hôpital PE4A® Healthcare : fiches des 13 espaces (`src/content/cutaway.ts`). Niveaux qualitatifs d'un hôpital type, à faire valider par l'équipe scientifique.
 - Curseur horaire FlexinGrid® : horaires des usages flexibles purement illustratifs.
+
+
+## Phase 5 : points ajoutés le 26/12/2026
+
+- **Numéros INPI** des marques PE4A, FlexinGrid, LabCom PE4A, Banque de l'énergie et Positive Energy For All (titulaire, date, classes). Les mentions légales disent désormais « dénominations utilisées par Responsive Utility ».
+- **Adresse du siège** (Paris 20e) : publication de l'adresse complète dans les mentions légales, obligatoire pour la mise en ligne officielle. Le site cite seulement la ville.
+- **Établissement de Saint-Ouen-sur-Seine** (ouvert le 18/11/2024) : rôle à préciser si l'on souhaite le mentionner ailleurs que dans les mentions légales.
+- **Fiche Entrepreneurs pour la planète** : elle décrit encore l'entreprise au stade « idée ». Mise à jour à demander à l'association.
+- **CTA des offres** : PE4A® Healthcare et FlexinGrid® mènent désormais au formulaire de contact permanent (sujet présélectionné), et non au questionnaire CES. Choix à confirmer après le salon.

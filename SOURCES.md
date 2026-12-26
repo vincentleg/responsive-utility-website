@@ -108,3 +108,17 @@ Leurs sources primaires restent à joindre (voir `VALIDATION.md`) :
 - Pages protégées contre les robots (La Gazette, Unsplash) : non contournées.
 - Dépôts `cagudeloFR/ru-ces-demo` et `cagudeloFR/ru-heat-check` : privés, non consultés, non modifiés.
 - Aucun document interne ni donnée personnelle non publique dans le dépôt.
+
+## Phase 5 : vérifications du 26/12/2026
+
+| Affirmation | Statut | Source |
+| --- | --- | --- |
+| SAS (nature juridique 5710), immatriculée le 7/12/2021, NAF 71.12B (ingénierie, études techniques) | Vérifié | [API Recherche d'entreprises (data.gouv.fr)](https://recherche-entreprises.api.gouv.fr/search?q=908027345) |
+| Siège social à Paris 20e (depuis le 7/12/2021) | Vérifié | idem. Le site cite la ville ; l'adresse complète reste à valider avant publication (point 2 de `VALIDATION.md`) |
+| Établissement d'Amiens (Immeuble Terralia), ouvert le 1/09/2022 ; établissement de Saint-Ouen-sur-Seine, ouvert le 18/11/2024 ; trois établissements actifs | Vérifié | idem |
+| Présidente : Responsive Utility Group (SIREN 907 711 048), dont Flavie Lorre est gérante | Vérifié | idem |
+| Marques PE4A, FlexinGrid, LabCom PE4A, Banque de l'énergie, Positive Energy For All | Non vérifié | data.inpi.fr et Pappers refusent la consultation automatisée. Le site n'affirme plus « marque déposée » ; il conserve le signe ® utilisé par l'entreprise. Numéros d'enregistrement à fournir |
+| Fiche Entrepreneurs pour la planète : « créée en 2021 », Paris, 2 à 10 personnes, programme PE4A présenté comme solution intégrée (supervision, renouvelables, stockage, recharge) | Déclaratif, non daté | [entrepreneurspourlaplanete.org](https://entrepreneurspourlaplanete.org/projets/region-idf-paris/responsive-utility/). Stade « J'ai une idée » visiblement ancien : non repris |
+| Publications LinkedIn de l'entreprise visibles sans connexion | Vérifié | Page entreprise consultée le 26/12/2026 : aucune publication nouvelle depuis l'annonce CES du 23/12/2026 |
+
+Mariannes du Climat, LabCom PE4A, unités de recherche, Pr Humberto Henao, Région Hauts-de-France (AAP EMILE) et FEDER, CES 2027 et VivaTech 2026 : sources inchangées, voir les tableaux ci-dessus.

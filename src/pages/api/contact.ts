@@ -14,7 +14,7 @@ import { COMPANY } from '../../config/site';
 export const prerender = false;
 
 const SECTORS = ['health', 'industry', 'public', 'realEstate', 'research', 'other'];
-const SUBJECTS = ['project', 'resilience', 'research', 'ces', 'press', 'other'];
+const SUBJECTS = ['project', 'resilience', 'flexibility', 'research', 'ces', 'press', 'other'];
 
 /** Plain HTML answer for browsers without JavaScript (the static contact page cannot read a status). */
 function htmlReply(lang: 'fr' | 'en', status: number, body: Record<string, unknown>) {
