@@ -55,6 +55,7 @@
   --radius-s: 2px;
   --radius-m: 6px;
   --header-h: 76px;
+  --ces-bar-h: 44px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

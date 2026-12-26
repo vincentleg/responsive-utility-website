@@ -23,7 +23,8 @@ function onScroll() {
   header.classList.toggle('is-scrolled', y > 24);
   const delta = y - lastY;
   lastY = y;
-  if (header.classList.contains('is-open') || performance.now() < pinnedUntil) { header.classList.remove('is-hidden'); return; }
+  // The CES header stays visible: it carries the CES identification and, with the strip above it, the way back.
+  if (header.hasAttribute('data-header-keep') || header.classList.contains('is-open') || performance.now() < pinnedUntil) { header.classList.remove('is-hidden'); return; }
   // A jump of more than a screen in one event is programmatic (restore, find-in-page), not a scroll gesture.
   if (Math.abs(delta) > window.innerHeight) return;
   if (delta > 4 && y > 480) header.classList.add('is-hidden');
@@ -40,7 +41,10 @@ header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 // Lands #anchor links on the section heading, just below the sticky header.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function scrollOffset() {
-  return Math.round((header?.getBoundingClientRect().height || 76) + 16);
+  // Header height plus whatever sticks above it (the CES strip): the header's top inset in CSS.
+  if (!header) return 92;
+  const above = parseFloat(getComputedStyle(header).top) || 0;
+  return Math.round(header.getBoundingClientRect().height + above + 16);
 }
 function syncOffset() { document.documentElement.style.setProperty('--scroll-offset', `${scrollOffset()}px`); }
 if (header && 'ResizeObserver' in window) new ResizeObserver(syncOffset).observe(header);

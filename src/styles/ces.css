@@ -7,7 +7,14 @@
 .ces-hero { position: relative; padding-block: calc(var(--header-h) + clamp(28px, 4vw, 56px)) clamp(40px, 5vw, 72px); background: radial-gradient(120% 80% at 85% 0%, #0d3a4f 0%, var(--navy-950) 60%); overflow: hidden; }
 .ces-hero__grid { display: grid; gap: clamp(24px, 3vw, 44px); align-items: center; }
 .ces-hero__badge { display: inline-flex; padding: 6px 10px; border: 1px solid var(--line-dark-strong); color: var(--mint-300); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.ces-hero h1 { margin-block-start: 18px; font-size: clamp(2.1rem, 1.35rem + 2.6vw, 3.85rem); letter-spacing: -0.03em; line-height: 1.04; }
+.ces-hero h1 { font-size: clamp(1.6rem, 1.15rem + 1.7vw, 2.7rem); letter-spacing: -0.025em; line-height: 1.08; }
+/* Event identification first: who, where, when; then the campaign signature. */
+.ces-hero__event { display: block; font-size: clamp(1.75rem, 1.05rem + 2.7vw, 3.4rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; color: var(--white); }
+.ces-hero__dateline { display: flex; align-items: center; gap: 12px; margin-block: 14px 22px; font-size: clamp(0.72rem, 0.64rem + 0.3vw, 0.86rem); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mint-300); }
+.ces-hero__dateline::before { content: ''; inline-size: 36px; block-size: 2px; background: var(--mint-400); flex: none; }
+.ces-hero__eyebrow { margin-block-start: 22px; }
+@media (max-width: 479px) { .ces-hero__dateline { letter-spacing: 0.04em; gap: 10px; } .ces-hero__dateline::before { inline-size: 20px; } }
+.ces-hero__eyebrow + .lead { margin-block-start: 10px; }
 .ces-hero h1 .accent-line { display: block; color: var(--mint-400); }
 .ces-hero .lead { margin-block-start: 20px; max-inline-size: 54ch; }
 .ces-hero .btn-row { margin-block-start: 28px; }

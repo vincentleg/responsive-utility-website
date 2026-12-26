@@ -15,8 +15,8 @@ const { lang } = Astro.props;
 const T = {
   fr: {
     title: 'Heat Check · Démonstration interactive · Responsive Utility',
-    back: 'Retour au CES', backShort: 'CES', main: 'Site principal', mainShort: 'Site',
-    note: 'Démonstration en anglais', frame: 'Heat Check, démonstration interactive (en anglais)',
+    back: 'Retour à l’espace CES', backShort: 'CES', main: 'Site principal', mainShort: 'Site', home: 'Accueil de l’espace CES 2027',
+    note: 'Démonstration CES 2027 · en anglais', frame: 'Heat Check, démonstration interactive (en anglais)',
     nav: 'Navigation de la démonstration',
     end: 'Simulation terminée', restart: 'Relancer une simulation', toCes: 'Revenir au microsite CES', contact: 'Contacter Responsive Utility',
     hide: 'Masquer', offline: 'Hors connexion',
@@ -25,8 +25,8 @@ const T = {
   },
   en: {
     title: 'Heat Check · Interactive demo · Responsive Utility',
-    back: 'Back to CES', backShort: 'CES', main: 'Main website', mainShort: 'Site',
-    note: 'Interactive demo', frame: 'Heat Check interactive demo',
+    back: 'Back to CES Experience', backShort: 'CES', main: 'Corporate website', mainShort: 'Site', home: 'CES 2027 Experience home',
+    note: 'CES 2027 interactive demo', frame: 'Heat Check interactive demo',
     nav: 'Demo navigation',
     end: 'Simulation complete', restart: 'Run another simulation', toCes: 'Back to the CES microsite', contact: 'Contact Responsive Utility',
     hide: 'Hide', offline: 'Offline',
@@ -50,8 +50,8 @@ const app = CES.heatCheckAppPath;
   <body>
     <div class="hc">
       <header class="hc-bar">
-        <a class="hc-bar__logo" href={T.site} aria-label={`Responsive Utility · ${T.main}`}><Logo tone="light" /></a>
-        <span class="hc-bar__name"><strong>Heat Check</strong><span class="hc-bar__note">{T.note}</span></span>
+        <a class="hc-bar__logo" href={T.ces} aria-label={`Responsive Utility · ${T.home}`}><Logo tone="light" /><span class="hc-bar__ces" aria-hidden="true">CES 2027</span></a>
+        <span class="hc-bar__name"><strong>Heat Check</strong><span class="hc-bar__note">{T.note}</span><span class="hc-bar__tag" aria-hidden="true">CES 2027</span></span>
         <span class="hc-bar__off" data-offline hidden>{T.offline}</span>
         <nav class="hc-bar__nav" aria-label={T.nav}>
           <a class="hc-btn hc-btn--primary" href={T.ces} data-back><span aria-hidden="true">←</span> <span class="l">{T.back}</span><span class="s" aria-hidden="true">{T.backShort}</span></a>
@@ -172,8 +172,13 @@ const app = CES.heatCheckAppPath;
       .hc-end__actions { display: flex; flex-wrap: wrap; gap: 8px; }
       .hc-end__x { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; inline-size: 44px; block-size: 44px; border: 0; border-radius: 8px; background: transparent; color: #a3b4c0; font-size: 24px; cursor: pointer; }
       .hc-end__x:hover { color: #f3f6f5; background: rgba(243, 246, 245, 0.08); }
+      .hc-bar__logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+      .hc-bar__ces { padding: 4px 7px; background: #6bddce; color: #04111b; font: 600 11px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.08em; white-space: nowrap; }
+      .hc-bar__tag { display: none; }
       @media (max-width: 720px) {
         .hc-bar__note { display: none; }
+        .hc-bar__ces { display: none; }
+        .hc-bar__tag { display: block; margin-block-start: 2px; color: #6bddce; font: 600 9.5px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.1em; }
         .hc-btn { padding: 0 12px; }
       }
       @media (max-width: 520px) {
@@ -191,6 +196,7 @@ const app = CES.heatCheckAppPath;
       }
       @media (max-width: 400px) {
         .hc-bar { gap: 6px; padding-inline: 8px; }
+        .hc-bar__ces { padding: 3px 5px; font-size: 10px; }
         .hc-bar__logo .logo svg { block-size: 1.45em; }
         .hc-bar__name { padding-inline-start: 6px; }
         .hc-bar__name strong { font-size: 13px; white-space: nowrap; }
