@@ -1,0 +1,97 @@
+---
+/**
+ * The technology chain, from data sources to decision support, in eight steps grouped in three phases.
+ * All text is in the HTML (no hidden content). A light pulse travels along the line when motion is allowed.
+ * Describes the method in general terms: no product interface, no figures.
+ */
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const T = fr
+  ? {
+      eyebrow: 'Chaîne technologique',
+      title: 'De la donnée brute à la décision argumentée.',
+      lead: 'Huit étapes, chacune vérifiable. La modélisation physique rend les prévisions explicables ; les scénarios les rendent utiles à la décision.',
+      phases: ['Données', 'Modèles', 'Décision'],
+      steps: [
+        ['Sources de données', 'Compteurs, capteurs, gestion technique du bâtiment, météo, données du réseau.'],
+        ['Acquisition', 'Collecte, horodatage et contrôle de la qualité des séries.'],
+        ['Analyse', 'Profils de consommation, sensibilité à la météo, anomalies et dérives.'],
+        ['Modélisation physique', 'Comportement thermique du bâti et fonctionnement des équipements.'],
+        ['Jumeau numérique', 'Modèle du site calé sur ses mesures réelles, incertitudes comprises.'],
+        ['IA prédictive', 'Prévisions de la demande, de la production locale et des températures.'],
+        ['Scénarios', 'Canicule, perte d’un équipement, contrainte réseau, mesures d’adaptation.'],
+        ['Aide à la décision', 'Priorités d’exploitation et d’investissement, comparées et argumentées.'],
+      ],
+    }
+  : {
+      eyebrow: 'Technology chain',
+      title: 'From raw data to a reasoned decision.',
+      lead: 'Eight steps, each one verifiable. Physics-based modelling makes forecasts explainable; scenarios make them useful for decisions.',
+      phases: ['Data', 'Models', 'Decision'],
+      steps: [
+        ['Data sources', 'Meters, sensors, building management systems, weather, grid data.'],
+        ['Acquisition', 'Collection, timestamping and quality control of time series.'],
+        ['Analysis', 'Consumption profiles, weather sensitivity, anomalies and drift.'],
+        ['Physics-based modelling', 'Thermal behaviour of the building fabric and how equipment operates.'],
+        ['Digital twin', 'A model of the site calibrated on its real measurements, uncertainty included.'],
+        ['Predictive AI', 'Forecasts of demand, local generation and temperatures.'],
+        ['Scenarios', 'Heatwave, loss of equipment, grid constraint, adaptation measures.'],
+        ['Decision support', 'Operating and investment priorities, compared and reasoned.'],
+      ],
+    };
+const phaseOf = (i: number) => (i < 3 ? 0 : i < 6 ? 1 : 2);
+---
+<section class="section section--deep on-dark tchain" aria-labelledby="tchain-t">
+  <div class="container">
+    <div class="tchain__head">
+      <p class="eyebrow" data-reveal>{T.eyebrow}</p>
+      <h2 id="tchain-t" class="h2" data-reveal>{T.title}</h2>
+      <p class="lead" data-reveal>{T.lead}</p>
+    </div>
+    <ol class="tchain__list" role="list">
+      <span class="tchain__rail" aria-hidden="true"><span class="tchain__pulse"></span></span>
+      {T.steps.map(([t, d], i) => (
+        <li class="tchain__step" data-phase={phaseOf(i)} data-reveal style={`--d:${i * 0.06}s`}>
+          {(i === 0 || i === 3 || i === 6) && <span class="tchain__phase mono">{T.phases[phaseOf(i)]}</span>}
+          <span class="tchain__node" aria-hidden="true"><span>{String(i + 1).padStart(2, '0')}</span></span>
+          <h3 class="tchain__t">{t}</h3>
+          <p class="tchain__d">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .tchain__head { display: grid; gap: 12px; max-inline-size: 760px; margin-block-end: clamp(28px, 4vw, 44px); }
+  .tchain__list { position: relative; display: grid; gap: 22px; padding-inline-start: 46px; }
+  .tchain__rail { position: absolute; inset-block: 8px; inset-inline-start: 15px; inline-size: 2px; background: linear-gradient(var(--mint-400), var(--teal-600) 50%, var(--amber-400)); opacity: 0.55; overflow: hidden; }
+  .tchain__pulse { position: absolute; inset-inline: 0; block-size: 60px; background: linear-gradient(transparent, #fff, transparent); opacity: 0; }
+  .tchain__step { position: relative; display: grid; gap: 4px; align-content: start; }
+  .tchain__phase { display: block; margin-block-end: 2px; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-400); }
+  .tchain__step[data-phase='0'] .tchain__phase { color: var(--mint-300); }
+  .tchain__step[data-phase='1'] .tchain__phase { color: var(--mint-400); }
+  .tchain__node { position: absolute; inset-inline-start: -46px; inset-block-start: 0; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--navy-950); border: 2px solid var(--mint-400); font: 600 0.7rem/1 var(--font-mono); color: var(--mint-300); transition: background-color 0.3s, color 0.3s; }
+  .tchain__step[data-phase='2'] .tchain__node { border-color: var(--amber-400); color: var(--amber-400); }
+  .tchain__step:has(.tchain__phase) .tchain__node { inset-block-start: 20px; }
+  .tchain__step:hover .tchain__node { background: var(--mint-400); color: var(--navy-950); }
+  .tchain__step[data-phase='2']:hover .tchain__node { background: var(--amber-400); }
+  .tchain__t { font-size: 1.05rem; color: var(--white); }
+  .tchain__d { font-size: 0.9rem; line-height: 1.5; color: var(--steel-300); }
+
+  @media (min-width: 1024px) {
+    .tchain__list { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 14px; padding-inline-start: 0; padding-block-start: 34px; }
+    .tchain__rail { inset-block: auto; inset-block-start: 49px; inset-inline: 16px 16px; inline-size: auto; block-size: 2px; background: linear-gradient(90deg, var(--mint-400), var(--teal-600) 55%, var(--amber-400)); }
+    .tchain__pulse { inset-block: 0; inset-inline: auto; block-size: auto; inline-size: 120px; background: linear-gradient(90deg, transparent, #fff, transparent); }
+    .tchain__phase { position: absolute; inset-block-start: -32px; }
+    .tchain__node, .tchain__step:has(.tchain__phase) .tchain__node { position: relative; inset: auto; margin-block-end: 12px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html.motion .tchain__pulse { animation: tchain-v 5s linear infinite; }
+    @media (min-width: 1024px) { html.motion .tchain__pulse { animation-name: tchain-h; } }
+  }
+  @keyframes tchain-v { 0% { transform: translateY(-60px); opacity: 0.9; } 100% { transform: translateY(1400px); opacity: 0.9; } }
+  @keyframes tchain-h { 0% { transform: translateX(-120px); opacity: 0.9; } 100% { transform: translateX(1300px); opacity: 0.9; } }
+</style>
