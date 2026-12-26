@@ -81,6 +81,8 @@ export function createTwin(canvas: HTMLCanvasElement, opts: { reduced: boolean; 
   const keep = <T extends { dispose(): void }>(x: T) => { disposables.push(x); return x; };
   const edgeMat = keep(new LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.45 }));
   const tinted: Tinted[] = [];
+  let treeMat: MeshStandardMaterial | null = null;
+  const TREE = new Color(0x6f9c8a);
 
   /** A building material that can be tinted per scenario. heat/grid: 0..1 exposure level. */
   function modelMat(heat = 0, grid = 0) {
@@ -178,6 +180,11 @@ export function createTwin(canvas: HTMLCanvasElement, opts: { reduced: boolean; 
   box(3.2, 1, 2, ind, 3.4, 8);
   [[12.6, 5.6], [12.6, 8.2]].forEach(([x, z]) => addMesh(new CylinderGeometry(0.75, 0.75, 2.2, 28), ind, x, 1.1, z));
 
+  box(6.24, 0.3, 2.24, band, 7.2, -5.2, 0.5);
+  [0.55, 1.25].forEach((y) => box(3.04, 0.28, 2.64, band, 9.8, 0.2, y));
+  box(7.04, 0.26, 4.24, band, 8, 7, 0.95);
+  box(3.24, 0.22, 2.04, band, 3.4, 8, 0.55);
+
   /* ---------------- housing with rooftop PV ---------------- */
   const houseMat = modelMat(0.6, 0.6), houseRoof = modelMat(0.86, 0.6);
   const pvMat = keep(new MeshStandardMaterial({ color: 0x1b4a72, roughness: 0.3, metalness: 0.4, emissive: 0x0a2540, emissiveIntensity: 0.4 }));
@@ -187,6 +194,48 @@ export function createTwin(canvas: HTMLCanvasElement, opts: { reduced: boolean; 
     gable(1.8, 0.7, 2, houseRoof, x, z, 1);
     if (i % 2 === 0) { const p = addMesh(new BoxGeometry(1.2, 0.04, 0.7), pvMat, x, 1.42, z + 0.42, scene, false); p.rotation.x = 0.6; }
   });
+
+  /* ---------------- context: streets, parking, trees, glazing bands ---------------- */
+  {
+    const asphalt = keep(new MeshStandardMaterial({ color: 0x0b2130, roughness: 0.92 }));
+    const paint = keep(new MeshBasicMaterial({ color: 0xcfe3e6, transparent: true, opacity: 0.55 }));
+    const flat = (w: number, d: number, mat: Material, x: number, z: number, y = 0.012) => {
+      const m = addMesh(new PlaneGeometry(w, d), mat, x, y, z, scene, false);
+      m.rotation.x = -Math.PI / 2; m.castShadow = false;
+      return m;
+    };
+    flat(22.4, 0.95, asphalt, 3.8, -3.3);          // east-west street
+    flat(0.95, 7.5, asphalt, 2.4, 0.45);           // north-south street to the car park
+    flat(4.4, 1.9, asphalt, 6.8, 3.2);             // car park with EV bays
+    // lane markings and parking bays (instanced)
+    const dash = keep(new PlaneGeometry(0.42, 0.05));
+    const marks: [number, number, number][] = [];
+    for (let x = -7; x < 14.8; x += 0.9) marks.push([x, -3.3, 0]);
+    for (let z = -2.6; z < 4; z += 0.9) marks.push([2.4, z, Math.PI / 2]);
+    for (const x of [5, 6.2, 7.4, 8.6]) marks.push([x, 3.2, Math.PI / 2]);
+    const mk = new InstancedMesh(dash, paint, marks.length);
+    const q = new Object3D();
+    marks.forEach(([x, z, r], i) => { q.position.set(x, 0.016, z); q.rotation.set(-Math.PI / 2, 0, r); q.scale.set(r ? 3.6 : 1, 1, 1); q.updateMatrix(); mk.setMatrixAt(i, q.matrix); });
+    scene.add(mk);
+    // trees: trunk + crown, instanced
+    const trees: [number, number, number][] = [
+      [3.2, -2.55, 1], [4.4, -2.55, 0.9], [5.6, -2.55, 1.05], [6.8, -2.55, 0.95], [12, -2.55, 1], [13.3, -2.55, 0.9],
+      [-4.6, 3.2, 1], [-3.3, 3.25, 0.9], [-2, 3.2, 1.05], [-0.7, 3.25, 0.95], [0.6, 3.2, 1],
+      [13.8, 1.4, 1], [13.8, 2.7, 0.9], [13.8, 3.9, 1], [-5.6, -4.3, 0.9], [-4.4, -4.3, 1],
+    ];
+    const crownMat = keep(new MeshStandardMaterial({ color: 0x6f9c8a, roughness: 0.9 }));
+    const trunkMat = keep(new MeshStandardMaterial({ color: 0x4a5d5c, roughness: 0.9 }));
+    const crowns = new InstancedMesh(keep(new SphereGeometry(0.42, 12, 10)), crownMat, trees.length);
+    const trunks = new InstancedMesh(keep(new CylinderGeometry(0.05, 0.07, 0.5, 6)), trunkMat, trees.length);
+    trees.forEach(([x, z, s], i) => {
+      q.rotation.set(0, 0, 0);
+      q.position.set(x, 0.25 * s, z); q.scale.set(s, s, s); q.updateMatrix(); trunks.setMatrixAt(i, q.matrix);
+      q.position.set(x, 0.78 * s, z); q.scale.set(s, s * 1.12, s); q.updateMatrix(); crowns.setMatrixAt(i, q.matrix);
+    });
+    crowns.castShadow = true; trunks.castShadow = true;
+    scene.add(crowns, trunks);
+    treeMat = crownMat;
+  }
 
   /* ---------------- solar farm (instanced) and wind ---------------- */
   {
@@ -283,6 +332,7 @@ export function createTwin(canvas: HTMLCanvasElement, opts: { reduced: boolean; 
       if (m === 'heat') { f.target.copy(f.kind === 'gen' ? MINT : AMBER); f.speed = f.kind === 'supply' ? 1.6 : 1.1; }
       if (m === 'grid') { f.target.copy(f.kind === 'peak' ? RED : f.kind === 'gen' ? MINT.clone().multiplyScalar(0.55) : f.kind === 'storage' ? MINT : AMBER); f.speed = f.kind === 'peak' ? 2 : f.kind === 'gen' ? 0.35 : 1.3; }
     }
+    if (treeMat) colorGoal.set(treeMat, m === 'heat' ? thermal(0.08) : m === 'grid' ? TREE.clone().multiplyScalar(0.6) : TREE.clone());
     glowGoal.chill = m === 'heat' ? 0.9 : 0;
     glowGoal.batt = m === 'grid' ? 0.95 : m === 'normal' ? 0.35 : 0.2;
     glowGoal.ev = m === 'grid' ? 0.85 : 0;
