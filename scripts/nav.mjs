@@ -359,7 +359,7 @@ for (const [w, h] of [[320, 640], [390, 844], [820, 1180], [1024, 768], [1180, 8
   const hctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await hctx.newPage();
   await page.goto(BASE + '/fr/', { waitUntil: 'load' });
-  await page.mouse.wheel(0, 2400); await page.waitForTimeout(800);
+  await page.mouse.wheel(0, 2400); await page.waitForFunction(() => scrollY > 2000, null, { timeout: 5000 }).catch(() => {}); await page.waitForTimeout(500);
   const yBefore = await page.evaluate(() => Math.round(scrollY));
   await page.goto(BASE + '/fr/a-propos/', { waitUntil: 'load' });
   await page.goBack({ waitUntil: 'load' }); await page.waitForTimeout(900);
